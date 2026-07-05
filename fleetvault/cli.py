@@ -1,0 +1,150 @@
+"""fleetvault CLI — ingest, analyze, report, run.
+
+    fleetvault ingest   --client <name>   # load + validate raw feeds (data-quality gate)
+    fleetvault analyze  --client <name>   # run the margin-leak analysis, write audit_trail.csv
+    fleetvault report   --client <name>   # build the .docx + .pdf audit
+    fleetvault run      --client <name>   # all three, end to end
+    fleetvault gen-sample                 # (re)generate the sample fleet dataset
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+
+from .config import load_client_config
+from .ingest import DataQualityError
+from .pipeline import run_analyze, run_ingest, run_report
+
+BANNER = "FleetVault Engine — Margin Leak Audit"
+
+
+def _c(text: str, code: str) -> str:
+    if not sys.stdout.isatty():
+        return text
+    return f"\033[{code}m{text}\033[0m"
+
+
+def _print_categories(res) -> None:
+    print(_c("\n  Recoverable margin by category (monthly):", "1"))
+    for cat in res.recovery_plan:
+        print(f"    {cat.label:<52} ${cat.monthly:>9,.0f}")
+    print("    " + "-" * 62)
+    print(_c(f"    {'TOTAL':<52} ${res.total_monthly:>9,.0f}", "1;32"))
+    print(f"    {'Annualized':<52} ${res.total_annual:>9,.0f}\n")
+
+
+def cmd_gen_sample(args) -> int:
+    from sample_data.generator import generate_sample_data
+    cfg = load_client_config(args.client)
+    info = generate_sample_data(cfg.raw_dir)
+    print(f"Generated sample data in {info['raw_dir']}:")
+    print(f"  {info['loads']:,} loads · {info['fuel_txns']:,} fuel txns · "
+          f"{info['factoring_invoices']:,} factoring invoices · {info['eld_stops']:,} ELD stops")
+    print(f"  ({info['unbilled_detention_loads']} loads seeded with unbilled detention)")
+    return 0
+
+
+def cmd_ingest(args) -> int:
+    cfg = load_client_config(args.client)
+    feeds = run_ingest(cfg)
+    print(_c(f"\n{BANNER} — ingest [{cfg.name}]", "1"))
+    for feed, rep in feeds.reports.items():
+        status = "OK" if rep.get("rows_dropped", 0) == 0 else "OK (with drops)"
+        print(f"  {feed:<12} {rep['rows_ok']:>6,} rows  ({rep['fail_pct']:.2%} failed)  {status}")
+    print("  Data-quality gate passed.\n")
+    return 0
+
+
+def cmd_analyze(args) -> int:
+    cfg = load_client_config(args.client)
+    res = run_analyze(cfg)
+    print(_c(f"\n{BANNER} — analyze [{cfg.name}]", "1"))
+    print(f"  Period: {res.tcpm.period_days} days · Revenue: ${res.tcpm.total_revenue:,.0f} · "
+          f"Loads: {len(res.tcpm.loads):,} · Breakeven: ${res.tcpm.breakeven_cpm:.2f}/mi")
+    _print_categories(res)
+    print(f"  Artifacts written to {cfg.output_dir}")
+    print(f"    audit_trail.csv, findings_summary.csv, lane_pnl.csv, cash_forecast_13wk.csv, ...\n")
+    return 0
+
+
+def cmd_report(args) -> int:
+    cfg = load_client_config(args.client)
+    res = run_analyze(cfg)
+    out = run_report(cfg, res, make_pdf=not args.no_pdf)
+    print(_c(f"\n{BANNER} — report [{cfg.name}]", "1"))
+    _print_categories(res)
+    print(f"  DOCX: {out['docx']}")
+    if out.get("pdf"):
+        print(f"  PDF:  {out['pdf']}")
+    elif out.get("pdf_error"):
+        print(f"  PDF:  (skipped — {out['pdf_error']})")
+    print()
+    return 0
+
+
+def cmd_run(args) -> int:
+    cfg = load_client_config(args.client)
+    print(_c(f"\n{BANNER}", "1"))
+    print(f"  Client: {cfg.name}")
+    feeds = run_ingest(cfg)
+    for feed, rep in feeds.reports.items():
+        print(f"  ingest  {feed:<12} {rep['rows_ok']:>6,} rows ({rep['fail_pct']:.2%} failed)")
+    res = run_analyze(cfg, feeds)
+    print(f"  analyze period {res.tcpm.period_days}d · revenue ${res.tcpm.total_revenue:,.0f} · "
+          f"breakeven ${res.tcpm.breakeven_cpm:.2f}/mi")
+    _print_categories(res)
+    out = run_report(cfg, res, make_pdf=not args.no_pdf)
+    print(f"  DOCX: {out['docx']}")
+    if out.get("pdf"):
+        print(f"  PDF:  {out['pdf']}")
+    elif out.get("pdf_error"):
+        print(f"  PDF:  (skipped — {out['pdf_error']})")
+    print(f"  Audit trail: {os.path.join(cfg.output_dir, 'audit_trail.csv')}\n")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="fleetvault", description=BANNER)
+    sub = p.add_subparsers(dest="command", required=True)
+
+    def add_client(sp):
+        sp.add_argument("--client", "-c", default="sample", help="client name under clients/ (default: sample)")
+
+    sp = sub.add_parser("ingest", help="load & validate raw feeds")
+    add_client(sp); sp.set_defaults(func=cmd_ingest)
+
+    sp = sub.add_parser("analyze", help="run the margin-leak analysis")
+    add_client(sp); sp.set_defaults(func=cmd_analyze)
+
+    sp = sub.add_parser("report", help="build the .docx + .pdf audit")
+    add_client(sp); sp.add_argument("--no-pdf", action="store_true", help="skip PDF export")
+    sp.set_defaults(func=cmd_report)
+
+    sp = sub.add_parser("run", help="ingest + analyze + report")
+    add_client(sp); sp.add_argument("--no-pdf", action="store_true", help="skip PDF export")
+    sp.set_defaults(func=cmd_run)
+
+    sp = sub.add_parser("gen-sample", help="(re)generate the sample fleet dataset")
+    add_client(sp); sp.set_defaults(func=cmd_gen_sample)
+    return p
+
+
+def main(argv=None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return args.func(args)
+    except DataQualityError as exc:
+        print(_c("\nDATA QUALITY GATE FAILED", "1;31"), file=sys.stderr)
+        print(str(exc), file=sys.stderr)
+        print("\nNo report was produced. Fix the input or the client column_maps and re-run.\n", file=sys.stderr)
+        return 2
+    except FileNotFoundError as exc:
+        print(_c(f"\nError: {exc}\n", "1;31"), file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fleetvault-engine"
+version = "0.1.0"
+description = "FleetVault Engine — turn raw fleet data exports into a Margin Leak Audit report."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0",
+    "PyYAML>=6.0",
+    "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+# Direct-to-PDF rendering fallback when LibreOffice/soffice is not on PATH.
+pdf = ["reportlab>=4.0"]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+fleetvault = "fleetvault.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fleetvault*", "sample_data*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

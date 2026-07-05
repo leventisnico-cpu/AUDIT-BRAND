@@ -1,2 +1,180 @@
-# AUDIT-BRAND
-Help freight companies recover cash
+# FleetVault Engine
+
+Turn a fleet's raw data exports (settlements, fuel card, factoring, ELD dwell)
+into a **Margin Leak Audit** — a client-ready `.docx` + `.pdf` report that
+quantifies recoverable margin across four categories: unprofitable lanes,
+unbilled detention, factoring fee inefficiency, and fuel leakage.
+
+> Know every mile. Keep every dollar.
+
+The whole pipeline runs end-to-end today on generated sample data:
+
+```bash
+pip install -e .
+fleetvault run --client sample
+```
+
+That produces `clients/sample/output/Margin-Leak-Audit.pdf` (and `.docx`), an
+`audit_trail.csv`, and supporting CSVs. The sample fleet (46 trucks, 90 days,
+~3,000 loads) surfaces **~$12.6k/month** of recoverable margin.
+
+---
+
+## Install
+
+```bash
+python -m pip install -e .          # installs the `fleetvault` CLI
+# optional: python -m pip install -r requirements.txt   # pins + test deps
+```
+
+Requires Python 3.9+. PDF export uses LibreOffice when available (exact `.docx`
+layout) and otherwise falls back to a built-in reportlab renderer, so a PDF is
+always produced.
+
+---
+
+## CLI
+
+```bash
+fleetvault ingest   --client <name>   # load + validate raw feeds (data-quality gate)
+fleetvault analyze  --client <name>   # run the analysis, write audit_trail.csv + CSVs
+fleetvault report   --client <name>   # build the .docx + .pdf audit
+fleetvault run      --client <name>   # all three, end to end
+fleetvault gen-sample --client sample # (re)generate the sample fleet dataset
+```
+
+`--client` defaults to `sample`. Add `--no-pdf` to `report`/`run` to skip PDF export.
+
+---
+
+## When a real client's data arrives — the exact commands
+
+1. **Create the client folder** (copy the sample config as a starting point):
+
+   ```bash
+   mkdir -p clients/acme/raw clients/acme/output
+   cp clients/sample/config.yaml clients/acme/config.yaml
+   ```
+
+2. **Drop their exports** into `clients/acme/raw/` as CSVs. Filenames just need
+   to start with the feed name:
+
+   ```
+   clients/acme/raw/settlements.csv   (or loads*.csv)
+   clients/acme/raw/fuel.csv
+   clients/acme/raw/factoring.csv
+   clients/acme/raw/eld_dwell.csv     (or eld*.csv / dwell*.csv)
+   ```
+
+3. **Map their columns** in `clients/acme/config.yaml`. Every schema varies per
+   client, so you map new exports here — **no code changes**. Each line is
+   `canonical_field: their_column_name`:
+
+   ```yaml
+   column_maps:
+     settlements:
+       rate: linehaul_total      # <- their export calls it "linehaul_total"
+       dest: destination_city
+       loaded_miles: billable_miles
+       # ...
+   ```
+
+   Then set their **fixed costs** and **benchmarks** in the same file:
+
+   ```yaml
+   fixed_costs_monthly:
+     insurance: 17000
+     truck_payments: 41000
+     overhead: 19000
+   benchmarks:
+     factoring_rate: 0.025             # market rate to compare against
+     detention_rate_per_hour: 50.0
+     detention_free_hours: 2.0
+     fuel_out_of_network_penalty_per_gallon: 0.34
+     fuel_burn_threshold_pct: 0.10
+   ```
+
+4. **Validate, then run:**
+
+   ```bash
+   fleetvault ingest --client acme      # confirms the data-quality gate passes
+   fleetvault run    --client acme      # analyze + report
+   ```
+
+   The finished audit lands in `clients/acme/output/`.
+
+### Data-quality gate
+
+If more than **5%** of rows in any feed fail to parse — or a required column is
+missing entirely — the run **stops** and prints exactly what's wrong (which
+field, how many rows). Nothing is silently dropped. Adjust the export or the
+`column_maps` and re-run. (Threshold is configurable via `data_quality.max_fail_pct`.)
+
+---
+
+## What gets produced
+
+In `clients/<name>/output/`:
+
+| File | Contents |
+|------|----------|
+| `Margin-Leak-Audit.pdf` / `.docx` | The client-facing audit report |
+| `audit_trail.csv` | **Every** computed figure with its formula + inputs |
+| `findings_summary.csv` | The four categories + total, monthly & annual |
+| `lane_pnl.csv`, `customer_pnl.csv` | Per-lane / per-customer true P&L |
+| `cash_forecast_13wk.csv` | 13-week cash forecast (the working spreadsheet) |
+| `customer_payment_behavior.csv` | Days-to-pay + revenue share per customer |
+| `unbilled_detention.csv` | Every flagged dock-dwell event and its $ |
+| `fuel_unit_burn.csv` | Per-unit fuel burn vs. fleet average |
+
+**Traceability:** open `audit_trail.csv` and you can reconstruct any headline
+number by hand from the inputs shown — the total, each lane's loss, the
+factoring gap, each detention estimate, each high-burn unit.
+
+---
+
+## How the numbers are computed (`fleetvault/analysis/`)
+
+- **`true_cpm.py`** — allocates fuel and fixed costs per load by total miles
+  (incl. deadhead) and adds driver pay; true cost/mile divides by *loaded* miles
+  so deadhead correctly inflates it. Yields the fleet all-in breakeven $/mile.
+- **`lane_pnl.py`** — groups by lane and by customer; monthly net margin; flags
+  lanes running below breakeven. The "unprofitable lanes" figure is the total
+  monthly loss on those lanes.
+- **`fee_audit.py`** — blended effective factoring rate vs. the config benchmark
+  (+ wire/processing fees); out-of-network fuel penalty + units burning >10%
+  above fleet average on comparable mileage.
+- **`detention.py`** — joins ELD dwell to loads; flags stops over the free
+  window with no detention billed; estimates the unbilled $ at the config rate.
+- **`cashflow.py`** — days-to-pay by customer; a 13-week cash forecast against
+  the fixed-cost calendar; direct-bill candidate among fast payers.
+
+---
+
+## Project layout
+
+```
+fleetvault/
+  ingest/        column-mapping CSV loaders + data-quality gate
+  analysis/      true_cpm, lane_pnl, fee_audit, detention, cashflow
+  report/        python-docx builder + PDF export (LibreOffice / reportlab)
+  audit_trail.py per-run traceability log
+  config.py      client config + path resolution
+  pipeline.py    ingest -> analyze -> report orchestration
+  cli.py         the `fleetvault` command
+sample_data/     realistic seeded fake-fleet generator
+clients/<name>/  config.yaml + raw/ + output/  (one folder per client)
+tests/           known-output tests on the sample fleet
+```
+
+---
+
+## Tests
+
+```bash
+python -m pytest
+```
+
+Covers the data-quality gate, column remapping, per-category magnitudes, the
+two seeded losing lanes, factoring rate, high-burn unit isolation, audit-trail
+traceability, report generation, and the headline **~$12k/month** total.

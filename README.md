@@ -263,3 +263,33 @@ python -m pytest
 Covers the data-quality gate, column remapping, per-category magnitudes, the
 two seeded losing lanes, factoring rate, high-burn unit isolation, audit-trail
 traceability, report generation, and the headline **~$12k/month** total.
+
+---
+
+# Also in this repo: fmcsa-prospector
+
+A standalone lead-generation script (separate from the FleetVault engine) that
+builds a prospect list of **active, for-hire motor carriers with 20–150 power
+units headquartered in the continental US** (AK, HI, PR, and non-US addresses
+excluded) from the public FMCSA MCMIS carrier census, deduped by USDOT number.
+
+Requires Python 3.8+ — standard library only, nothing to install.
+
+### Outputs
+
+| File | Contents |
+|---|---|
+| `prospects.csv` | legal name, DBA name, DOT#, power units, drivers, street, city, state, zip, officer name, phone — sorted by power units, descending |
+| `email_finder_upload.csv` | officer full name, company name, best-guess website — ready to upload to Hunter/Apollo/etc. |
+
+### Run it
+
+```bash
+python3 fmcsa_prospector.py                          # pull latest census, build lists
+python3 fmcsa_prospector.py --file census.csv        # use a local census file
+python3 fmcsa_prospector.py --state TX --min-trucks 20 --max-trucks 150
+```
+
+Pulls the FMCSA **Motor Carrier Census** dataset from data.transportation.gov
+(Socrata `az4n-8mr2`) with server-side filters. `sample_data/sample_census.csv`
+is a small synthetic file for a smoke test. See the script's `--help` for all flags.

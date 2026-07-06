@@ -23,3 +23,8 @@ website/_*.png
 
 # Command snapshots & ledger (per-client runtime state)
 clients/*/command/
+
+# fmcsa-prospector outputs
+prospects.csv
+email_finder_upload.csv
+prospector.log

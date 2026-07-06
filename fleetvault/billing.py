@@ -33,8 +33,8 @@ PLANS = {
     "command": {
         "name": "FleetVault Command",
         "blurb": "Continuous monitoring — weekly Monday Margin Report, below-breakeven alerts, recovered-value ledger.",
-        "price_label": "Contact for pricing",
-        "cadence": "monthly",
+        "price_label": "$10,000",
+        "cadence": "per month",
         "mode": "subscription",
         "env": "STRIPE_PRICE_COMMAND",
     },

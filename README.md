@@ -181,6 +181,25 @@ purely for reference — swap it freely.
 
 ---
 
+## Website & client portal
+
+Two web front-ends live alongside the engine:
+
+- **Marketing site** — `website/index.html`, a self-contained static page
+  (deployable to any static host). Open it directly or serve the folder:
+  `python -m http.server -d website 8000`.
+- **Client portal** — `webapp/`, a FastAPI app over the engine. Upload a
+  client's four CSVs (or run the built-in sample) in the browser and get the
+  recoverable-margin breakdown plus downloadable PDF/DOCX/audit-trail.
+
+  ```bash
+  pip install -e ".[web]"
+  uvicorn webapp.app:app --reload      # then open http://127.0.0.1:8000
+  ```
+
+  The portal runs the *same* audit engine and data-quality gate as the CLI — bad
+  uploads get the "here's exactly what to fix" message, not a wrong number.
+
 ## Tests
 
 ```bash

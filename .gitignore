@@ -14,5 +14,9 @@ clients/*/output/*
 !clients/*/raw/.gitkeep
 !clients/*/output/.gitkeep
 
+# portal run artifacts (generated per audit)
+webapp/runs/
+
 # scratch
 *_preview_*.png
+website/_*.png

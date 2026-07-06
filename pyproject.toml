@@ -18,7 +18,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-test = ["pytest>=7.0"]
+# Client portal web app (webapp/)
+web = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "python-multipart>=0.0.9"]
+test = ["pytest>=7.0", "fastapi>=0.110", "python-multipart>=0.0.9", "httpx>=0.27"]
 
 [project.scripts]
 fleetvault = "fleetvault.cli:main"
@@ -28,3 +30,7 @@ include = ["fleetvault*", "sample_data*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning:starlette.*",
+    "ignore:.*httpx.*starlette.testclient.*:UserWarning",
+]

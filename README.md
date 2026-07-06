@@ -169,8 +169,15 @@ fleetvault/
   cli.py         the `fleetvault` command
 sample_data/     realistic seeded fake-fleet generator
 clients/<name>/  config.yaml + raw/ + output/  (one folder per client)
+tools/           make_reference_template.py — regenerates the reference .docx
 tests/           known-output tests on the sample fleet
 ```
+
+`FleetVault-Margin-Leak-Audit-Template.docx` at the repo root is the reference
+template the report replicates (regenerate with
+`python tools/make_reference_template.py`). Reports are generated
+programmatically, so replacing this file with your own polished Word version is
+purely for reference — swap it freely.
 
 ---
 

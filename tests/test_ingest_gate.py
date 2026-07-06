@@ -45,6 +45,32 @@ def test_gate_allows_small_residue(tmp_path):
     assert df.attrs["quality_report"]["rows_dropped"] == 2
 
 
+def test_blank_required_text_field_fails_the_gate(tmp_path):
+    cfg = make_cfg(tmp_path)
+    rows = GOOD_SETTLE
+    # 20 rows, 4 with a blank required 'origin' (20% > 5% gate)
+    for i in range(20):
+        origin = "" if i < 4 else "Dallas"
+        rows += f"L{i},U01,2026-03-01,{origin},Memphis,Cargill,1200,400,420,240,0,25\n"
+    _write(os.path.join(cfg.raw_dir, "settlements.csv"), rows)
+    with pytest.raises(DataQualityError) as exc:
+        load_feed(cfg, "settlements")
+    assert "origin" in str(exc.value)
+
+
+def test_blank_required_text_row_is_dropped_under_gate(tmp_path):
+    cfg = make_cfg(tmp_path)
+    rows = GOOD_SETTLE
+    # 100 rows, 1 with blank customer (1% < gate) -> dropped, not grouped as ""
+    for i in range(100):
+        cust = "" if i == 0 else "Cargill"
+        rows += f"L{i},U01,2026-03-01,Dallas,Memphis,{cust},1200,400,420,240,0,25\n"
+    _write(os.path.join(cfg.raw_dir, "settlements.csv"), rows)
+    df = load_feed(cfg, "settlements")
+    assert len(df) == 99
+    assert "" not in set(df["customer"])
+
+
 def test_missing_required_column_is_reported(tmp_path):
     cfg = make_cfg(tmp_path)
     # omit the 'rate' column entirely

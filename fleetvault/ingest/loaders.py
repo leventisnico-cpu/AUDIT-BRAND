@@ -168,6 +168,18 @@ def load_feed(cfg: ClientConfig, feed: str, path: Optional[str] = None) -> pd.Da
                 fail_reasons[col] = fail_reasons.get(col, 0) + int(bad.sum())
             row_ok &= ~bad
 
+    # Required TEXT fields (e.g. origin/dest/customer, unit, load_id/stop) aren't
+    # type-coerced above, so blank values would otherwise slip through the gate
+    # and produce blank lanes/customers or unmatched joins downstream. A blank in
+    # any required text field fails the row.
+    text_required = required - set(NUMERIC_FIELDS[feed]) - set(DATETIME_FIELDS[feed]) - set(BOOL_FIELDS.get(feed, []))
+    for col in text_required:
+        if col in df.columns:
+            blank = df[col].isna() | (df[col].astype(str).str.strip() == "")
+            if blank.any():
+                fail_reasons[col] = fail_reasons.get(col, 0) + int(blank.sum())
+            row_ok &= ~blank
+
     n_fail = int((~row_ok).sum())
     fail_pct = (n_fail / n_rows) if n_rows else 0.0
 

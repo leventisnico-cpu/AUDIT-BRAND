@@ -181,6 +181,38 @@ purely for reference — swap it freely.
 
 ---
 
+## FleetVault Command (continuous monitoring)
+
+The audit is a snapshot; **Command** is the always-on layer that re-runs the
+engine on each new batch of data and turns it into ongoing signal:
+
+```bash
+fleetvault command alerts  --client sample   # ranked, actionable alerts
+fleetvault command monday  --client sample   # weekly Monday Margin Report (HTML+CSV)
+fleetvault command ledger  --client sample --record            # log findings to the ledger
+fleetvault command ledger  --client sample --recovered detention  # mark a category banked
+```
+
+- **Alerts** — lanes below breakeven, loads dispatched under breakeven, unbilled
+  detention, factoring drift, high-burn units — as a digest you can email/Slack.
+- **Monday Margin Report** — per-lane & per-customer profit with week-over-week
+  deltas (snapshot kept between runs), rendered as a branded HTML page + CSV.
+- **Recovered Value ledger** — a running record of every dollar *identified* and,
+  as the client acts, every dollar *recovered*.
+
+## Billing (Stripe checkout)
+
+The portal has a `/pricing` page and Stripe Checkout, driven entirely by
+environment variables — the app runs fine with none set (checkout shows a setup
+notice) and goes live the moment you provide them:
+
+```bash
+pip install -e ".[billing]"
+export STRIPE_SECRET_KEY=sk_test_...
+export STRIPE_PRICE_AUDIT=price_...       # one-time $1,500 audit
+export STRIPE_PRICE_COMMAND=price_...     # Command subscription
+```
+
 ## Website & client portal
 
 Two web front-ends live alongside the engine:

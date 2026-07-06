@@ -114,6 +114,58 @@ def cmd_run(args) -> int:
     return 0
 
 
+def _analyze_only(cfg):
+    """Ingest + analyze without writing the audit artifacts (for Command)."""
+    from .analysis import run_analysis
+    feeds = run_ingest(cfg)
+    return run_analysis(cfg, feeds)
+
+
+def _today() -> str:
+    import datetime
+    return datetime.date.today().isoformat()
+
+
+def cmd_command(args) -> int:
+    from .command import scan_alerts, build_monday_report, RecoveredValueLedger
+    from .command.alerts import digest
+    cfg = load_client_config(args.client)
+    print(_c(f"\n{BANNER} — Command · {args.action} [{cfg.name}]", "1"))
+    res = _analyze_only(cfg)
+
+    if args.action == "alerts":
+        alerts = scan_alerts(res)
+        print()
+        print(digest(alerts, cfg.name))
+        print()
+    elif args.action == "monday":
+        out = build_monday_report(res, cfg.output_dir, os.path.join(cfg.root, "command"), _today())
+        wow = "" if out["total_delta"] is None else f" ({out['total_delta']:+,.0f} WoW)"
+        print(f"\n  Net lane margin: ${out['total_monthly']:,.0f}/mo{wow} · "
+              f"{out['losing_lanes']} lane(s) below breakeven")
+        print(f"  Report: {out['html']}")
+        print(f"  CSV:    {out['csv']}\n")
+    elif args.action == "ledger":
+        ledger = RecoveredValueLedger(cfg.root)
+        if args.record:
+            ledger.record_audit(res, _today())
+            print("  Recorded current findings to the ledger.")
+        if args.recovered:
+            ok = ledger.mark_recovered(args.recovered, _today())
+            print(f"  Marked '{args.recovered}' recovered." if ok else
+                  f"  No ledger entry for '{args.recovered}'.")
+        s = ledger.summary()
+        print(f"\n  Recovered Value ledger [{cfg.name}]")
+        print(f"    Identified: ${s['identified_monthly']:>9,.0f}/mo  (${s['identified_annual']:,.0f}/yr)")
+        print(f"    Recovered:  ${s['recovered_monthly']:>9,.0f}/mo  (${s['recovered_annual']:,.0f}/yr)")
+        print(f"    Open:       ${s['open_monthly']:>9,.0f}/mo")
+        for r in ledger.as_list():
+            mark = "✓" if r["status"] == "recovered" else "·"
+            print(f"    {mark} {r['category']:<10} ${r['monthly_impact']:>8,.0f}/mo  {r['status']}")
+        print()
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="fleetvault", description=BANNER)
     sub = p.add_subparsers(dest="command", required=True)
@@ -137,6 +189,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp = sub.add_parser("gen-sample", help="(re)generate the sample fleet dataset")
     add_client(sp); sp.set_defaults(func=cmd_gen_sample)
+
+    sp = sub.add_parser("command", help="FleetVault Command — continuous monitoring")
+    add_client(sp)
+    sp.add_argument("action", choices=["alerts", "monday", "ledger"],
+                    help="alerts | monday (margin report) | ledger (recovered value)")
+    sp.add_argument("--record", action="store_true", help="ledger: record current findings")
+    sp.add_argument("--recovered", metavar="CATEGORY",
+                    help="ledger: mark a category (lanes|detention|factoring|fuel) recovered")
+    sp.set_defaults(func=cmd_command)
     return p
 
 

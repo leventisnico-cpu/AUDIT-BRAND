@@ -21,7 +21,7 @@ def test_index_serves_form():
 
 
 def test_health():
-    assert client.get("/health").json() == {"status": "ok"}
+    assert client.get("/health").json()["status"] == "ok"
 
 
 def test_sample_run_produces_results_and_downloads():
@@ -51,6 +51,30 @@ def test_download_rejects_unknown_and_traversal():
 
 def test_missing_run_is_404():
     assert client.get("/r/doesnotexist99").status_code == 404
+
+
+def test_pricing_page_renders():
+    r = client.get("/pricing")
+    assert r.status_code == 200
+    assert "The Margin Leak Audit" in r.text and "FleetVault Command" in r.text
+
+
+def test_checkout_without_stripe_shows_setup_notice(monkeypatch):
+    # ensure Stripe is not configured
+    monkeypatch.delenv("STRIPE_SECRET_KEY", raising=False)
+    r = client.post("/checkout/audit", follow_redirects=False)
+    assert r.status_code == 200
+    assert "Billing isn't set up" in r.text
+
+
+def test_checkout_unknown_plan_404():
+    assert client.post("/checkout/bogus").status_code == 404
+
+
+def test_health_reports_billing_flag():
+    body = client.get("/health").json()
+    assert body["status"] == "ok"
+    assert "billing_configured" in body
 
 
 def test_upload_with_bad_data_hits_quality_gate():

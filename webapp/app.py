@@ -18,6 +18,9 @@ import yaml
 from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 
+from fastapi.responses import RedirectResponse
+
+from fleetvault import billing
 from fleetvault.analysis import run_analysis
 from fleetvault.config import CLIENTS_DIR, ClientConfig
 from fleetvault.ingest import DataQualityError, ingest_all
@@ -169,9 +172,32 @@ def download(run_id: str, name: str):
     return FileResponse(path, filename=safe_name)
 
 
+@app.get("/pricing", response_class=HTMLResponse)
+def pricing() -> str:
+    return page("FleetVault — pricing", _pricing_body())
+
+
+@app.post("/checkout/{plan}")
+def checkout(plan: str, request: Request):
+    if plan not in billing.PLANS:
+        return HTMLResponse("Unknown plan", status_code=404)
+    try:
+        url = billing.create_checkout_url(plan, str(request.base_url))
+        return RedirectResponse(url, status_code=303)
+    except billing.BillingNotConfigured as exc:
+        return HTMLResponse(page("Checkout", _billing_unconfigured(str(exc))), status_code=200)
+
+
+@app.get("/billing/success", response_class=HTMLResponse)
+def billing_success() -> str:
+    return page("Thank you", "<div class='card'><span class='eyebrow'>Payment received</span>"
+                "<h1>Welcome to FleetVault</h1><p class='lead'>Thanks — we'll be in touch to kick off "
+                "your audit. Meanwhile you can <a href='/'>run an audit</a> on your data.</p></div>")
+
+
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok"}
+    return {"status": "ok", "billing_configured": billing.is_configured()}
 
 
 # ------------------------------------------------------------- rendering -----
@@ -250,6 +276,47 @@ def _results_body(s: dict) -> str:
 <div class="card" style="text-align:center">
   <p class="lead" style="margin:0 auto">Every figure above is traceable — download the audit trail to reconstruct any number by hand.</p>
   <a class="btn btn-ghost" href="/" style="margin-top:16px">Run another audit</a>
+</div>"""
+
+
+def _pricing_body() -> str:
+    configured = billing.is_configured()
+    cards = ""
+    for plan, meta in billing.PLANS.items():
+        cta = (f"<form method='post' action='/checkout/{plan}' style='margin-top:18px'>"
+               f"<button class='btn btn-gold' type='submit'>"
+               f"{'Get the audit' if plan == 'audit' else 'Start Command'} →</button></form>")
+        cards += f"""<div class="card">
+          <span class="eyebrow">{esc(meta['cadence'])}</span>
+          <h2 style="font-size:22px;margin-top:8px">{esc(meta['name'])}</h2>
+          <div class="readout" style="font-size:34px;margin:8px 0 2px">{esc(meta['price_label'])}</div>
+          <p class="muted" style="font-size:15px">{esc(meta['blurb'])}</p>
+          {cta}
+        </div>"""
+    note = "" if configured else (
+        "<div class='warn'>Billing isn't configured on this server yet — set your Stripe keys and price IDs "
+        "to enable live checkout. The buttons still work; they'll show setup instructions until then.</div>")
+    return f"""
+<div class="card">
+  <span class="eyebrow">Pricing</span>
+  <h1>Find the leaks. Keep them closed.</h1>
+  <p class="lead">Start with a one-time audit; keep it fixed with continuous monitoring.</p>
+  {note}
+</div>
+<div class="grid2">{cards}</div>"""
+
+
+def _billing_unconfigured(msg: str) -> str:
+    return f"""
+<div class="card">
+  <span class="eyebrow">Checkout</span>
+  <h1>Billing isn't set up yet</h1>
+  <p class="lead">This server doesn't have Stripe configured, so there's nothing to charge against.</p>
+  <div class="err">{esc(msg)}</div>
+  <p class="hint" style="margin-top:14px">Set <span class="mono">STRIPE_SECRET_KEY</span>,
+    <span class="mono">STRIPE_PRICE_AUDIT</span> and <span class="mono">STRIPE_PRICE_COMMAND</span>,
+    then this button opens Stripe Checkout.</p>
+  <a class="btn btn-ghost" href="/pricing" style="margin-top:18px">← Back to pricing</a>
 </div>"""
 
 

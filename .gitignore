@@ -20,3 +20,6 @@ webapp/runs/
 # scratch
 *_preview_*.png
 website/_*.png
+
+# Command snapshots & ledger (per-client runtime state)
+clients/*/command/

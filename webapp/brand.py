@@ -104,7 +104,10 @@ def page(title: str, body: str) -> str:
 </head><body>
 <header class="nav"><div class="wrap nav-inner">
   <a class="brand" href="/">{_MARK} FleetVault</a>
-  <a class="btn btn-ghost" href="/">New audit</a>
+  <span style="display:flex;gap:12px;align-items:center">
+    <a href="/pricing" style="color:var(--muted);font-size:14px">Pricing</a>
+    <a class="btn btn-ghost" href="/">New audit</a>
+  </span>
 </div></header>
 <main><div class="wrap">
 {body}

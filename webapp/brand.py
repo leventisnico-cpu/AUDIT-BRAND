@@ -113,5 +113,5 @@ def page(title: str, body: str) -> str:
 {body}
 </div></main>
 <div class="wrap foot">FleetVault provides financial analysis, not accounting, legal, or investment advice ·
-figures are generated from the data you provide.</div>
+figures are generated from the data you provide · <a href="/docs">API docs</a></div>
 </body></html>"""

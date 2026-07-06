@@ -232,6 +232,28 @@ Two web front-ends live alongside the engine:
   The portal runs the *same* audit engine and data-quality gate as the CLI — bad
   uploads get the "here's exactly what to fix" message, not a wrong number.
 
+## Company, brand & platform
+
+- **Brand kit** — `brand/` holds the logo (`logo.svg`, `logo-dark.svg`) and
+  `BRAND.md` (palette, type, voice, logo usage).
+- **The Master Plan** — `MASTER_PLAN.md` lays out the mission and staged plan
+  (Find it → Keep it → Price it → Automate it).
+- **Legal & trust** — `website/legal.html` (Terms, Privacy, Security), plus
+  `LICENSE`, `SECURITY.md`, and `CHANGELOG.md`.
+- **Developer API** — the portal exposes a JSON API with interactive docs:
+
+  | Endpoint | Purpose |
+  |---|---|
+  | `GET /api/health` | status + engine version |
+  | `POST /api/audit` | run an audit from four uploaded CSVs → JSON (422 on bad data) |
+  | `POST /api/audit/sample` | run the sample fleet → JSON |
+  | `GET /api/runs/{id}` | fetch a prior run's summary |
+  | `GET /docs`, `/openapi.json` | Swagger UI + OpenAPI schema |
+
+  ```bash
+  curl -s -X POST http://127.0.0.1:8000/api/audit/sample | jq '.total_monthly, .categories'
+  ```
+
 ## Tests
 
 ```bash

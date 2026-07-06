@@ -102,17 +102,23 @@ def _summarize(run_id: str, cfg: ClientConfig, res) -> dict:
     }
 
 
-def _run_and_render(cfg: ClientConfig, run_id: str) -> HTMLResponse:
-    try:
-        feeds = ingest_all(cfg)
-        res = run_analysis(cfg, feeds)
-        _write_analysis_artifacts(cfg, res)
-        build_report(res, cfg.output_dir, make_pdf=True)
-    except DataQualityError as exc:
-        return HTMLResponse(page("Audit — data quality", _error_body(str(exc))), status_code=200)
+def _execute(cfg: ClientConfig, run_id: str) -> dict:
+    """Run the full pipeline and persist a summary. Raises DataQualityError."""
+    feeds = ingest_all(cfg)
+    res = run_analysis(cfg, feeds)
+    _write_analysis_artifacts(cfg, res)
+    build_report(res, cfg.output_dir, make_pdf=True)
     summary = _summarize(run_id, cfg, res)
     with open(os.path.join(cfg.output_dir, "run.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh)
+    return summary
+
+
+def _run_and_render(cfg: ClientConfig, run_id: str) -> HTMLResponse:
+    try:
+        summary = _execute(cfg, run_id)
+    except DataQualityError as exc:
+        return HTMLResponse(page("Audit — data quality", _error_body(str(exc))), status_code=200)
     return HTMLResponse(page(f"{cfg.name} — Margin Leak Audit", _results_body(summary)))
 
 
@@ -198,6 +204,59 @@ def billing_success() -> str:
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok", "billing_configured": billing.is_configured()}
+
+
+# ------------------------------------------------------------- JSON API ------
+# Interactive docs are auto-served by FastAPI at /docs and /redoc.
+from fastapi.responses import JSONResponse  # noqa: E402
+
+from fleetvault import __version__ as _ENGINE_VERSION  # noqa: E402
+
+
+@app.get("/api/health")
+def api_health() -> dict:
+    return {"status": "ok", "engine_version": _ENGINE_VERSION,
+            "billing_configured": billing.is_configured()}
+
+
+@app.post("/api/audit")
+async def api_audit(
+    client_name: str = Form(""),
+    settlements: UploadFile = File(...),
+    fuel: UploadFile = File(...),
+    factoring: UploadFile = File(...),
+    eld_dwell: UploadFile = File(...),
+):
+    """Run an audit from four uploaded CSVs and return the result as JSON.
+    On bad data, returns 422 with the data-quality gate message."""
+    run_id, run_dir = _new_run()
+    cfg = _make_cfg(run_dir, client_name)
+    for feed, up in {"settlements": settlements, "fuel": fuel,
+                     "factoring": factoring, "eld_dwell": eld_dwell}.items():
+        with open(os.path.join(cfg.raw_dir, f"{feed}.csv"), "wb") as fh:
+            fh.write(await up.read())
+    try:
+        return _execute(cfg, run_id)
+    except DataQualityError as exc:
+        return JSONResponse({"error": "data_quality_gate", "detail": str(exc)}, status_code=422)
+
+
+@app.post("/api/audit/sample")
+def api_audit_sample() -> dict:
+    from sample_data.generator import generate_sample_data
+    run_id, run_dir = _new_run()
+    cfg = _make_cfg(run_dir, "Sample Fleet Co.")
+    generate_sample_data(cfg.raw_dir)
+    return _execute(cfg, run_id)
+
+
+@app.get("/api/runs/{run_id}")
+def api_run(run_id: str):
+    path = os.path.join(RUNS_DIR, os.path.basename(run_id), "output", "run.json")
+    if not os.path.isfile(path):
+        return JSONResponse({"error": "not_found"}, status_code=404)
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 # ------------------------------------------------------------- rendering -----

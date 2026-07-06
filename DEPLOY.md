@@ -34,5 +34,10 @@ pip install -e ".[web]"
 uvicorn webapp.app:app --host 0.0.0.0 --port 8000
 ```
 
-Set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_AUDIT`, and `STRIPE_PRICE_COMMAND` there to
-enable live checkout.
+Environment variables:
+
+- `FLEETVAULT_ADMIN_USER` / `FLEETVAULT_ADMIN_PASSWORD` — **required to unlock the
+  CEO Command Deck** (`/ceo`, `/api/overview`). Until set, those admin surfaces are
+  locked (HTTP 503) so brand financials are never exposed by default.
+- `STRIPE_SECRET_KEY`, `STRIPE_PRICE_AUDIT`, `STRIPE_PRICE_COMMAND` — enable live
+  checkout on `/pricing`.

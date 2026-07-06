@@ -12,13 +12,13 @@ from __future__ import annotations
 import copy
 import json
 import os
+import secrets
 import uuid
 
 import yaml
-from fastapi import FastAPI, File, Form, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
-
-from fastapi.responses import RedirectResponse
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
 
 from fleetvault import billing, dashboard
 from fleetvault.analysis import run_analysis
@@ -33,6 +33,39 @@ app = FastAPI(title="FleetVault Portal")
 
 RUNS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "webapp", "runs")
 FEEDS = ["settlements", "fuel", "factoring", "eld_dwell"]
+MAX_UPLOAD_BYTES = 30 * 1024 * 1024  # 30 MB per file — reject oversized uploads
+
+# --- admin auth (protects the CEO deck / brand-wide financials) --------------
+# Credentials come from the environment. If unset, admin surfaces are LOCKED by
+# default (503) rather than exposing brand financials — secure by default.
+_basic = HTTPBasic(auto_error=False)
+
+
+def require_admin(credentials: HTTPBasicCredentials = Depends(_basic)) -> bool:
+    user = os.environ.get("FLEETVAULT_ADMIN_USER")
+    pw = os.environ.get("FLEETVAULT_ADMIN_PASSWORD")
+    if not user or not pw:
+        raise HTTPException(
+            status_code=503,
+            detail="Admin area is locked. Set FLEETVAULT_ADMIN_USER and FLEETVAULT_ADMIN_PASSWORD to enable it.",
+        )
+    if credentials is None or not (
+        secrets.compare_digest(credentials.username, user)
+        and secrets.compare_digest(credentials.password, pw)
+    ):
+        raise HTTPException(status_code=401, detail="Not authenticated",
+                            headers={"WWW-Authenticate": "Basic"})
+    return True
+
+
+async def _save_upload(up: UploadFile, dest: str) -> None:
+    data = await up.read()
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413,
+                            detail=f"{up.filename or 'file'} exceeds the "
+                                   f"{MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit.")
+    with open(dest, "wb") as fh:
+        fh.write(data)
 DOWNLOADS = {
     "Margin-Leak-Audit.pdf": "Audit report (PDF)",
     "Margin-Leak-Audit.docx": "Audit report (Word)",
@@ -149,9 +182,7 @@ async def run_upload(
     cfg = _make_cfg(run_dir, client_name)
     uploads = {"settlements": settlements, "fuel": fuel, "factoring": factoring, "eld_dwell": eld_dwell}
     for feed, up in uploads.items():
-        dest = os.path.join(cfg.raw_dir, f"{feed}.csv")
-        with open(dest, "wb") as fh:
-            fh.write(await up.read())
+        await _save_upload(up, os.path.join(cfg.raw_dir, f"{feed}.csv"))
     return _run_and_render(cfg, run_id)
 
 
@@ -179,13 +210,13 @@ def download(run_id: str, name: str):
 
 
 @app.get("/ceo", response_class=HTMLResponse)
-def ceo() -> str:
+def ceo(_: bool = Depends(require_admin)) -> str:
     overview = dashboard.collect_overview(runs_dir=RUNS_DIR)
     return page("FleetVault — Command Deck", _ceo_body(overview))
 
 
 @app.get("/api/overview")
-def api_overview() -> dict:
+def api_overview(_: bool = Depends(require_admin)) -> dict:
     o = dashboard.collect_overview(runs_dir=RUNS_DIR)
     return {"kpis": o["kpis"], "clients": o["clients"], "recent_runs": o["recent_runs"]}
 
@@ -245,8 +276,7 @@ async def api_audit(
     cfg = _make_cfg(run_dir, client_name)
     for feed, up in {"settlements": settlements, "fuel": fuel,
                      "factoring": factoring, "eld_dwell": eld_dwell}.items():
-        with open(os.path.join(cfg.raw_dir, f"{feed}.csv"), "wb") as fh:
-            fh.write(await up.read())
+        await _save_upload(up, os.path.join(cfg.raw_dir, f"{feed}.csv"))
     try:
         return _execute(cfg, run_id)
     except DataQualityError as exc:

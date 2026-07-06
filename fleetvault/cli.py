@@ -33,6 +33,15 @@ def _print_categories(res) -> None:
     print("    " + "-" * 62)
     print(_c(f"    {'TOTAL':<52} ${res.total_monthly:>9,.0f}", "1;32"))
     print(f"    {'Annualized':<52} ${res.total_annual:>9,.0f}\n")
+    _print_warnings(res)
+
+
+def _print_warnings(res) -> None:
+    warnings = [w for w in (res.tcpm.period_warning, res.detention.caveat, res.fees.fuel_note) if w]
+    for w in warnings:
+        print(_c(f"  ! {w}", "33"))
+    if warnings:
+        print()
 
 
 def cmd_gen_sample(args) -> int:
@@ -52,7 +61,7 @@ def cmd_ingest(args) -> int:
     print(_c(f"\n{BANNER} — ingest [{cfg.name}]", "1"))
     for feed, rep in feeds.reports.items():
         status = "OK" if rep.get("rows_dropped", 0) == 0 else "OK (with drops)"
-        print(f"  {feed:<12} {rep['rows_ok']:>6,} rows  ({rep['fail_pct']:.2%} failed)  {status}")
+        print(f"  {feed:<12} {rep.get('rows_ok', 0):>6,} rows  ({rep.get('fail_pct', 0.0):.2%} failed)  {status}")
     print("  Data-quality gate passed.\n")
     return 0
 
@@ -90,7 +99,7 @@ def cmd_run(args) -> int:
     print(f"  Client: {cfg.name}")
     feeds = run_ingest(cfg)
     for feed, rep in feeds.reports.items():
-        print(f"  ingest  {feed:<12} {rep['rows_ok']:>6,} rows ({rep['fail_pct']:.2%} failed)")
+        print(f"  ingest  {feed:<12} {rep.get('rows_ok', 0):>6,} rows ({rep.get('fail_pct', 0.0):.2%} failed)")
     res = run_analyze(cfg, feeds)
     print(f"  analyze period {res.tcpm.period_days}d · revenue ${res.tcpm.total_revenue:,.0f} · "
           f"breakeven ${res.tcpm.breakeven_cpm:.2f}/mi")

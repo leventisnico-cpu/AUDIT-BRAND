@@ -123,12 +123,15 @@ def generate_sample_data(raw_dir: str) -> dict:
 
     # ---- 2) detention: pick loads for long dwell (billed vs unbilled) -------
     # Bias unbilled detention toward the Atlanta–Jacksonville receiver.
-    ajax = [l for l in loads if l["origin"] == "Atlanta" and l["dest"] == "Jacksonville"]
-    others = [l for l in loads if l not in ajax]
+    ajax_ids = {l["load_id"] for l in loads if l["origin"] == "Atlanta" and l["dest"] == "Jacksonville"}
+    ajax = [l for l in loads if l["load_id"] in ajax_ids]
+    others = [l for l in loads if l["load_id"] not in ajax_ids]
     rng.shuffle(others)
     unbilled_loads = ajax[: min(len(ajax), 40)]
-    unbilled_loads += others[: N_UNBILLED_DETENTION - len(unbilled_loads)]
-    remaining = [l for l in others[N_UNBILLED_DETENTION:]]
+    n_from_others = max(0, N_UNBILLED_DETENTION - len(unbilled_loads))
+    unbilled_loads += others[:n_from_others]
+    # billed-detention control group: draw from the *unused* remainder of `others`
+    remaining = others[n_from_others:]
     rng.shuffle(remaining)
     billed_loads = remaining[:N_BILLED_DETENTION]
 
@@ -197,8 +200,10 @@ def generate_sample_data(raw_dir: str) -> dict:
             })
 
     # ---- 5) factoring: invoice-level, blended ~3.4% + wire fees ------------
-    # Factor a slow-paying subset of loads until we reach the invoice target.
-    factor_pool = [l for l in loads if l["customer"] in ("Broker ABC", "Broker XYZ", "PepsiCo Freight", "Sysco Regional")]
+    # Factor loads across all customers until we reach the invoice target. Real
+    # fleets factor even their fast payers for liquidity, which is exactly what
+    # the direct-bill recommendation targets — so every customer can appear here.
+    factor_pool = list(loads)
     rng.shuffle(factor_pool)
     factoring_rows = []
     invoiced = 0.0
@@ -239,8 +244,11 @@ def generate_sample_data(raw_dir: str) -> dict:
         "loads": len(loads),
         "fuel_txns": len(fuel_rows),
         "factoring_invoices": len(factoring_rows),
+        "factored_invoice_total": round(invoiced, 2),
+        "factoring_target_met": invoiced >= FACTORING_INVOICE_TARGET,
         "eld_stops": len(eld_rows),
         "unbilled_detention_loads": len(unbilled_loads),
+        "billed_detention_loads": len(billed_loads),
         "raw_dir": raw_dir,
     }
 

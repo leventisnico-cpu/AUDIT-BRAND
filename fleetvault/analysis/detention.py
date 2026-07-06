@@ -26,6 +26,7 @@ class DetentionResult:
     avg_dwell_hours: float
     rate_per_hour: float
     free_hours: float
+    caveat: str = ""
 
 
 def compute_detention(cfg: ClientConfig, eld_dwell: pd.DataFrame, tcpm: TrueCpmResult, trail: AuditTrail) -> DetentionResult:
@@ -39,11 +40,18 @@ def compute_detention(cfg: ClientConfig, eld_dwell: pd.DataFrame, tcpm: TrueCpmR
 
     # Bring detention already billed per load over from settlements (if present).
     loads = tcpm.loads
+    caveat = ""
     if "load_id" in loads.columns and "detention_billed" in loads.columns:
         billed = loads.groupby("load_id")["detention_billed"].sum()
         stops["detention_billed"] = stops["load_id"].map(billed).fillna(0.0)
+        unmatched = int(stops["load_id"].map(billed).isna().sum())
+        if unmatched:
+            caveat = (f"{unmatched} ELD stop(s) had no matching settlement load_id and were "
+                      f"treated as unbilled — verify the ELD↔settlement load_id join.")
     else:
         stops["detention_billed"] = 0.0
+        caveat = ("settlements carry no detention_billed column — every over-window stop is "
+                  "assumed unbilled. Verify none of this detention was already invoiced.")
 
     stops["over_window"] = stops["dwell_hours"] > free
     stops["billable_hours"] = (stops["dwell_hours"] - free).clip(lower=0)
@@ -80,4 +88,5 @@ def compute_detention(cfg: ClientConfig, eld_dwell: pd.DataFrame, tcpm: TrueCpmR
         avg_dwell_hours=avg_dwell,
         rate_per_hour=rate,
         free_hours=free,
+        caveat=caveat,
     )

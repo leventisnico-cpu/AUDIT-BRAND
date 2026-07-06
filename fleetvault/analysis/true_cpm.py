@@ -18,6 +18,12 @@ from ..audit_trail import AuditTrail
 from ..config import ClientConfig
 
 
+MIN_RECOMMENDED_DAYS = 21  # below this, monthly extrapolation gets shaky
+
+
+MIN_RECOMMENDED_DAYS = 21  # below this, monthly extrapolation gets shaky
+
+
 @dataclass
 class TrueCpmResult:
     loads: pd.DataFrame          # per-load frame with allocated costs + cpm columns
@@ -34,10 +40,13 @@ class TrueCpmResult:
     avg_rev_cpm: float
     fuel_cost_per_total_mile: float
     fixed_cost_per_total_mile: float
+    period_warning: str = ""
 
 
 def _period(settlements: pd.DataFrame):
     dmin, dmax = settlements["date"].min(), settlements["date"].max()
+    if pd.isna(dmin) or pd.isna(dmax):
+        raise ValueError("settlements has no valid dates to establish the audit period.")
     period_days = int((dmax - dmin).days) + 1
     months = max(period_days / 30.4375, 1e-9)
     return period_days, months, dmin, dmax
@@ -46,6 +55,13 @@ def _period(settlements: pd.DataFrame):
 def compute_true_cpm(cfg: ClientConfig, settlements: pd.DataFrame, fuel: pd.DataFrame, trail: AuditTrail) -> TrueCpmResult:
     loads = settlements.copy()
     period_days, months, _, _ = _period(loads)
+    period_warning = ""
+    if period_days < MIN_RECOMMENDED_DAYS:
+        period_warning = (
+            f"Audit period is only {period_days} day(s); monthly figures are extrapolated "
+            f"from a short window (×{30.4375 / period_days:.1f}) and may be unreliable. "
+            f"A full ~90-day export is recommended."
+        )
 
     total_loaded = float(loads["loaded_miles"].sum())
     total_miles = float(loads["total_miles"].sum())
@@ -68,8 +84,14 @@ def compute_true_cpm(cfg: ClientConfig, settlements: pd.DataFrame, fuel: pd.Data
     loads["true_cpm"] = loads["true_cost"] / loads["loaded_miles"].where(loads["loaded_miles"] > 0)
     loads["net_margin"] = loads["rate"] - loads["true_cost"]
 
+    # Keep numerator and denominator consistent: only sum true_cost over loads
+    # that also contribute loaded miles, so a stray non-finite row can't deflate
+    # the fleet breakeven (required fields are gated, but be defensive).
+    finite = loads["true_cost"].notna() & (loads["loaded_miles"] > 0)
     total_true_cost = float(loads["true_cost"].sum())
-    breakeven_cpm = total_true_cost / total_loaded if total_loaded else 0.0
+    breakeven_true_cost = float(loads.loc[finite, "true_cost"].sum())
+    breakeven_loaded = float(loads.loc[finite, "loaded_miles"].sum())
+    breakeven_cpm = breakeven_true_cost / breakeven_loaded if breakeven_loaded else 0.0
     avg_rev_cpm = total_revenue / total_loaded if total_loaded else 0.0
 
     trail.record(
@@ -119,4 +141,5 @@ def compute_true_cpm(cfg: ClientConfig, settlements: pd.DataFrame, fuel: pd.Data
         avg_rev_cpm=avg_rev_cpm,
         fuel_cost_per_total_mile=fuel_rate,
         fixed_cost_per_total_mile=fixed_rate,
+        period_warning=period_warning,
     )

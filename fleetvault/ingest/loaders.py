@@ -77,25 +77,32 @@ def _to_bool(val) -> Optional[bool]:
     return None
 
 
-def _find_feed_file(cfg: ClientConfig, feed: str) -> Optional[str]:
+def _find_feed_files(cfg: ClientConfig, feed: str) -> List[str]:
+    """All CSVs in raw/ that belong to this feed (a client may split exports
+    across several monthly files — we load and concatenate all of them)."""
+    found: List[str] = []
     for pattern in FEED_GLOBS.get(feed, [f"{feed}*.csv"]):
-        matches = sorted(glob.glob(os.path.join(cfg.raw_dir, pattern)))
-        if matches:
-            return matches[0]
-    return None
+        found.extend(glob.glob(os.path.join(cfg.raw_dir, pattern)))
+    # de-dup while keeping a stable, sorted order
+    return sorted(set(found))
 
 
 def load_feed(cfg: ClientConfig, feed: str, path: Optional[str] = None) -> pd.DataFrame:
     """Load one feed as a canonical DataFrame, enforcing the quality gate."""
-    if path is None:
-        path = _find_feed_file(cfg, feed)
-    if path is None or not os.path.isfile(path):
+    if path is not None:
+        paths = [path]
+    else:
+        paths = _find_feed_files(cfg, feed)
+    paths = [p for p in paths if os.path.isfile(p)]
+    if not paths:
         raise DataQualityError(
             f"[{feed}] no input file found in {cfg.raw_dir} "
             f"(looked for: {', '.join(FEED_GLOBS.get(feed, [feed + '*.csv']))})."
         )
 
-    raw = pd.read_csv(path, dtype=str, keep_default_na=False)
+    frames = [pd.read_csv(p, dtype=str, keep_default_na=False) for p in paths]
+    raw = pd.concat(frames, ignore_index=True) if len(frames) > 1 else frames[0]
+    path = paths[0] if len(paths) == 1 else f"{len(paths)} files ({os.path.basename(paths[0])} …)"
     n_rows = len(raw)
     colmap = cfg.column_maps.get(feed, {})
 
@@ -137,9 +144,16 @@ def load_feed(cfg: ClientConfig, feed: str, path: Optional[str] = None) -> pd.Da
             row_ok &= ~bad
             df[col] = coerced
 
+    date_fmt = cfg.date_format
+    dayfirst = cfg.dayfirst
     for col in DATETIME_FIELDS[feed]:
         if col in df.columns:
-            coerced = pd.to_datetime(df[col].replace("", pd.NA), errors="coerce")
+            series = df[col].replace("", pd.NA)
+            if date_fmt:
+                coerced = pd.to_datetime(series, format=date_fmt, errors="coerce")
+            else:
+                # No explicit format: infer, honoring the client's day/month order.
+                coerced = pd.to_datetime(series, errors="coerce", dayfirst=dayfirst)
             bad = coerced.isna() & (col in required)
             if bad.any():
                 fail_reasons[col] = fail_reasons.get(col, 0) + int(bad.sum())
@@ -168,6 +182,15 @@ def load_feed(cfg: ClientConfig, feed: str, path: Optional[str] = None) -> pd.Da
 
     # Drop the small residue of bad rows (<= gate) but record that we did.
     clean = df[row_ok].reset_index(drop=True)
+
+    # An empty (or header-only) feed passes the percentage gate vacuously but
+    # produces no analysis — stop cleanly here instead of crashing downstream.
+    if len(clean) == 0:
+        raise DataQualityError(
+            f"[{feed}] no usable rows after parsing ({n_rows} row(s) read, {n_fail} unparseable). "
+            f"The feed is empty or every row failed. Fix the export or column_maps and re-run."
+        )
+
     report = {
         "feed": feed,
         "path": path,

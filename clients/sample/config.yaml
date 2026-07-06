@@ -9,7 +9,7 @@
 client:
   name: "Sample Fleet Co."
   fleet_size: 46
-  audit_period_label: "Mar 1 – May 31, 2026"
+  audit_period_label: "Mar 1 – May 29, 2026"
   prepared_by: "FleetVault Analyst"
   prepared_date: "2026-07-05"
 
@@ -72,6 +72,15 @@ benchmarks:
   detention_free_hours: 2.0          # hours at dock before detention accrues
   fuel_out_of_network_penalty_per_gallon: 0.34   # discount forfeited per out-of-network gallon
   fuel_burn_threshold_pct: 0.10      # unit burn this far above comparable-lane avg is flagged
+
+# ----------------------------------------------------------------------------
+# Date parsing. Leave date_format null to auto-infer. If a client's export is
+# day-first (DD/MM/YYYY), set dayfirst: true — or pin an exact strptime format
+# (e.g. "%d/%m/%Y") to remove all ambiguity.
+# ----------------------------------------------------------------------------
+parsing:
+  date_format: null
+  dayfirst: false
 
 # ----------------------------------------------------------------------------
 # Data-quality gate: abort the run if more than this fraction of rows in any

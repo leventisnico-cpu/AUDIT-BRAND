@@ -34,16 +34,23 @@ NAVY_HEX = "0F2A43"
 GOLD_HEX = "C79A3C"
 
 
+def _finite(x) -> bool:
+    try:
+        return x == x and x not in (float("inf"), float("-inf"))  # NaN != NaN
+    except Exception:
+        return False
+
+
 def money(x: float) -> str:
-    return f"${x:,.0f}"
+    return f"${x:,.0f}" if _finite(x) else "n/a"
 
 
 def money2(x: float) -> str:
-    return f"${x:,.2f}"
+    return f"${x:,.2f}" if _finite(x) else "n/a"
 
 
 def pct(x: float, dp: int = 1) -> str:
-    return f"{x*100:.{dp}f}%"
+    return f"{x*100:.{dp}f}%" if _finite(x) else "n/a"
 
 
 # --- low-level docx helpers --------------------------------------------------
@@ -192,14 +199,11 @@ def _lane_pnl(doc, res: AuditResult):
           f"Your all-in breakeven for the audit period was {money2(res.tcpm.breakeven_cpm)} / mile.",
           size=10.5, color=GREY, space_after=6)
 
-    top = res.lanes.lanes.sort_values("net_margin_monthly", ascending=False)
-    show = list(top.head(6).itertuples()) + [r for r in res.lanes.losing_lanes.itertuples()
-                                             if r.lane not in set(top.head(6)["lane"])]
+    # Show the strongest lanes, then every losing lane, deduped.
+    ordered = list(res.lanes.lanes.sort_values("net_margin_monthly", ascending=False).itertuples())
+    picked = ordered[:4] + [r for r in ordered if r.net_margin_total < 0]
     seen = set()
     rows = []
-    # Show strongest lanes then the losing lanes, deduped, capped.
-    ordered = list(top.itertuples())
-    picked = ordered[:4] + [r for r in ordered if r.net_margin_total < 0]
     for r in picked:
         if r.lane in seen:
             continue
@@ -333,6 +337,12 @@ def _recovery_plan(doc, res: AuditResult):
     _para(doc,
           "$10,000 / month · your $1,500 audit fee is credited to month one · cancel anytime",
           size=10.5, bold=True, color=GOLD, space_after=10)
+
+    caveats = [c for c in (res.tcpm.period_warning, res.detention.caveat, res.fees.fuel_note) if c]
+    if caveats:
+        _para(doc, "Notes on this run", size=10, bold=True, color=NAVY, space_after=2)
+        for c in caveats:
+            _bullet(doc, c)
 
     _para(doc,
           "Methodology & data sources: settlements, fuel card exports, factoring statements, and ELD dwell data "

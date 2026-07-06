@@ -76,3 +76,35 @@ def test_missing_file_raises(tmp_path):
     cfg = make_cfg(tmp_path)
     with pytest.raises(DataQualityError):
         load_feed(cfg, "fuel")
+
+
+def test_header_only_feed_is_rejected_not_crashed(tmp_path):
+    cfg = make_cfg(tmp_path)
+    _write(os.path.join(cfg.raw_dir, "settlements.csv"), GOOD_SETTLE)  # header, zero rows
+    with pytest.raises(DataQualityError) as exc:
+        load_feed(cfg, "settlements")
+    assert "no usable rows" in str(exc.value)
+
+
+def test_multiple_files_for_one_feed_are_concatenated(tmp_path):
+    cfg = make_cfg(tmp_path)
+    a = GOOD_SETTLE + "L1,U01,2026-03-01,Dallas,Memphis,Cargill,1200,400,420,240,0,25\n"
+    b = GOOD_SETTLE + "L2,U02,2026-04-01,Dallas,Houston,Tyson,1100,350,380,210,0,31\n"
+    _write(os.path.join(cfg.raw_dir, "settlements_2026-03.csv"), a)
+    _write(os.path.join(cfg.raw_dir, "settlements_2026-04.csv"), b)
+    df = load_feed(cfg, "settlements")
+    assert len(df) == 2  # both monthly files loaded, not just the first
+    assert set(df["load_id"]) == {"L1", "L2"}
+
+
+def test_dayfirst_dates_parse_correctly_when_configured(tmp_path):
+    cfg = make_cfg(tmp_path)
+    cfg.data.setdefault("parsing", {})["dayfirst"] = True
+    rows = GOOD_SETTLE
+    # 05/04/2026 with dayfirst = 5 April; 20/04/2026 = 20 April (span 15 days)
+    rows += "L1,U01,05/04/2026,Dallas,Memphis,Cargill,1200,400,420,240,0,25\n"
+    rows += "L2,U01,20/04/2026,Dallas,Memphis,Cargill,1200,400,420,240,0,25\n"
+    _write(os.path.join(cfg.raw_dir, "settlements.csv"), rows)
+    df = load_feed(cfg, "settlements")
+    span = (df["date"].max() - df["date"].min()).days
+    assert span == 15, span  # not misread as month-first

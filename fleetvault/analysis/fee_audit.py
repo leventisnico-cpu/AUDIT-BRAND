@@ -47,6 +47,7 @@ class FeeAuditResult:
     factoring_total_monthly: float
     fuel_total_monthly: float
     unit_burn: pd.DataFrame = field(default_factory=pd.DataFrame)
+    fuel_note: str = ""
 
 
 def _factoring(cfg: ClientConfig, factoring: pd.DataFrame, months: float, trail: AuditTrail):
@@ -90,7 +91,6 @@ def _fuel(cfg: ClientConfig, fuel: pd.DataFrame, tcpm: TrueCpmResult, trail: Aud
 
     fuel = fuel.copy()
     fuel["spend"] = fuel["gallons"] * fuel["price"]
-    in_net = fuel["in_network"].fillna(True) if "in_network" in fuel else True
     oon = fuel[~fuel["in_network"].fillna(True)] if "in_network" in fuel else fuel.iloc[0:0]
 
     oon_gallons = float(oon["gallons"].sum())
@@ -111,36 +111,60 @@ def _fuel(cfg: ClientConfig, fuel: pd.DataFrame, tcpm: TrueCpmResult, trail: Aud
     )
 
     # High-burn units: compare each unit's burn (gal/mile) to the fleet average.
-    # When settlements tag a unit per load we use that unit's actual miles;
-    # otherwise we fall back to distributing fleet miles evenly (noisier, so we
-    # also require the unit to run a meaningful share of miles before flagging).
+    # This is only trustworthy when settlements tag a `unit` per load AND those
+    # tags cover most of the fleet's miles — otherwise a unit's estimated miles
+    # are unreliable and a normal truck can be falsely flagged. If we can't get
+    # reliable per-unit mileage, we SKIP high-burn detection (and say so) rather
+    # than fabricate a leak.
     avg_price = float((fuel["spend"].sum() / fuel["gallons"].sum())) if fuel["gallons"].sum() else 0.0
     units = fuel.groupby("unit").agg(gallons=("gallons", "sum"), spend=("spend", "sum")).reset_index()
     n_units = len(units)
     fleet_miles = tcpm.total_miles
-    total_gallons = float(fuel["gallons"].sum())
-    fleet_burn = total_gallons / fleet_miles if fleet_miles else 0.0  # gal/mile
-
     loads = tcpm.loads
+
+    fuel_note = ""
+    units["est_miles"] = 0.0
     if "unit" in loads.columns and loads["unit"].notna().any():
         unit_miles_map = loads.groupby("unit")["total_miles"].sum()
-        units["est_miles"] = units["unit"].map(unit_miles_map)
-        est_source = "settlement unit miles"
+        units["est_miles"] = units["unit"].map(unit_miles_map).fillna(0.0)
+        coverage = float(units["est_miles"].sum()) / fleet_miles if fleet_miles else 0.0
     else:
-        units["est_miles"] = fleet_miles / n_units if n_units else 0.0
-        est_source = "even split of fleet miles"
+        coverage = 0.0
+        fuel_note = ("no per-unit mileage available (settlements carry no `unit` column) — "
+                     "high-burn detection skipped")
 
-    units["est_miles"] = units["est_miles"].fillna(0.0)
-    units["burn"] = units.apply(lambda r: (r["gallons"] / r["est_miles"]) if r["est_miles"] > 0 else 0.0, axis=1)
-    units["burn_vs_fleet"] = units["burn"] / fleet_burn - 1.0 if fleet_burn else 0.0
-    units["excess_gallons"] = (units["gallons"] - fleet_burn * units["est_miles"]).clip(lower=0)
-    units["excess_cost"] = units["excess_gallons"] * avg_price
-    # ignore units with negligible miles (parked/spare) to avoid divide-by-noise
-    min_miles = 0.2 * (fleet_miles / n_units) if n_units else 0.0
-    units.loc[units["est_miles"] < min_miles, "burn_vs_fleet"] = 0.0
+    MIN_COVERAGE = 0.85
+    if coverage >= MIN_COVERAGE:
+        # fleet burn on the SAME mileage basis as the per-unit estimate, so the
+        # comparison is apples-to-apples
+        est_total = float(units["est_miles"].sum())
+        fleet_burn = float(units["gallons"].sum()) / est_total if est_total else 0.0
+        units["burn"] = units.apply(lambda r: (r["gallons"] / r["est_miles"]) if r["est_miles"] > 0 else 0.0, axis=1)
+        units["burn_vs_fleet"] = (units["burn"] / fleet_burn - 1.0) if fleet_burn else 0.0
+        units["excess_gallons"] = (units["gallons"] - fleet_burn * units["est_miles"]).clip(lower=0)
+        units["excess_cost"] = units["excess_gallons"] * avg_price
+        # ignore units with negligible miles (parked/spare) to avoid divide-by-noise
+        min_miles = 0.2 * (fleet_miles / n_units) if n_units else 0.0
+        units.loc[units["est_miles"] < min_miles, "burn_vs_fleet"] = 0.0
+        high = units[units["burn_vs_fleet"] > threshold].copy().sort_values("burn_vs_fleet", ascending=False)
+    else:
+        fleet_burn = float(units["gallons"].sum()) / fleet_miles if fleet_miles else 0.0
+        for col in ("burn", "burn_vs_fleet", "excess_gallons", "excess_cost"):
+            units[col] = 0.0
+        if not fuel_note:
+            fuel_note = (f"per-unit `unit` tags cover only {coverage:.0%} of fleet miles "
+                         f"(need ≥{MIN_COVERAGE:.0%}) — high-burn detection skipped as unreliable")
+        high = units.iloc[0:0].copy()
 
-    high = units[units["burn_vs_fleet"] > threshold].copy().sort_values("burn_vs_fleet", ascending=False)
     high_burn_monthly = float(high["excess_cost"].sum()) / months
+    if fuel_note:
+        trail.record(
+            section="Fee audit — fuel",
+            finding="High-burn detection status",
+            formula="skipped when per-unit mileage is unavailable/incomplete",
+            inputs={"coverage": round(coverage, 3), "note": fuel_note},
+            value=0.0,
+        )
 
     for _, r in high.iterrows():
         trail.record(
@@ -159,7 +183,7 @@ def _fuel(cfg: ClientConfig, fuel: pd.DataFrame, tcpm: TrueCpmResult, trail: Aud
         )
 
     fuel_leak_monthly = oon_penalty_monthly + high_burn_monthly
-    return (oon_gallons, oon_spend, oon_penalty_monthly, high, high_burn_monthly, fuel_leak_monthly, units)
+    return (oon_gallons, oon_spend, oon_penalty_monthly, high, high_burn_monthly, fuel_leak_monthly, units, fuel_note)
 
 
 def compute_fee_audit(cfg: ClientConfig, factoring: pd.DataFrame, fuel: pd.DataFrame, tcpm: TrueCpmResult, trail: AuditTrail) -> FeeAuditResult:
@@ -167,7 +191,7 @@ def compute_fee_audit(cfg: ClientConfig, factoring: pd.DataFrame, fuel: pd.DataF
     (total_invoice, total_fee, total_wire, blended, benchmark,
      rate_gap_monthly, wire_monthly, factoring_leak) = _factoring(cfg, factoring, months, trail)
     (oon_gallons, oon_spend, oon_penalty_monthly, high, high_burn_monthly,
-     fuel_leak, units) = _fuel(cfg, fuel, tcpm, trail)
+     fuel_leak, units, fuel_note) = _fuel(cfg, fuel, tcpm, trail)
 
     return FeeAuditResult(
         total_invoice=total_invoice,
@@ -187,4 +211,5 @@ def compute_fee_audit(cfg: ClientConfig, factoring: pd.DataFrame, fuel: pd.DataF
         factoring_total_monthly=factoring_leak,
         fuel_total_monthly=fuel_leak,
         unit_burn=units,
+        fuel_note=fuel_note,
     )

@@ -79,6 +79,11 @@ fleetvault gen-sample --client sample # (re)generate the sample fleet dataset
        # ...
    ```
 
+   Multiple monthly exports for one feed are fine — drop
+   `settlements_2026-03.csv`, `settlements_2026-04.csv`, … and they're
+   concatenated. If the client's dates are day-first (`DD/MM/YYYY`), set
+   `parsing.dayfirst: true` (or pin `parsing.date_format: "%d/%m/%Y"`).
+
    Then set their **fixed costs** and **benchmarks** in the same file:
 
    ```yaml

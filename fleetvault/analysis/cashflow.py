@@ -113,6 +113,12 @@ def compute_cashflow(cfg: ClientConfig, settlements: pd.DataFrame, factoring: pd
     by_customer = _customer_behavior(settlements, factoring)
     forecast, pinch = _forecast(cfg, tcpm)
 
+    # Per-customer factoring cost, when the factoring feed identifies customers.
+    cust_factoring = None
+    if "customer" in factoring.columns and factoring["customer"].notna().any():
+        cust_factoring = (factoring["fee"].fillna(0) + factoring["wire_fees"].fillna(0))
+        cust_factoring = cust_factoring.groupby(factoring["customer"]).sum()
+
     # Direct-bill candidate: fastest payer with a material revenue share.
     candidate = None
     saving = 0.0
@@ -120,21 +126,31 @@ def compute_cashflow(cfg: ClientConfig, settlements: pd.DataFrame, factoring: pd
     if len(eligible):
         row = eligible.sort_values("avg_days_to_pay").iloc[0]
         candidate = str(row["customer"])
-        factoring_monthly = (fees.total_fee + fees.total_wire) / tcpm.months
-        saving = float(row["revenue_share"]) * factoring_monthly
+        if cust_factoring is not None:
+            # Use the candidate's ACTUAL factored fees — a fast payer that is
+            # never factored has little to save, and we shouldn't overstate it.
+            actual = float(cust_factoring.get(candidate, 0.0))
+            saving = actual / tcpm.months
+            formula = "sum(candidate's factoring fee + wire_fees) / months"
+            inputs = {"customer": candidate, "candidate_factoring_fees": actual, "months": tcpm.months}
+        else:
+            # No per-customer factoring data: fall back to a revenue-share estimate.
+            factoring_monthly = (fees.total_fee + fees.total_wire) / tcpm.months
+            saving = float(row["revenue_share"]) * factoring_monthly
+            formula = "customer_revenue_share * (total_factoring_fees / months)  [estimate]"
+            inputs = {"customer": candidate, "revenue_share": float(row["revenue_share"]),
+                      "total_factoring_fees": fees.total_fee + fees.total_wire, "months": tcpm.months}
         trail.record(
             section="Cash flow",
             finding=f"Direct-bill saving — move {candidate} off factoring",
-            formula="customer_revenue_share * (total_factoring_fees / months)",
-            inputs={
-                "customer": candidate,
-                "revenue_share": float(row["revenue_share"]),
-                "avg_days_to_pay": float(row["avg_days_to_pay"]),
-                "total_factoring_fees": fees.total_fee + fees.total_wire,
-                "months": tcpm.months,
-            },
+            formula=formula,
+            inputs=inputs,
             value=saving,
         )
+        # If the fast payer isn't actually factored, there's no saving to claim.
+        if saving <= 0:
+            candidate = None
+            saving = 0.0
 
     trail.record(
         section="Cash flow",

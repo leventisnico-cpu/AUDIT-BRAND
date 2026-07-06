@@ -266,6 +266,11 @@ def render_pdf(res: AuditResult, pdf_path: str) -> str:
         story.append(Paragraph(b, s["bullet"], bulletText="•"))
     story.append(Spacer(1, 6))
     P("$10,000 / month &middot; your $1,500 audit fee is credited to month one &middot; cancel anytime", "gold")
+    caveats = [c for c in (res.tcpm.period_warning, res.detention.caveat, res.fees.fuel_note) if c]
+    if caveats:
+        P("Notes on this run", "sub")
+        for c in caveats:
+            story.append(Paragraph(c, s["bullet"], bulletText="•"))
     P("Methodology &amp; data sources: settlements, fuel card exports, factoring statements, and ELD dwell data provided "
       f"by the client. Figures are generated from the client's actual {res.tcpm.period_days}-day data; every figure is "
       "traceable in audit_trail.csv. FleetVault provides financial analysis, not accounting, legal, or investment advice.", "fine")

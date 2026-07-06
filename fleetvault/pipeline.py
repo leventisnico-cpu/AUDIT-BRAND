@@ -56,8 +56,8 @@ def _write_analysis_artifacts(cfg: ClientConfig, res: AuditResult) -> dict:
     res.cashflow.forecast.to_csv(os.path.join(out, "cash_forecast_13wk.csv"), index=False)
     res.cashflow.by_customer.to_csv(os.path.join(out, "customer_payment_behavior.csv"), index=False)
     res.detention.unbilled_stops.to_csv(os.path.join(out, "unbilled_detention.csv"), index=False)
-    if len(res.fees.unit_burn):
-        res.fees.unit_burn.to_csv(os.path.join(out, "fuel_unit_burn.csv"), index=False)
+    # Always write (even if empty) so the documented artifact is never silently absent.
+    res.fees.unit_burn.to_csv(os.path.join(out, "fuel_unit_burn.csv"), index=False)
 
     import csv
     with open(os.path.join(out, "findings_summary.csv"), "w", newline="", encoding="utf-8") as fh:

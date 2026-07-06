@@ -64,6 +64,17 @@ class ClientConfig:
         return float(self.data.get("data_quality", {}).get("max_fail_pct", 0.05))
 
     @property
+    def date_format(self):
+        """Optional strptime format for date columns (e.g. '%d/%m/%Y'). When set,
+        dates are parsed with this exact format instead of being inferred."""
+        return self.data.get("parsing", {}).get("date_format")
+
+    @property
+    def dayfirst(self) -> bool:
+        """Whether ambiguous dates are day-first (DD/MM/YYYY). Default False."""
+        return bool(self.data.get("parsing", {}).get("dayfirst", False))
+
+    @property
     def client_meta(self) -> Dict[str, Any]:
         return self.data.get("client", {})
 

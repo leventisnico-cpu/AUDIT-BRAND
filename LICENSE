@@ -1,0 +1,23 @@
+FleetVault Engine — Proprietary License
+
+Copyright (c) 2026 FleetVault. All rights reserved.
+
+This software and its source code (the "Software") are the confidential and
+proprietary property of FleetVault. The Software is provided for internal use by
+FleetVault and its authorized clients only.
+
+No part of the Software may be copied, modified, distributed, sublicensed,
+published, or used to provide a competing service without the prior written
+permission of FleetVault. Access to this repository does not grant any license
+to the FleetVault name, logo, or brand.
+
+Client operating data processed by the Software belongs to the client. FleetVault
+claims no ownership of client data and processes it solely to produce the
+client's audit and monitoring outputs.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. FleetVault provides financial
+analysis, not accounting, legal, or investment advice. IN NO EVENT SHALL
+FLEETVAULT BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE
+USE OF THE SOFTWARE.

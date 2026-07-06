@@ -1,0 +1,90 @@
+# ============================================================================
+# FleetVault client configuration — SAMPLE CLIENT
+# ----------------------------------------------------------------------------
+# This is the ONLY file you edit when a new client's data arrives. Point the
+# column_maps at whatever the client's export happens to call each field, set
+# their fixed costs and benchmarks, and the engine runs with no code changes.
+# ============================================================================
+
+client:
+  name: "Sample Fleet Co."
+  fleet_size: 46
+  audit_period_label: "Mar 1 – May 29, 2026"
+  prepared_by: "FleetVault Analyst"
+  prepared_date: "2026-07-05"
+
+# ----------------------------------------------------------------------------
+# Column mappings: canonical_field -> the column name in THIS client's export.
+# If a client's file omits an optional field, just leave it out — the loader
+# treats mapped-but-absent optional columns as empty rather than failing.
+# ----------------------------------------------------------------------------
+column_maps:
+  settlements:
+    load_id: load_id            # optional but strongly recommended (joins detention)
+    unit: unit                  # optional: truck/unit id — enables accurate per-unit fuel burn
+    date: date
+    origin: origin
+    dest: dest
+    customer: customer
+    rate: rate                  # total linehaul revenue for the load ($)
+    loaded_miles: loaded_miles
+    total_miles: total_miles
+    driver_pay: driver_pay
+    detention_billed: detention_billed   # optional: $ of detention already invoiced
+    days_to_pay: days_to_pay             # optional: actual days customer took to pay this load
+
+  fuel:
+    date: date
+    unit: unit
+    location: location
+    gallons: gallons
+    price: price                # $/gallon paid
+    in_network: in_network      # truthy = in-network (discount honored)
+
+  factoring:
+    date: date                  # optional (invoice date)
+    customer: customer          # optional (enables per-customer cash behavior)
+    invoice_amt: invoice_amt
+    fee: fee                    # factoring fee charged on this invoice ($)
+    wire_fees: wire_fees        # per-invoice wire / processing fee ($)
+    days_to_pay: days_to_pay
+
+  eld_dwell:
+    load_id: load_id
+    stop: stop
+    arrive: arrive              # timestamp truck arrived at stop
+    depart: depart              # timestamp truck departed stop
+
+# ----------------------------------------------------------------------------
+# Monthly fixed costs (allocated per-load by mileage in true_cpm).
+# ----------------------------------------------------------------------------
+fixed_costs_monthly:
+  insurance: 17000
+  truck_payments: 41000
+  overhead: 19000
+
+# ----------------------------------------------------------------------------
+# Benchmarks & thresholds that drive the leak findings.
+# ----------------------------------------------------------------------------
+benchmarks:
+  factoring_rate: 0.025              # market blended factoring rate to compare against
+  detention_rate_per_hour: 50.0      # $/hr billed after the free window
+  detention_free_hours: 2.0          # hours at dock before detention accrues
+  fuel_out_of_network_penalty_per_gallon: 0.34   # discount forfeited per out-of-network gallon
+  fuel_burn_threshold_pct: 0.10      # unit burn this far above comparable-lane avg is flagged
+
+# ----------------------------------------------------------------------------
+# Date parsing. Leave date_format null to auto-infer. If a client's export is
+# day-first (DD/MM/YYYY), set dayfirst: true — or pin an exact strptime format
+# (e.g. "%d/%m/%Y") to remove all ambiguity.
+# ----------------------------------------------------------------------------
+parsing:
+  date_format: null
+  dayfirst: false
+
+# ----------------------------------------------------------------------------
+# Data-quality gate: abort the run if more than this fraction of rows in any
+# feed fail to parse (never silently drop data).
+# ----------------------------------------------------------------------------
+data_quality:
+  max_fail_pct: 0.05

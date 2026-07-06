@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FleetVault — Terms, Privacy & Security</title>
+<meta name="description" content="FleetVault terms of service, privacy policy, and security overview.">
+<style>
+  :root{--ink:#0A1B2A;--panel:#0F2A43;--line:rgba(255,255,255,.10);--paper:#E7EEF4;
+    --muted:#8FA3B4;--gold:#D6A73F;--green:#34B87A;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.65}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+  a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,27,42,.8);backdrop-filter:blur(10px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:14px;color:var(--paper)}
+  .brand svg{width:20px;height:20px}
+  h1{font-size:34px;letter-spacing:-.02em;margin:40px 0 4px}
+  h2{font-size:22px;margin:44px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+  h3{font-size:16px;margin:22px 0 4px;color:var(--gold)}
+  .eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.2em;font-size:12px;color:var(--gold);font-weight:600}
+  .muted{color:var(--muted)}
+  p,li{color:#C7D4DE}ul{padding-left:20px}
+  .note{border:1px solid rgba(214,167,63,.3);background:rgba(214,167,63,.10);color:#F0D79A;border-radius:12px;padding:14px 16px;font-size:14px;margin:20px 0}
+  .toc{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0 10px;font-family:var(--mono);font-size:13px}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding:30px 0 60px;color:var(--muted);font-size:13px}
+  .mono{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2 3 6v6c0 4.4 3.8 8.3 9 10 5.2-1.7 9-5.6 9-10V6l-9-4Z" stroke="#D6A73F" stroke-width="1.6"/>
+      <path d="M8 12.5l2.6 2.6L16 9.5" stroke="#34B87A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg> FleetVault
+  </a>
+  <a href="index.html" class="muted">← Home</a>
+</div></header>
+
+<div class="wrap">
+  <span class="eyebrow" style="display:block;margin-top:40px">Legal &amp; Trust</span>
+  <h1>Terms, Privacy &amp; Security</h1>
+  <p class="muted">Last updated: 2026. These are plain-language summaries provided as a starting template.</p>
+  <div class="note"><b>Template notice:</b> This document is a drafting starting point, not legal advice.
+    Have counsel review and adapt it before you rely on it in production.</div>
+  <div class="toc"><a href="#terms">Terms of Service</a><a href="#privacy">Privacy Policy</a><a href="#security">Security</a></div>
+
+  <h2 id="terms">Terms of Service</h2>
+  <h3>The service</h3>
+  <p>FleetVault analyzes fleet operating data you provide and produces a Margin Leak Audit and, optionally,
+    ongoing monitoring (FleetVault Command). We provide <b>financial analysis, not accounting, legal, tax, or
+    investment advice.</b> Figures are estimates based on the data you supply and the benchmarks in your
+    configuration; you are responsible for decisions made from them.</p>
+  <h3>Fees</h3>
+  <p>The audit is a one-time fee; Command is a recurring subscription billed monthly and cancellable at any
+    time. Prices are shown at checkout. The audit fee is credited toward your first month of Command.</p>
+  <h3>Your responsibilities</h3>
+  <ul>
+    <li>You have the right to share the data you upload with us.</li>
+    <li>You won't misuse the service or attempt to access other clients' data.</li>
+  </ul>
+  <h3>No warranty; limitation of liability</h3>
+  <p>The service is provided "as is." To the maximum extent permitted by law, FleetVault is not liable for
+    indirect or consequential damages, and total liability is limited to the fees you paid in the prior
+    3 months.</p>
+
+  <h2 id="privacy">Privacy Policy</h2>
+  <h3>What we process</h3>
+  <p>To run an audit we process the exports you provide — settlements, fuel card data, factoring statements,
+    and ELD dwell records — plus the configuration you set (fixed costs, benchmarks, column mappings).</p>
+  <h3>How we use it</h3>
+  <p>Solely to produce your audit and monitoring outputs. <b>Your operating data is yours.</b> We do not sell it.
+    Aggregated, de-identified benchmarks (e.g. typical market rates) may inform the service, but your raw data
+    is never shared with other clients.</p>
+  <h3>Retention &amp; deletion</h3>
+  <p>Raw inputs and generated reports are stored only as long as needed to deliver and support your audit or
+    subscription. You may request deletion of your data at any time.</p>
+  <h3>Contact</h3>
+  <p>Privacy questions: <span class="mono">privacy@fleetvault</span> (replace with your real contact).</p>
+
+  <h2 id="security">Security</h2>
+  <ul>
+    <li><b>Least data, least retention.</b> We ingest only the fields the audit needs and keep them only as
+      long as necessary.</li>
+    <li><b>No secrets in code.</b> Credentials (e.g. payment keys) are read from the environment, never
+      committed to source.</li>
+    <li><b>Data-quality gate.</b> Bad or missing data halts the run with a clear message rather than producing
+      a silently wrong result.</li>
+    <li><b>Traceability.</b> Every figure in a report is reconstructable from its audit trail — no black boxes.</li>
+    <li><b>Responsible disclosure.</b> Report vulnerabilities to <span class="mono">security@fleetvault</span>;
+      see <a href="https://github.com/leventisnico-cpu/audit-brand/blob/main/SECURITY.md">SECURITY.md</a>.</li>
+  </ul>
+</div>
+
+<footer><div class="wrap">
+  FleetVault provides financial analysis, not accounting, legal, or investment advice.
+  · <a href="index.html">Home</a> · © FleetVault
+</div></footer>
+</body>
+</html>

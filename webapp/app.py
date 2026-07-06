@@ -1,0 +1,391 @@
+"""FleetVault client portal (FastAPI).
+
+Upload a fleet's four exports (or run the built-in sample), and the app runs the
+same audit engine as the CLI, shows the recoverable-margin breakdown, and serves
+the generated PDF/DOCX report + audit trail for download.
+
+Run locally:  uvicorn webapp.app:app --reload
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import os
+import uuid
+
+import yaml
+from fastapi import FastAPI, File, Form, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse
+
+from fastapi.responses import RedirectResponse
+
+from fleetvault import billing
+from fleetvault.analysis import run_analysis
+from fleetvault.config import CLIENTS_DIR, ClientConfig
+from fleetvault.ingest import DataQualityError, ingest_all
+from fleetvault.pipeline import _write_analysis_artifacts
+from fleetvault.report import build_report
+
+from .brand import esc, money, page
+
+app = FastAPI(title="FleetVault Portal")
+
+RUNS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "webapp", "runs")
+FEEDS = ["settlements", "fuel", "factoring", "eld_dwell"]
+DOWNLOADS = {
+    "Margin-Leak-Audit.pdf": "Audit report (PDF)",
+    "Margin-Leak-Audit.docx": "Audit report (Word)",
+    "audit_trail.csv": "Audit trail — every figure & formula",
+    "findings_summary.csv": "Findings summary",
+    "cash_forecast_13wk.csv": "13-week cash forecast",
+    "lane_pnl.csv": "Lane P&L",
+}
+
+
+def _default_config_data() -> dict:
+    with open(os.path.join(CLIENTS_DIR, "sample", "config.yaml"), "r", encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+def _new_run() -> tuple[str, str]:
+    run_id = uuid.uuid4().hex[:12]
+    run_dir = os.path.join(RUNS_DIR, run_id)
+    os.makedirs(os.path.join(run_dir, "raw"), exist_ok=True)
+    os.makedirs(os.path.join(run_dir, "output"), exist_ok=True)
+    return run_id, run_dir
+
+
+def _make_cfg(run_dir: str, client_name: str) -> ClientConfig:
+    data = copy.deepcopy(_default_config_data())
+    data.setdefault("client", {})["name"] = client_name or "Your Fleet"
+    return ClientConfig(
+        name=data["client"]["name"],
+        root=run_dir,
+        raw_dir=os.path.join(run_dir, "raw"),
+        output_dir=os.path.join(run_dir, "output"),
+        data=data,
+    )
+
+
+def _summarize(run_id: str, cfg: ClientConfig, res) -> dict:
+    lanes = res.lanes.lanes.sort_values("net_margin_monthly", ascending=False)
+    picked = list(lanes.head(3).itertuples()) + list(lanes.tail(3).itertuples())
+    seen, lane_rows = set(), []
+    for r in picked:
+        if r.lane in seen:
+            continue
+        seen.add(r.lane)
+        lane_rows.append({
+            "lane": r.lane, "loads": int(r.loads),
+            "rev_cpm": None if r.rev_cpm != r.rev_cpm else round(r.rev_cpm, 2),
+            "true_cpm": None if r.true_cpm != r.true_cpm else round(r.true_cpm, 2),
+            "net_monthly": round(r.net_margin_monthly, 0),
+        })
+    files = [f for f in DOWNLOADS if os.path.isfile(os.path.join(cfg.output_dir, f))]
+    return {
+        "run_id": run_id,
+        "client": cfg.name,
+        "period_days": res.tcpm.period_days,
+        "revenue": round(res.tcpm.total_revenue, 0),
+        "loads": int(len(res.tcpm.loads)),
+        "breakeven": round(res.tcpm.breakeven_cpm, 2),
+        "total_monthly": round(res.total_monthly, 0),
+        "total_annual": round(res.total_annual, 0),
+        "categories": [
+            {"label": c.label, "monthly": round(c.monthly, 0), "recoverability": c.recoverability}
+            for c in res.recovery_plan
+        ],
+        "lanes": lane_rows,
+        "warnings": [w for w in (res.tcpm.period_warning, res.detention.caveat, res.fees.fuel_note) if w],
+        "files": files,
+    }
+
+
+def _execute(cfg: ClientConfig, run_id: str) -> dict:
+    """Run the full pipeline and persist a summary. Raises DataQualityError."""
+    feeds = ingest_all(cfg)
+    res = run_analysis(cfg, feeds)
+    _write_analysis_artifacts(cfg, res)
+    build_report(res, cfg.output_dir, make_pdf=True)
+    summary = _summarize(run_id, cfg, res)
+    with open(os.path.join(cfg.output_dir, "run.json"), "w", encoding="utf-8") as fh:
+        json.dump(summary, fh)
+    return summary
+
+
+def _run_and_render(cfg: ClientConfig, run_id: str) -> HTMLResponse:
+    try:
+        summary = _execute(cfg, run_id)
+    except DataQualityError as exc:
+        return HTMLResponse(page("Audit — data quality", _error_body(str(exc))), status_code=200)
+    return HTMLResponse(page(f"{cfg.name} — Margin Leak Audit", _results_body(summary)))
+
+
+# ---------------------------------------------------------------- routes -----
+@app.get("/", response_class=HTMLResponse)
+def index() -> str:
+    return page("FleetVault — run a Margin Leak Audit", _form_body())
+
+
+@app.post("/sample", response_class=HTMLResponse)
+def run_sample() -> HTMLResponse:
+    from sample_data.generator import generate_sample_data
+    run_id, run_dir = _new_run()
+    cfg = _make_cfg(run_dir, "Sample Fleet Co.")
+    generate_sample_data(cfg.raw_dir)
+    return _run_and_render(cfg, run_id)
+
+
+@app.post("/run", response_class=HTMLResponse)
+async def run_upload(
+    client_name: str = Form(""),
+    settlements: UploadFile = File(...),
+    fuel: UploadFile = File(...),
+    factoring: UploadFile = File(...),
+    eld_dwell: UploadFile = File(...),
+) -> HTMLResponse:
+    run_id, run_dir = _new_run()
+    cfg = _make_cfg(run_dir, client_name)
+    uploads = {"settlements": settlements, "fuel": fuel, "factoring": factoring, "eld_dwell": eld_dwell}
+    for feed, up in uploads.items():
+        dest = os.path.join(cfg.raw_dir, f"{feed}.csv")
+        with open(dest, "wb") as fh:
+            fh.write(await up.read())
+    return _run_and_render(cfg, run_id)
+
+
+@app.get("/r/{run_id}", response_class=HTMLResponse)
+def results(run_id: str) -> HTMLResponse:
+    safe = os.path.basename(run_id)
+    path = os.path.join(RUNS_DIR, safe, "output", "run.json")
+    if not os.path.isfile(path):
+        return HTMLResponse(page("Not found", "<div class='card'><h1>Run not found</h1>"
+                                 "<p class='lead'>That audit has expired or never existed. "
+                                 "<a href='/'>Start a new one</a>.</p></div>"), status_code=404)
+    with open(path, encoding="utf-8") as fh:
+        return HTMLResponse(page("Margin Leak Audit", _results_body(json.load(fh))))
+
+
+@app.get("/download/{run_id}/{name}")
+def download(run_id: str, name: str):
+    safe_run, safe_name = os.path.basename(run_id), os.path.basename(name)
+    if safe_name not in DOWNLOADS:
+        return HTMLResponse("Unknown file", status_code=404)
+    path = os.path.join(RUNS_DIR, safe_run, "output", safe_name)
+    if not os.path.isfile(path):
+        return HTMLResponse("File not found", status_code=404)
+    return FileResponse(path, filename=safe_name)
+
+
+@app.get("/pricing", response_class=HTMLResponse)
+def pricing() -> str:
+    return page("FleetVault — pricing", _pricing_body())
+
+
+@app.post("/checkout/{plan}")
+def checkout(plan: str, request: Request):
+    if plan not in billing.PLANS:
+        return HTMLResponse("Unknown plan", status_code=404)
+    try:
+        url = billing.create_checkout_url(plan, str(request.base_url))
+        return RedirectResponse(url, status_code=303)
+    except billing.BillingNotConfigured as exc:
+        return HTMLResponse(page("Checkout", _billing_unconfigured(str(exc))), status_code=200)
+
+
+@app.get("/billing/success", response_class=HTMLResponse)
+def billing_success() -> str:
+    return page("Thank you", "<div class='card'><span class='eyebrow'>Payment received</span>"
+                "<h1>Welcome to FleetVault</h1><p class='lead'>Thanks — we'll be in touch to kick off "
+                "your audit. Meanwhile you can <a href='/'>run an audit</a> on your data.</p></div>")
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok", "billing_configured": billing.is_configured()}
+
+
+# ------------------------------------------------------------- JSON API ------
+# Interactive docs are auto-served by FastAPI at /docs and /redoc.
+from fastapi.responses import JSONResponse  # noqa: E402
+
+from fleetvault import __version__ as _ENGINE_VERSION  # noqa: E402
+
+
+@app.get("/api/health")
+def api_health() -> dict:
+    return {"status": "ok", "engine_version": _ENGINE_VERSION,
+            "billing_configured": billing.is_configured()}
+
+
+@app.post("/api/audit")
+async def api_audit(
+    client_name: str = Form(""),
+    settlements: UploadFile = File(...),
+    fuel: UploadFile = File(...),
+    factoring: UploadFile = File(...),
+    eld_dwell: UploadFile = File(...),
+):
+    """Run an audit from four uploaded CSVs and return the result as JSON.
+    On bad data, returns 422 with the data-quality gate message."""
+    run_id, run_dir = _new_run()
+    cfg = _make_cfg(run_dir, client_name)
+    for feed, up in {"settlements": settlements, "fuel": fuel,
+                     "factoring": factoring, "eld_dwell": eld_dwell}.items():
+        with open(os.path.join(cfg.raw_dir, f"{feed}.csv"), "wb") as fh:
+            fh.write(await up.read())
+    try:
+        return _execute(cfg, run_id)
+    except DataQualityError as exc:
+        return JSONResponse({"error": "data_quality_gate", "detail": str(exc)}, status_code=422)
+
+
+@app.post("/api/audit/sample")
+def api_audit_sample() -> dict:
+    from sample_data.generator import generate_sample_data
+    run_id, run_dir = _new_run()
+    cfg = _make_cfg(run_dir, "Sample Fleet Co.")
+    generate_sample_data(cfg.raw_dir)
+    return _execute(cfg, run_id)
+
+
+@app.get("/api/runs/{run_id}")
+def api_run(run_id: str):
+    path = os.path.join(RUNS_DIR, os.path.basename(run_id), "output", "run.json")
+    if not os.path.isfile(path):
+        return JSONResponse({"error": "not_found"}, status_code=404)
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+# ------------------------------------------------------------- rendering -----
+def _form_body() -> str:
+    fields = "".join(
+        f"""<label class="field"><span class="lab">{esc(f.replace('_',' '))} CSV</span>
+        <input type="file" name="{f}" accept=".csv" required></label>"""
+        for f in FEEDS
+    )
+    return f"""
+<div class="card">
+  <span class="eyebrow">Margin Leak Audit</span>
+  <h1>Run an audit on your fleet data</h1>
+  <p class="lead">Upload your four exports and we'll compute the recoverable margin — unprofitable lanes,
+    unbilled detention, factoring drift and fuel leakage — then generate the report and audit trail.</p>
+  <form method="post" action="/sample" style="margin-top:20px">
+    <button class="btn btn-gold" type="submit">▶ Run the sample fleet (no upload needed)</button>
+    <span class="hint" style="display:inline-block;margin-left:12px">46 trucks · 90 days · ~3,000 loads</span>
+  </form>
+</div>
+
+<div class="card">
+  <h2 style="font-size:22px">…or upload your own</h2>
+  <p class="hint">CSV headers should match the canonical fields (see the sample export / README). If a required
+    column is missing, the data-quality gate will tell you exactly what to fix — nothing is silently dropped.</p>
+  <form method="post" action="/run" enctype="multipart/form-data" style="margin-top:18px">
+    <label class="field"><span class="lab">Client / fleet name</span>
+      <input type="text" name="client_name" placeholder="Acme Freight LLC"></label>
+    <div class="grid2">{fields}</div>
+    <button class="btn btn-gold" type="submit" style="margin-top:8px">Run the audit →</button>
+  </form>
+</div>"""
+
+
+def _results_body(s: dict) -> str:
+    cats = "".join(
+        f"""<div class="cat"><span>{esc(c['label'])}<br><span class="hint">{esc(c['recoverability'])}</span></span>
+        <span class="amt">{money(c['monthly'])}</span></div>"""
+        for c in s["categories"]
+    )
+    lane_rows = ""
+    for r in s["lanes"]:
+        net = r["net_monthly"]
+        cls = "pos" if net >= 0 else "neg"
+        sign = "+" if net >= 0 else "–"
+        rev = "n/a" if r["rev_cpm"] is None else f"${r['rev_cpm']:.2f}"
+        tc = "n/a" if r["true_cpm"] is None else f"${r['true_cpm']:.2f}"
+        lane_rows += (f"<tr><td>{esc(r['lane'])}</td><td>{r['loads']}</td><td>{rev}</td>"
+                      f"<td>{tc}</td><td class='{cls}'>{sign}{money(abs(net))}</td></tr>")
+    warnings = "".join(f"<div class='warn'>! {esc(w)}</div>" for w in s.get("warnings", []))
+    files = "".join(
+        f"<a class='chip' href='/download/{esc(s['run_id'])}/{esc(f)}'>↓ {esc(DOWNLOADS[f])}</a>"
+        for f in s["files"]
+    )
+    return f"""
+<div class="card">
+  <span class="eyebrow">Recoverable margin found · {esc(s['client'])}</span>
+  <div class="readout">{money(s['total_monthly'])}</div>
+  <div class="muted">per month · <span class="mono">{money(s['total_annual'])}</span> a year ·
+    from {esc(s['period_days'])} days · {esc(f"{s['loads']:,}")} loads ·
+    breakeven <span class="mono">${esc(f"{s['breakeven']:.2f}")}</span>/mi</div>
+  <div class="cats">{cats}</div>
+  {warnings}
+  <div class="chips" style="margin-top:22px">{files}</div>
+</div>
+
+<div class="card">
+  <h2 style="font-size:20px">Lane &amp; customer profitability</h2>
+  <p class="hint">True cost per mile after fuel, driver pay, deadhead and allocated fixed cost. Losses in red.</p>
+  <div class="tscroll"><table>
+    <thead><tr><th>Lane</th><th>Loads</th><th>Rev / mi</th><th>True cost / mi</th><th>Net margin / mo</th></tr></thead>
+    <tbody>{lane_rows}</tbody>
+  </table></div>
+</div>
+
+<div class="card" style="text-align:center">
+  <p class="lead" style="margin:0 auto">Every figure above is traceable — download the audit trail to reconstruct any number by hand.</p>
+  <a class="btn btn-ghost" href="/" style="margin-top:16px">Run another audit</a>
+</div>"""
+
+
+def _pricing_body() -> str:
+    configured = billing.is_configured()
+    cards = ""
+    for plan, meta in billing.PLANS.items():
+        cta = (f"<form method='post' action='/checkout/{plan}' style='margin-top:18px'>"
+               f"<button class='btn btn-gold' type='submit'>"
+               f"{'Get the audit' if plan == 'audit' else 'Start Command'} →</button></form>")
+        cards += f"""<div class="card">
+          <span class="eyebrow">{esc(meta['cadence'])}</span>
+          <h2 style="font-size:22px;margin-top:8px">{esc(meta['name'])}</h2>
+          <div class="readout" style="font-size:34px;margin:8px 0 2px">{esc(meta['price_label'])}</div>
+          <p class="muted" style="font-size:15px">{esc(meta['blurb'])}</p>
+          {cta}
+        </div>"""
+    note = "" if configured else (
+        "<div class='warn'>Billing isn't configured on this server yet — set your Stripe keys and price IDs "
+        "to enable live checkout. The buttons still work; they'll show setup instructions until then.</div>")
+    return f"""
+<div class="card">
+  <span class="eyebrow">Pricing</span>
+  <h1>Find the leaks. Keep them closed.</h1>
+  <p class="lead">Start with a one-time audit; keep it fixed with continuous monitoring.</p>
+  {note}
+</div>
+<div class="grid2">{cards}</div>"""
+
+
+def _billing_unconfigured(msg: str) -> str:
+    return f"""
+<div class="card">
+  <span class="eyebrow">Checkout</span>
+  <h1>Billing isn't set up yet</h1>
+  <p class="lead">This server doesn't have Stripe configured, so there's nothing to charge against.</p>
+  <div class="err">{esc(msg)}</div>
+  <p class="hint" style="margin-top:14px">Set <span class="mono">STRIPE_SECRET_KEY</span>,
+    <span class="mono">STRIPE_PRICE_AUDIT</span> and <span class="mono">STRIPE_PRICE_COMMAND</span>,
+    then this button opens Stripe Checkout.</p>
+  <a class="btn btn-ghost" href="/pricing" style="margin-top:18px">← Back to pricing</a>
+</div>"""
+
+
+def _error_body(msg: str) -> str:
+    return f"""
+<div class="card">
+  <span class="eyebrow">Data quality gate</span>
+  <h1>We stopped before producing a report</h1>
+  <p class="lead">Your data didn't pass the quality gate — so rather than hand you a wrong number, here's exactly
+    what to fix. Nothing was dropped.</p>
+  <div class="err">{esc(msg)}</div>
+  <a class="btn btn-ghost" href="/" style="margin-top:20px">← Try again</a>
+</div>"""

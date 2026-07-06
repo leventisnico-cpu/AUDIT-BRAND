@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fleetvault-engine"
+version = "0.1.0"
+description = "FleetVault Engine — turn raw fleet data exports into a Margin Leak Audit report."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "pandas>=2.0",
+    "PyYAML>=6.0",
+    "python-docx>=1.1",
+    # PDF is a required deliverable; reportlab guarantees output even when
+    # LibreOffice/soffice isn't on PATH (LibreOffice is used first when present).
+    "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+# Client portal web app (webapp/)
+web = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "python-multipart>=0.0.9"]
+# Stripe billing (portal checkout) — optional; the app runs without it.
+billing = ["stripe>=7.0"]
+test = ["pytest>=7.0", "fastapi>=0.110", "python-multipart>=0.0.9", "httpx>=0.27"]
+
+[project.scripts]
+fleetvault = "fleetvault.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fleetvault*", "sample_data*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning:starlette.*",
+    "ignore:.*httpx.*starlette.testclient.*:UserWarning",
+]

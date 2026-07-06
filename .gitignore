@@ -1,4 +1,30 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Per-client data & generated artifacts are reproducible — not source.
+clients/*/raw/*.csv
+clients/*/output/*
+!clients/*/raw/.gitkeep
+!clients/*/output/.gitkeep
+
+# portal run artifacts (generated per audit)
+webapp/runs/
+
+# scratch
+*_preview_*.png
+website/_*.png
+
+# Command snapshots & ledger (per-client runtime state)
+clients/*/command/
+
+# fmcsa-prospector outputs
 prospects.csv
 email_finder_upload.csv
 prospector.log
-__pycache__/

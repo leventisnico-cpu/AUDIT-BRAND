@@ -1,0 +1,53 @@
+name: Deploy marketing site to GitHub Pages
+
+# Publishes the static marketing site in website/ to GitHub Pages.
+# One-time setup: repo Settings → Pages → Build and deployment → Source:
+# "GitHub Actions". After that this runs automatically on every change to
+# website/ (and can be triggered manually from the Actions tab).
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "website/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never run two deployments at once; let a newer one supersede an in-flight one.
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Stage the site (exclude the artifact twin)
+        run: |
+          mkdir -p _site
+          cp website/index.html website/legal.html _site/
+          # Friendly default doc for the Pages root, if a visitor hits /
+          test -f website/index.html && cp website/index.html _site/index.html
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

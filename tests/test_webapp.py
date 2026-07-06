@@ -113,6 +113,19 @@ def test_api_run_not_found():
     assert client.get("/api/runs/nope").status_code == 404
 
 
+def test_ceo_deck_renders():
+    r = client.get("/ceo")
+    assert r.status_code == 200
+    assert "Operations overview" in r.text
+    assert "Client roster" in r.text
+
+
+def test_api_overview_shape():
+    body = client.get("/api/overview").json()
+    assert "kpis" in body and "clients" in body and "recent_runs" in body
+    assert "mrr" in body["kpis"]
+
+
 def test_upload_with_bad_data_hits_quality_gate():
     # settlements missing the required 'rate' column -> gate message, not a crash
     bad = b"date,origin,dest,customer,loaded_miles,total_miles,driver_pay\n2026-03-01,A,B,C,100,110,60\n"

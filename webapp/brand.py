@@ -77,6 +77,21 @@ td.pos{color:var(--green)} td.neg{color:var(--red)}
 .warn{border:1px solid var(--gold-soft);background:var(--gold-soft);color:#F0D79A;border-radius:12px;padding:14px 16px;font-size:14px;margin-top:16px}
 .err{border:1px solid var(--red-soft);background:var(--red-soft);color:#F3B7AC;border-radius:12px;padding:16px 18px;margin-top:16px;white-space:pre-wrap;font-family:var(--mono);font-size:13px}
 .foot{border-top:1px solid var(--line);margin-top:40px;padding:26px 0;color:var(--muted-2);font-size:12.5px}
+/* ---- CEO command deck ---- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}}
+.tile{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}
+.tile .k{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--muted)}
+.tile .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
+.tile .v.g{color:var(--green)} .tile .v.gold{color:var(--gold)} .tile .v.p{color:var(--paper)}
+.tile .sub{color:var(--muted-2);font-size:12.5px;margin-top:4px}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--green))}
+.pill{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);display:inline-block}
+.pill.command{color:var(--green);border-color:var(--green-soft);background:var(--green-soft)}
+.pill.audited{color:var(--gold);border-color:var(--gold-soft);background:var(--gold-soft)}
+.pill.prospect{color:var(--muted);background:rgba(255,255,255,.03)}
 """
 
 _MARK = ('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">'
@@ -104,7 +119,8 @@ def page(title: str, body: str) -> str:
 </head><body>
 <header class="nav"><div class="wrap nav-inner">
   <a class="brand" href="/">{_MARK} FleetVault</a>
-  <span style="display:flex;gap:12px;align-items:center">
+  <span style="display:flex;gap:14px;align-items:center">
+    <a href="/ceo" style="color:var(--muted);font-size:14px">Command Deck</a>
     <a href="/pricing" style="color:var(--muted);font-size:14px">Pricing</a>
     <a class="btn btn-ghost" href="/">New audit</a>
   </span>

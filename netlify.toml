@@ -1,0 +1,12 @@
+# Netlify deploy config — publishes the static marketing site in website/.
+# Works with a PRIVATE repo on Netlify's free tier: connect the repo in the
+# Netlify dashboard, and this file does the rest (no build step, serve website/).
+[build]
+  publish = "website"
+  command = ""
+
+# Pretty URLs: /legal instead of /legal.html
+[[redirects]]
+  from = "/legal"
+  to = "/legal.html"
+  status = 200

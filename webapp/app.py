@@ -12,15 +12,15 @@ from __future__ import annotations
 import copy
 import json
 import os
+import secrets
 import uuid
 
 import yaml
-from fastapi import FastAPI, File, Form, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
 
-from fastapi.responses import RedirectResponse
-
-from fleetvault import billing
+from fleetvault import billing, dashboard
 from fleetvault.analysis import run_analysis
 from fleetvault.config import CLIENTS_DIR, ClientConfig
 from fleetvault.ingest import DataQualityError, ingest_all
@@ -33,6 +33,39 @@ app = FastAPI(title="FleetVault Portal")
 
 RUNS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "webapp", "runs")
 FEEDS = ["settlements", "fuel", "factoring", "eld_dwell"]
+MAX_UPLOAD_BYTES = 30 * 1024 * 1024  # 30 MB per file — reject oversized uploads
+
+# --- admin auth (protects the CEO deck / brand-wide financials) --------------
+# Credentials come from the environment. If unset, admin surfaces are LOCKED by
+# default (503) rather than exposing brand financials — secure by default.
+_basic = HTTPBasic(auto_error=False)
+
+
+def require_admin(credentials: HTTPBasicCredentials = Depends(_basic)) -> bool:
+    user = os.environ.get("FLEETVAULT_ADMIN_USER")
+    pw = os.environ.get("FLEETVAULT_ADMIN_PASSWORD")
+    if not user or not pw:
+        raise HTTPException(
+            status_code=503,
+            detail="Admin area is locked. Set FLEETVAULT_ADMIN_USER and FLEETVAULT_ADMIN_PASSWORD to enable it.",
+        )
+    if credentials is None or not (
+        secrets.compare_digest(credentials.username, user)
+        and secrets.compare_digest(credentials.password, pw)
+    ):
+        raise HTTPException(status_code=401, detail="Not authenticated",
+                            headers={"WWW-Authenticate": "Basic"})
+    return True
+
+
+async def _save_upload(up: UploadFile, dest: str) -> None:
+    data = await up.read()
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413,
+                            detail=f"{up.filename or 'file'} exceeds the "
+                                   f"{MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit.")
+    with open(dest, "wb") as fh:
+        fh.write(data)
 DOWNLOADS = {
     "Margin-Leak-Audit.pdf": "Audit report (PDF)",
     "Margin-Leak-Audit.docx": "Audit report (Word)",
@@ -149,9 +182,7 @@ async def run_upload(
     cfg = _make_cfg(run_dir, client_name)
     uploads = {"settlements": settlements, "fuel": fuel, "factoring": factoring, "eld_dwell": eld_dwell}
     for feed, up in uploads.items():
-        dest = os.path.join(cfg.raw_dir, f"{feed}.csv")
-        with open(dest, "wb") as fh:
-            fh.write(await up.read())
+        await _save_upload(up, os.path.join(cfg.raw_dir, f"{feed}.csv"))
     return _run_and_render(cfg, run_id)
 
 
@@ -176,6 +207,18 @@ def download(run_id: str, name: str):
     if not os.path.isfile(path):
         return HTMLResponse("File not found", status_code=404)
     return FileResponse(path, filename=safe_name)
+
+
+@app.get("/ceo", response_class=HTMLResponse)
+def ceo(_: bool = Depends(require_admin)) -> str:
+    overview = dashboard.collect_overview(runs_dir=RUNS_DIR)
+    return page("FleetVault — Command Deck", _ceo_body(overview))
+
+
+@app.get("/api/overview")
+def api_overview(_: bool = Depends(require_admin)) -> dict:
+    o = dashboard.collect_overview(runs_dir=RUNS_DIR)
+    return {"kpis": o["kpis"], "clients": o["clients"], "recent_runs": o["recent_runs"]}
 
 
 @app.get("/pricing", response_class=HTMLResponse)
@@ -233,8 +276,7 @@ async def api_audit(
     cfg = _make_cfg(run_dir, client_name)
     for feed, up in {"settlements": settlements, "fuel": fuel,
                      "factoring": factoring, "eld_dwell": eld_dwell}.items():
-        with open(os.path.join(cfg.raw_dir, f"{feed}.csv"), "wb") as fh:
-            fh.write(await up.read())
+        await _save_upload(up, os.path.join(cfg.raw_dir, f"{feed}.csv"))
     try:
         return _execute(cfg, run_id)
     except DataQualityError as exc:
@@ -336,6 +378,92 @@ def _results_body(s: dict) -> str:
   <p class="lead" style="margin:0 auto">Every figure above is traceable — download the audit trail to reconstruct any number by hand.</p>
   <a class="btn btn-ghost" href="/" style="margin-top:16px">Run another audit</a>
 </div>"""
+
+
+def _ceo_body(o: dict) -> str:
+    k = o["kpis"]
+    fmt_ts = o["fmt_ts"]
+
+    def tile(label, value, cls="p", sub=""):
+        return (f"<div class='tile'><div class='k'>{esc(label)}</div>"
+                f"<div class='v {cls}'>{value}</div>"
+                f"<div class='sub'>{sub}</div></div>")
+
+    tiles = "".join([
+        tile("Recurring revenue", money(k["mrr"]), "g", f"{money(k['arr'])} ARR · {k['clients_on_command']} on Command"),
+        tile("Recovered for clients", money(k["recovered_for_clients_monthly"]) + "<span style='font-size:14px'>/mo</span>",
+             "gold", f"of {money(k['identified_for_clients_monthly'])}/mo found"),
+        tile("Active clients", str(k["clients_total"]),
+             "p", f"{k['clients_on_command']} command · {k['clients_audited'] - k['clients_on_command']} audited · {k['clients_prospect']} prospect"),
+        tile("Pipeline leads", f"{k['pipeline_leads']:,}", "p", "fmcsa prospects sourced"),
+    ])
+
+    # recovery progress
+    pct = k["recovery_pct"]
+    recovery = f"""
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+        <h2 style="font-size:19px">Recovered Value ledger</h2>
+        <span class="mono muted">{money(k['recovered_for_clients_monthly'])} banked / {money(k['identified_for_clients_monthly'])} found · {pct:.0f}%</span>
+      </div>
+      <div class="bar"><i style="width:{min(100.0, max(2.0, pct)):.1f}%"></i></div>
+      <div class="sub" style="color:var(--muted-2);margin-top:10px">
+        Audit revenue booked: <span class="mono">{money(k['audit_revenue_booked'])}</span> ·
+        Open below-breakeven lanes across clients: <span class="mono">{k['open_losing_lanes']}</span>
+      </div>
+    </div>"""
+
+    # client roster
+    rows = ""
+    for c in o["clients"]:
+        rows += (f"<tr><td>{esc(c['name'])}</td>"
+                 f"<td><span class='pill {c['stage']}'>{c['stage']}</span></td>"
+                 f"<td>{money(c['identified_monthly'])}</td>"
+                 f"<td class='pos'>{money(c['recovered_monthly'])}</td>"
+                 f"<td>{c['losing_lanes']}</td>"
+                 f"<td class='muted'>{esc(fmt_ts(c['last_updated']))}</td></tr>")
+    if not rows:
+        rows = "<tr><td colspan='6' class='muted'>No clients yet — run an audit to populate the deck.</td></tr>"
+    roster = f"""
+    <div class="card">
+      <h2 style="font-size:19px">Client roster</h2>
+      <p class="hint">Every client and where they are in the funnel — prospect → audited → on Command.</p>
+      <div class="tscroll"><table>
+        <thead><tr><th>Client</th><th>Stage</th><th>Found / mo</th><th>Recovered / mo</th><th>Losing lanes</th><th>Last activity</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table></div>
+    </div>"""
+
+    # recent activity
+    act = ""
+    for r in o["recent_runs"]:
+        link = f"/r/{esc(r['run_id'])}" if r["run_id"] else "#"
+        act += (f"<tr><td>{esc(r['client'])}</td><td>{money(r['total_monthly'])}</td>"
+                f"<td class='muted'>{esc(fmt_ts(r['ts']))}</td>"
+                f"<td><a class='chip' href='{link}'>open →</a></td></tr>")
+    activity = "" if not act else f"""
+    <div class="card">
+      <h2 style="font-size:19px">Recent audits run</h2>
+      <div class="tscroll"><table>
+        <thead><tr><th>Client</th><th>Recoverable / mo</th><th>When (UTC)</th><th></th></tr></thead>
+        <tbody>{act}</tbody>
+      </table></div>
+    </div>"""
+
+    return f"""
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+    <div>
+      <span class="eyebrow">Command Deck · oversee the whole brand</span>
+      <h1 style="margin-top:8px">Operations overview</h1>
+    </div>
+    <a class="chip" href="/api/overview">JSON</a>
+  </div>
+  <div class="tiles">{tiles}</div>
+</div>
+{recovery}
+{roster}
+{activity}"""
 
 
 def _pricing_body() -> str:

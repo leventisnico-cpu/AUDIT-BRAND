@@ -28,3 +28,6 @@ clients/*/command/
 prospects.csv
 email_finder_upload.csv
 prospector.log
+
+# local env (never commit secrets)
+.env

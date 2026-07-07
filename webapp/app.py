@@ -15,6 +15,14 @@ import os
 import secrets
 import uuid
 
+# Load a local .env if present (no-op on hosts that inject env vars directly).
+try:  # pragma: no cover - convenience only
+    from dotenv import load_dotenv
+
+    load_dotenv()
+except Exception:
+    pass
+
 import yaml
 from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse

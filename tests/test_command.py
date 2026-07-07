@@ -59,7 +59,7 @@ def test_ledger_identifies_and_recovers(audit, tmp_path):
     ledger = RecoveredValueLedger(str(tmp_path))
     ledger.record_audit(res, "2026-07-06")
     s = ledger.summary()
-    assert s["categories"] == 4
+    assert s["categories"] == 6
     assert abs(s["identified_monthly"] - res.total_monthly) < 1.0
     assert s["recovered_monthly"] == 0.0
 
@@ -78,4 +78,4 @@ def test_ledger_upsert_is_idempotent(audit, tmp_path):
     ledger = RecoveredValueLedger(str(tmp_path))
     ledger.record_audit(res, "2026-07-06")
     ledger.record_audit(res, "2026-07-13")  # same categories, should not duplicate
-    assert ledger.summary()["categories"] == 4
+    assert ledger.summary()["categories"] == 6

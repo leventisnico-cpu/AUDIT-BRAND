@@ -103,8 +103,8 @@ def test_api_sample_audit_returns_json():
     r = client.post("/api/audit/sample")
     assert r.status_code == 200
     body = r.json()
-    assert 11000 <= body["total_monthly"] <= 14000
-    assert len(body["categories"]) == 4
+    assert 20000 <= body["total_monthly"] <= 30000
+    assert len(body["categories"]) == 6
     assert body["run_id"]
     # the run is retrievable via the API
     assert client.get(f"/api/runs/{body['run_id']}").json()["total_monthly"] == body["total_monthly"]

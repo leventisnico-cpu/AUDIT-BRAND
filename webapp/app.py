@@ -174,6 +174,7 @@ def _summarize(run_id: str, cfg: ClientConfig, res) -> dict:
         "breakeven": round(res.tcpm.breakeven_cpm, 2),
         "total_monthly": round(res.total_monthly, 0),
         "total_annual": round(res.total_annual, 0),
+        "roi_multiple": round(res.roi_multiple, 1),
         "categories": [
             {"label": c.label, "monthly": round(c.monthly, 0), "recoverability": c.recoverability}
             for c in res.recovery_plan
@@ -491,7 +492,9 @@ def _results_body(s: dict) -> str:
   <div class="readout">{money(s['total_monthly'])}</div>
   <div class="muted">per month · <span class="mono">{money(s['total_annual'])}</span> a year ·
     from {esc(s['period_days'])} days · {esc(f"{s['loads']:,}")} loads ·
-    breakeven <span class="mono">${esc(f"{s['breakeven']:.2f}")}</span>/mi</div>
+    breakeven <span class="mono">${esc(f"{s['breakeven']:.2f}")}</span>/mi{
+    f" · <span class='mono' style='color:var(--green)'>{s['roi_multiple']}× ROI on Command</span>"
+    if s.get('roi_multiple') else ""}</div>
   <div class="cats">{cats}</div>
   {warnings}
   <div class="chips" style="margin-top:22px">{files}</div>
@@ -704,7 +707,10 @@ def _pricing_body() -> str:
 <div class="card">
   <span class="eyebrow">Pricing</span>
   <h1>Find the leaks. Keep them closed.</h1>
-  <p class="lead">Start with a one-time audit; keep it fixed with continuous monitoring.</p>
+  <p class="lead">Start with a one-time audit; keep it fixed with continuous monitoring —
+    backed by the <b style="color:var(--green)">FleetVault 5× Pledge</b>: if your audit doesn't
+    identify at least five times your Command subscription in recoverable margin, Command is
+    free until it does.</p>
   {note}
 </div>
 <div class="grid2">{cards}</div>"""

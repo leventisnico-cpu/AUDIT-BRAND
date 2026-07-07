@@ -20,7 +20,7 @@ def test_run_operations_full_loop(tmp_path):
     agents = {a["agent"]: a for a in digest["agents"]}
     assert set(agents) == {"Prospector", "Analyst", "CommandOfficer", "Outreach", "CFO"}
     # Analyst surfaced the recoverable total
-    assert 11000 <= agents["Analyst"]["metrics"]["total_monthly"] <= 14000
+    assert 20000 <= agents["Analyst"]["metrics"]["total_monthly"] <= 30000
     # CommandOfficer produced alerts
     assert agents["CommandOfficer"]["metrics"]["alerts"] >= 1
     # CFO rolled up MRR (sample became a Command client via the ledger)

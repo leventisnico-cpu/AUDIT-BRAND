@@ -72,6 +72,16 @@ benchmarks:
   detention_free_hours: 2.0          # hours at dock before detention accrues
   fuel_out_of_network_penalty_per_gallon: 0.34   # discount forfeited per out-of-network gallon
   fuel_burn_threshold_pct: 0.10      # unit burn this far above comparable-lane avg is flagged
+  command_price_monthly: 10000       # what Command costs — drives the ROI multiple
+  # Market rate benchmarks (drive under-market pricing + deadhead monetization).
+  market_rate_per_mile: 2.50         # fallback market $/loaded-mile
+  market_rate_tolerance: 0.02        # flag lanes >2% under market
+  backhaul_capture_pct: 0.20         # share of deadhead realistically convertible
+  market_rates:                      # per-lane market $/mile (overrides fallback)
+    "Memphis – Atlanta": 2.54
+    "Dallas – Houston": 2.52
+    "Houston – San Antonio": 2.50
+    "Dallas – Oklahoma City": 2.51
 
 # ----------------------------------------------------------------------------
 # Date parsing. Leave date_format null to auto-infer. If a client's export is

@@ -1,0 +1,65 @@
+client:
+  name: Enterprise Fleet Co.
+  fleet_size: 240
+  audit_period_label: Mar 1 – May 29, 2026
+  prepared_by: FleetVault Analyst
+  prepared_date: '2026-07-05'
+column_maps:
+  settlements:
+    load_id: load_id
+    unit: unit
+    date: date
+    origin: origin
+    dest: dest
+    customer: customer
+    rate: rate
+    loaded_miles: loaded_miles
+    total_miles: total_miles
+    driver_pay: driver_pay
+    detention_billed: detention_billed
+    days_to_pay: days_to_pay
+  fuel:
+    date: date
+    unit: unit
+    location: location
+    gallons: gallons
+    price: price
+    in_network: in_network
+  factoring:
+    date: date
+    customer: customer
+    invoice_amt: invoice_amt
+    fee: fee
+    wire_fees: wire_fees
+    days_to_pay: days_to_pay
+  eld_dwell:
+    load_id: load_id
+    stop: stop
+    arrive: arrive
+    depart: depart
+fixed_costs_monthly:
+  insurance: 88700
+  truck_payments: 213900
+  overhead: 99100
+benchmarks:
+  factoring_rate: 0.025
+  detention_rate_per_hour: 50.0
+  detention_free_hours: 2.0
+  fuel_out_of_network_penalty_per_gallon: 0.34
+  fuel_burn_threshold_pct: 0.1
+  command_price_monthly: 10000
+  market_rate_per_mile: 2.5
+  market_rate_tolerance: 0.02
+  backhaul_capture_pct: 0.2
+  market_rates:
+    Memphis – Atlanta: 2.54
+    Dallas – Houston: 2.52
+    Houston – San Antonio: 2.5
+    Dallas – Oklahoma City: 2.51
+parsing:
+  date_format: null
+  dayfirst: false
+data_quality:
+  max_fail_pct: 0.05
+sample_data:
+  trucks: 240

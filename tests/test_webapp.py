@@ -13,8 +13,24 @@ from webapp.app import app  # noqa: E402
 client = TestClient(app)
 
 
-def test_index_serves_form():
+def test_root_serves_marketing_site():
     r = client.get("/")
+    assert r.status_code == 200
+    assert "Margin Leak Audit" in r.text            # marketing hero
+    assert "Know every mile" in r.text
+    # the funnel CTA points at real checkout, not a mailto
+    assert 'href="/pricing"' in r.text and "mailto:" not in r.text
+
+
+def test_legal_served_on_portal():
+    for path in ("/legal", "/legal.html"):
+        r = client.get(path)
+        assert r.status_code == 200
+        assert "Terms, Privacy" in r.text
+
+
+def test_audit_form_moved_to_audit():
+    r = client.get("/audit")
     assert r.status_code == 200
     assert "Run an audit" in r.text
     assert 'action="/sample"' in r.text

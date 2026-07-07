@@ -205,7 +205,30 @@ def _run_and_render(cfg: ClientConfig, run_id: str) -> HTMLResponse:
 
 
 # ---------------------------------------------------------------- routes -----
-@app.get("/", response_class=HTMLResponse)
+# The portal serves the marketing site itself, so one deployment launches the
+# whole brand — site, funnel, checkout, accounts, CEO deck — on one origin.
+WEBSITE_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "website")
+
+
+@app.get("/", include_in_schema=False)
+@app.get("/index.html", include_in_schema=False)
+def marketing_home() -> FileResponse:
+    return FileResponse(os.path.join(WEBSITE_DIR, "index.html"), media_type="text/html")
+
+
+@app.get("/legal", include_in_schema=False)
+@app.get("/legal.html", include_in_schema=False)
+def marketing_legal() -> FileResponse:
+    return FileResponse(os.path.join(WEBSITE_DIR, "legal.html"), media_type="text/html")
+
+
+@app.get("/favicon.svg", include_in_schema=False)
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon() -> FileResponse:
+    return FileResponse(os.path.join(WEBSITE_DIR, "favicon.svg"), media_type="image/svg+xml")
+
+
+@app.get("/audit", response_class=HTMLResponse)
 def index() -> str:
     return page("FleetVault — run a Margin Leak Audit", _form_body())
 
@@ -242,7 +265,7 @@ def results(run_id: str) -> HTMLResponse:
     if not os.path.isfile(path):
         return HTMLResponse(page("Not found", "<div class='card'><h1>Run not found</h1>"
                                  "<p class='lead'>That audit has expired or never existed. "
-                                 "<a href='/'>Start a new one</a>.</p></div>"), status_code=404)
+                                 "<a href='/audit'>Start a new one</a>.</p></div>"), status_code=404)
     with open(path, encoding="utf-8") as fh:
         return HTMLResponse(page("Margin Leak Audit", _results_body(json.load(fh))))
 
@@ -485,7 +508,7 @@ def _results_body(s: dict) -> str:
 
 <div class="card" style="text-align:center">
   <p class="lead" style="margin:0 auto">Every figure above is traceable — download the audit trail to reconstruct any number by hand.</p>
-  <a class="btn btn-ghost" href="/" style="margin-top:16px">Run another audit</a>
+  <a class="btn btn-ghost" href="/audit" style="margin-top:16px">Run another audit</a>
 </div>"""
 
 
@@ -656,7 +679,7 @@ def _account_body(acct: dict) -> str:
   </div>
   <p class="hint" style="margin-top:18px">Member since {esc(str(acct.get('created_at','')))} (unix).
     Questions or changes to your subscription? Contact your FleetVault rep.</p>
-  <a class="btn btn-ghost" href="/" style="margin-top:12px">Run an audit →</a>
+  <a class="btn btn-ghost" href="/audit" style="margin-top:12px">Run an audit →</a>
 </div>"""
 
 
@@ -709,5 +732,5 @@ def _error_body(msg: str) -> str:
   <p class="lead">Your data didn't pass the quality gate — so rather than hand you a wrong number, here's exactly
     what to fix. Nothing was dropped.</p>
   <div class="err">{esc(msg)}</div>
-  <a class="btn btn-ghost" href="/" style="margin-top:20px">← Try again</a>
+  <a class="btn btn-ghost" href="/audit" style="margin-top:20px">← Try again</a>
 </div>"""

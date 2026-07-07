@@ -35,3 +35,6 @@ prospector.log
 # accounts database (runtime state)
 instance/
 *.db
+
+# autonomous operations output (runtime)
+operations/

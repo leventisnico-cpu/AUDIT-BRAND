@@ -166,6 +166,26 @@ def cmd_command(args) -> int:
     return 0
 
 
+def cmd_agents(args) -> int:
+    from .agents import CREW, run_operations
+    if args.action == "list":
+        print(_c(f"\n{BANNER} — worker agents", "1"))
+        for cls in CREW:
+            print(f"  {cls.name:<16} {cls.role}")
+        print()
+        return 0
+    only = [x.strip() for x in args.only.split(",")] if args.only else None
+    print(_c(f"\n{BANNER} — operations run [{args.client}]", "1"))
+    digest = run_operations(client=args.client, only=only)
+    for a in digest["agents"]:
+        mark = "✓" if a["ok"] else "✗"
+        color = "1;32" if a["ok"] else "1;31"
+        print(_c(f"  {mark} {a['agent']:<16}", color) + a["summary"])
+    print(_c(f"\n  Operations {'OK' if digest['ok'] else 'had failures'} · digest → operations/latest.json\n",
+             "1" if digest["ok"] else "1;31"))
+    return 0 if digest["ok"] else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="fleetvault", description=BANNER)
     sub = p.add_subparsers(dest="command", required=True)
@@ -198,6 +218,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--recovered", metavar="CATEGORY",
                     help="ledger: mark a category (lanes|detention|factoring|fuel) recovered")
     sp.set_defaults(func=cmd_command)
+
+    sp = sub.add_parser("agents", help="autonomous worker agents (daily operations)")
+    add_client(sp)
+    sp.add_argument("action", choices=["run", "list"], help="run the crew | list the agents")
+    sp.add_argument("--only", metavar="NAMES", help="comma-separated agent names to run")
+    sp.set_defaults(func=cmd_agents)
     return p
 
 

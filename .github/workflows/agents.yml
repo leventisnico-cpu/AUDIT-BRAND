@@ -1,0 +1,35 @@
+name: Daily operations (worker agents)
+
+# Runs the autonomous worker-agent crew on a schedule: prospect → audit →
+# monitor → draft outreach → roll up. Uses the local sample census (no network),
+# so it runs the same in CI as in production. Point --client at a real client and
+# swap in a live census download to operate real accounts.
+
+on:
+  schedule:
+    - cron: "0 12 * * *"   # daily at 12:00 UTC
+  workflow_dispatch:
+
+jobs:
+  operate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: pip install -e ".[web]"
+
+      - name: Run the worker-agent crew
+        run: fleetvault agents run --client sample
+
+      - name: Upload operations digest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: operations-digest
+          path: operations/
+          if-no-files-found: warn

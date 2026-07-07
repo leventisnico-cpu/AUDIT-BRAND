@@ -31,3 +31,7 @@ prospector.log
 
 # local env (never commit secrets)
 .env
+
+# accounts database (runtime state)
+instance/
+*.db

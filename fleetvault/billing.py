@@ -90,10 +90,28 @@ def create_checkout_url(plan: str, base_url: str) -> str:
 
     stripe.api_key = cfg.secret_key
     base = base_url.rstrip("/")
-    session = stripe.checkout.Session.create(
+    success = cfg.success_url or f"{base}/billing/success"
+    # carry the session id so the success page can confirm & provision immediately
+    success += ("&" if "?" in success else "?") + "session_id={CHECKOUT_SESSION_ID}"
+    kwargs = dict(
         mode=PLANS[plan]["mode"],
         line_items=[{"price": price_id, "quantity": 1}],
-        success_url=cfg.success_url or f"{base}/billing/success",
+        success_url=success,
         cancel_url=cfg.cancel_url or f"{base}/pricing",
+        metadata={"plan": plan},
     )
+    if PLANS[plan]["mode"] == "payment":
+        kwargs["customer_creation"] = "always"  # so one-time buyers also get a customer id
+    session = stripe.checkout.Session.create(**kwargs)
     return session.url
+
+
+def retrieve_checkout_session(session_id: str) -> dict:
+    """Fetch a completed Checkout Session (for the success page to provision)."""
+    cfg = load_config()
+    if cfg is None:
+        raise BillingNotConfigured("STRIPE_SECRET_KEY is not set.")
+    import stripe
+    stripe.api_key = cfg.secret_key
+    s = stripe.checkout.Session.retrieve(session_id, expand=["customer_details"])
+    return dict(s)

@@ -15,18 +15,19 @@ def test_sample_generates_expected_volume(sample_client):
     assert info["eld_stops"] == info["loads"]
 
 
-def test_total_findings_about_12k(audit):
+def test_total_findings_about_25k(audit):
     _, _, res = audit
-    # sample fleet must yield ~$12k/month total findings
-    assert 11500 <= res.total_monthly <= 13500, f"total={res.total_monthly:.0f}"
-    # a tighter regression band around the seeded value
-    assert abs(res.total_monthly - 12600) <= 900, f"total={res.total_monthly:.0f}"
+    # 46-truck sample fleet: ~$25k/month across all six leak categories
+    assert 23000 <= res.total_monthly <= 28500, f"total={res.total_monthly:.0f}"
+    # ~$500-600 per truck per month — the rate the marketing claims scale from
+    per_truck = res.total_monthly / 46
+    assert 450 <= per_truck <= 650, per_truck
 
 
-def test_four_categories_present_and_positive(audit):
+def test_six_categories_present_and_positive(audit):
     _, _, res = audit
     keys = {c.key for c in res.categories}
-    assert keys == {"lanes", "detention", "factoring", "fuel"}
+    assert keys == {"rates", "backhaul", "lanes", "detention", "factoring", "fuel"}
     for c in res.categories:
         assert c.monthly > 0, c.key
 
@@ -34,10 +35,53 @@ def test_four_categories_present_and_positive(audit):
 def test_category_magnitudes(audit):
     _, _, res = audit
     by = {c.key: c.monthly for c in res.categories}
+    assert 6000 <= by["rates"] <= 9500, by["rates"]
+    assert 4000 <= by["backhaul"] <= 7000, by["backhaul"]
     assert 4000 <= by["lanes"] <= 6000, by["lanes"]
     assert 2500 <= by["detention"] <= 4000, by["detention"]
     assert 2000 <= by["factoring"] <= 3200, by["factoring"]
     assert 1200 <= by["fuel"] <= 2600, by["fuel"]
+
+
+def test_rate_bench_excludes_losing_lanes(audit):
+    _, _, res = audit
+    flagged = set(res.rates.under_market["lane"]) if len(res.rates.under_market) else set()
+    losing = set(res.lanes.losing_lanes["lane"])
+    assert flagged, "expected under-market lanes on the sample"
+    assert not (flagged & losing), "losing lanes must not be double-counted in rate_bench"
+
+
+def test_backhaul_is_conservative(audit):
+    _, _, res = audit
+    b = res.backhaul
+    assert b.recoverable_monthly > 0
+    assert b.capture_pct <= 0.5                       # conservative capture only
+    assert b.contribution_per_mile < 2.50             # never credits full market rate
+
+
+def test_roi_multiple(audit):
+    _, _, res = audit
+    assert abs(res.roi_multiple - res.total_monthly / 10000.0) < 0.01
+
+
+def test_enterprise_fleet_clears_5x_roi(tmp_path):
+    """A 240-truck fleet must demonstrate >=5x ROI on Command — the guarantee."""
+    import yaml
+    from fleetvault.config import ClientConfig
+    from fleetvault.ingest import ingest_all
+    from fleetvault.analysis import run_analysis
+    from sample_data.generator import generate_sample_data
+
+    data = yaml.safe_load(open("clients/enterprise/config.yaml"))
+    raw, out = str(tmp_path / "raw"), str(tmp_path / "out")
+    import os
+    os.makedirs(raw); os.makedirs(out)
+    cfg = ClientConfig(name=data["client"]["name"], root=str(tmp_path), raw_dir=raw,
+                       output_dir=out, data=data)
+    generate_sample_data(raw, trucks=240)
+    res = run_analysis(cfg, ingest_all(cfg))
+    assert res.total_monthly >= 50000, f"total={res.total_monthly:,.0f}"
+    assert res.roi_multiple >= 5.0, f"roi={res.roi_multiple:.1f}"
 
 
 def test_two_losing_lanes(audit):

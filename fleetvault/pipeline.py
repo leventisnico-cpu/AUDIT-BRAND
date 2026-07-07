@@ -17,10 +17,18 @@ from .report import build_report
 
 
 def ensure_sample_data(cfg: ClientConfig) -> Optional[dict]:
-    """For the sample client, generate raw data if it's missing."""
+    """For demo clients, generate raw data if it's missing.
+
+    Any client whose config carries a ``sample_data:`` block (e.g.
+    ``sample_data: {trucks: 240}``) gets a generated fleet of that size, so demo
+    profiles at any scale need no committed CSVs."""
     has_csv = glob.glob(os.path.join(cfg.raw_dir, "*.csv"))
     if has_csv:
         return None
+    gen = cfg.data.get("sample_data")
+    if isinstance(gen, dict):
+        from sample_data.generator import generate_sample_data
+        return generate_sample_data(cfg.raw_dir, trucks=int(gen.get("trucks", 46)))
     if cfg.name.lower().startswith("sample") or os.path.basename(cfg.root) == "sample":
         from sample_data.generator import generate_sample_data
         return generate_sample_data(cfg.raw_dir)

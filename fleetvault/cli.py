@@ -32,7 +32,9 @@ def _print_categories(res) -> None:
         print(f"    {cat.label:<52} ${cat.monthly:>9,.0f}")
     print("    " + "-" * 62)
     print(_c(f"    {'TOTAL':<52} ${res.total_monthly:>9,.0f}", "1;32"))
-    print(f"    {'Annualized':<52} ${res.total_annual:>9,.0f}\n")
+    print(f"    {'Annualized':<52} ${res.total_annual:>9,.0f}")
+    print(_c(f"    {'ROI on Command ($' + format(res.command_price_monthly, ',.0f') + '/mo)':<52} "
+             f"{res.roi_multiple:>8.1f}x\n", "1;33"))
     _print_warnings(res)
 
 

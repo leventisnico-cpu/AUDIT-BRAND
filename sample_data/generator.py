@@ -78,17 +78,24 @@ def _rand_datetime(rng: random.Random) -> datetime:
     return START + timedelta(days=day)
 
 
-def generate_sample_data(raw_dir: str) -> dict:
+def generate_sample_data(raw_dir: str, trucks: int = N_TRUCKS) -> dict:
+    """Generate the fleet. `trucks` scales the whole operation proportionally
+    (load volume, detention counts, factoring volume) so the same seeded leak
+    *rates* hold at any fleet size — 46 trucks or 460."""
     os.makedirs(raw_dir, exist_ok=True)
     rng = random.Random(SEED)
-    units = [_unit(i) for i in range(1, N_TRUCKS + 1)]
+    scale = trucks / N_TRUCKS
+    units = [_unit(i) for i in range(1, trucks + 1)]
+    n_unbilled = max(1, int(round(N_UNBILLED_DETENTION * scale)))
+    n_billed = max(1, int(round(N_BILLED_DETENTION * scale)))
+    invoice_target = FACTORING_INVOICE_TARGET * scale
 
     # ---- 1) settlements (loads) --------------------------------------------
     weeks = N_DAYS / 7.0
     loads = []
     load_id = 0
     for (origin, dest, rpm, lratio, avg_loaded, weekly, cust_w) in LANES:
-        n_loads = int(round(weekly * weeks))
+        n_loads = int(round(weekly * scale * weeks))
         cust_names = list(cust_w.keys())
         cust_weights = list(cust_w.values())
         cust_dtp = {c: d for (c, d, _f) in CUSTOMERS}
@@ -127,13 +134,13 @@ def generate_sample_data(raw_dir: str) -> dict:
     ajax = [l for l in loads if l["load_id"] in ajax_ids]
     others = [l for l in loads if l["load_id"] not in ajax_ids]
     rng.shuffle(others)
-    unbilled_loads = ajax[: min(len(ajax), 40)]
-    n_from_others = max(0, N_UNBILLED_DETENTION - len(unbilled_loads))
+    unbilled_loads = ajax[: min(len(ajax), max(1, int(round(40 * scale))))]
+    n_from_others = max(0, n_unbilled - len(unbilled_loads))
     unbilled_loads += others[:n_from_others]
     # billed-detention control group: draw from the *unused* remainder of `others`
     remaining = others[n_from_others:]
     rng.shuffle(remaining)
-    billed_loads = remaining[:N_BILLED_DETENTION]
+    billed_loads = remaining[:n_billed]
 
     long_dwell = {}
     for l in unbilled_loads:
@@ -208,7 +215,7 @@ def generate_sample_data(raw_dir: str) -> dict:
     factoring_rows = []
     invoiced = 0.0
     for l in factor_pool:
-        if invoiced >= FACTORING_INVOICE_TARGET:
+        if invoiced >= invoice_target:
             break
         amt = float(l["rate"])
         invoiced += amt
@@ -225,9 +232,9 @@ def generate_sample_data(raw_dir: str) -> dict:
         })
     # normalize wire fees to hit the wire target
     cur_wire = sum(r["wire_fees"] for r in factoring_rows) or 1.0
-    scale = FACTORING_WIRE_TOTAL / cur_wire
+    wire_scale = (FACTORING_WIRE_TOTAL * scale) / cur_wire
     for r in factoring_rows:
-        r["wire_fees"] = round(r["wire_fees"] * scale, 2)
+        r["wire_fees"] = round(r["wire_fees"] * wire_scale, 2)
 
     # ---- write CSVs --------------------------------------------------------
     settle_cols = ["load_id", "unit", "date", "origin", "dest", "customer", "rate",
@@ -245,7 +252,7 @@ def generate_sample_data(raw_dir: str) -> dict:
         "fuel_txns": len(fuel_rows),
         "factoring_invoices": len(factoring_rows),
         "factored_invoice_total": round(invoiced, 2),
-        "factoring_target_met": invoiced >= FACTORING_INVOICE_TARGET,
+        "factoring_target_met": invoiced >= invoice_target,
         "eld_stops": len(eld_rows),
         "unbilled_detention_loads": len(unbilled_loads),
         "billed_detention_loads": len(billed_loads),

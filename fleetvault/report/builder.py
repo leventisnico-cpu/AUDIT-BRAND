@@ -183,6 +183,10 @@ def _exec_summary(doc, res: AuditResult):
     _table(doc, ["Leak Category", "Monthly Impact", "Recoverability"], rows,
            widths=[3.4, 1.4, 2.1], total_row=True, right_cols={1})
 
+    _para(doc,
+          f"That is {res.roi_multiple:.1f}× the cost of FleetVault Command — every month.",
+          size=11, bold=True, color=GREEN, space_after=8)
+
     _para(doc, "What this means", size=12, bold=True, color=NAVY, space_after=3)
     _para(doc,
           "Your fleet is operationally sound — trucks are moving and revenue is steady. The leaks are "

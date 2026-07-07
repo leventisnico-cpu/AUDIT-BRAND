@@ -122,6 +122,7 @@ def page(title: str, body: str) -> str:
   <span style="display:flex;gap:14px;align-items:center">
     <a href="/ceo" style="color:var(--muted);font-size:14px">Command Deck</a>
     <a href="/pricing" style="color:var(--muted);font-size:14px">Pricing</a>
+    <a href="/account" style="color:var(--muted);font-size:14px">Account</a>
     <a class="btn btn-ghost" href="/">New audit</a>
   </span>
 </div></header>

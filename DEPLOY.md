@@ -41,3 +41,22 @@ Environment variables:
   locked (HTTP 503) so brand financials are never exposed by default.
 - `STRIPE_SECRET_KEY`, `STRIPE_PRICE_AUDIT`, `STRIPE_PRICE_COMMAND` — enable live
   checkout on `/pricing`.
+- `FLEETVAULT_SESSION_SECRET` — signs customer login cookies (long random string).
+- `STRIPE_WEBHOOK_SECRET` — enables the subscription webhook (see below).
+- `FLEETVAULT_DB` — optional path for the accounts SQLite DB (put it on a
+  **persistent disk** so accounts survive restarts).
+
+### Subscriptions (pay → account → login)
+
+The portal provisions an account automatically when a customer pays, and they
+sign in at `/login` to manage it at `/account`.
+
+1. In the Stripe Dashboard → **Developers → Webhooks → Add endpoint**:
+   - URL: `https://app.yourdomain.com/webhooks/stripe`
+   - Events: `checkout.session.completed`, `customer.subscription.deleted`,
+     `invoice.payment_failed`
+2. Copy the endpoint's **Signing secret** (`whsec_…`) into `STRIPE_WEBHOOK_SECRET`.
+3. Local testing: `stripe listen --forward-to localhost:8000/webhooks/stripe`.
+
+On payment, the customer lands on a success page showing their **access key**
+(their login credential) and can then sign in at `/login` with their email + key.

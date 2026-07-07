@@ -9,7 +9,10 @@ Run locally:  uvicorn webapp.app:app --reload
 
 from __future__ import annotations
 
+import base64
 import copy
+import hashlib
+import hmac
 import json
 import os
 import secrets
@@ -24,11 +27,11 @@ except Exception:
     pass
 
 import yaml
-from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi import Cookie, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 
-from fleetvault import billing, dashboard
+from fleetvault import accounts, billing, dashboard
 from fleetvault.analysis import run_analysis
 from fleetvault.config import CLIENTS_DIR, ClientConfig
 from fleetvault.ingest import DataQualityError, ingest_all
@@ -74,6 +77,44 @@ async def _save_upload(up: UploadFile, dest: str) -> None:
                                    f"{MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit.")
     with open(dest, "wb") as fh:
         fh.write(data)
+
+
+# --- customer accounts + signed session cookie -------------------------------
+COOKIE_NAME = "fv_session"
+
+
+def _store() -> accounts.AccountStore:
+    return accounts.AccountStore()
+
+
+def _session_secret() -> bytes:
+    s = (os.environ.get("FLEETVAULT_SESSION_SECRET")
+         or os.environ.get("FLEETVAULT_ADMIN_PASSWORD")
+         or "fleetvault-dev-insecure-secret")
+    return s.encode()
+
+
+def _sign_email(email: str) -> str:
+    mac = hmac.new(_session_secret(), email.encode(), hashlib.sha256).hexdigest()
+    return base64.urlsafe_b64encode(f"{email}|{mac}".encode()).decode()
+
+
+def _read_session(value: str):
+    try:
+        raw = base64.urlsafe_b64decode(value.encode()).decode()
+        email, mac = raw.rsplit("|", 1)
+    except Exception:
+        return None
+    expect = hmac.new(_session_secret(), email.encode(), hashlib.sha256).hexdigest()
+    return email if hmac.compare_digest(mac, expect) else None
+
+
+def current_account(fv_session: str = Cookie(default=None)):
+    """The logged-in customer account, or None."""
+    if not fv_session:
+        return None
+    email = _read_session(fv_session)
+    return _store().get_by_email(email) if email else None
 DOWNLOADS = {
     "Margin-Leak-Audit.pdf": "Audit report (PDF)",
     "Margin-Leak-Audit.docx": "Audit report (Word)",
@@ -246,10 +287,70 @@ def checkout(plan: str, request: Request):
 
 
 @app.get("/billing/success", response_class=HTMLResponse)
-def billing_success() -> str:
-    return page("Thank you", "<div class='card'><span class='eyebrow'>Payment received</span>"
-                "<h1>Welcome to FleetVault</h1><p class='lead'>Thanks — we'll be in touch to kick off "
-                "your audit. Meanwhile you can <a href='/'>run an audit</a> on your data.</p></div>")
+def billing_success(session_id: str = "") -> HTMLResponse:
+    # Provision immediately from the checkout session (idempotent with the
+    # webhook) so the customer gets their login credentials right away.
+    acct = None
+    if session_id:
+        try:
+            session = billing.retrieve_checkout_session(session_id)
+            res = accounts.handle_stripe_event(
+                {"type": "checkout.session.completed", "data": {"object": session}}, _store())
+            if res.get("handled"):
+                acct = _store().get_by_email(res["email"])
+        except Exception:
+            acct = None
+    return HTMLResponse(page("Welcome to FleetVault", _success_body(acct)))
+
+
+@app.post("/webhooks/stripe")
+async def stripe_webhook(request: Request):
+    """Stripe → account provisioning. Verifies the signature with STRIPE_WEBHOOK_SECRET."""
+    secret = os.environ.get("STRIPE_WEBHOOK_SECRET")
+    if not secret:
+        return JSONResponse({"error": "webhook_not_configured"}, status_code=503)
+    payload = await request.body()
+    sig = request.headers.get("stripe-signature")
+    try:
+        import stripe
+        stripe.Webhook.construct_event(payload, sig, secret)  # verify signature only
+    except Exception as exc:
+        return JSONResponse({"error": "invalid_signature", "detail": str(exc)}, status_code=400)
+    # Use a plain dict for our handler (avoids StripeObject attribute quirks).
+    event = json.loads(payload)
+    result = accounts.handle_stripe_event(event, _store())
+    return {"received": True, **result}
+
+
+@app.get("/login", response_class=HTMLResponse)
+def login_form() -> str:
+    return page("FleetVault — sign in", _login_body())
+
+
+@app.post("/login")
+def login(email: str = Form(...), token: str = Form(...)):
+    acct = _store().authenticate(email, token)
+    if not acct:
+        return HTMLResponse(page("Sign in", _login_body(error="Email or access key not recognized.")),
+                            status_code=401)
+    resp = RedirectResponse("/account", status_code=303)
+    resp.set_cookie(COOKIE_NAME, _sign_email(acct["email"]), httponly=True, samesite="lax",
+                    max_age=60 * 60 * 24 * 30)
+    return resp
+
+
+@app.get("/logout")
+def logout():
+    resp = RedirectResponse("/login", status_code=303)
+    resp.delete_cookie(COOKIE_NAME)
+    return resp
+
+
+@app.get("/account", response_class=HTMLResponse)
+def account_page(acct: dict = Depends(current_account)):
+    if not acct:
+        return RedirectResponse("/login", status_code=303)
+    return HTMLResponse(page("Your FleetVault account", _account_body(acct)))
 
 
 @app.get("/health")
@@ -259,8 +360,6 @@ def health() -> dict:
 
 # ------------------------------------------------------------- JSON API ------
 # Interactive docs are auto-served by FastAPI at /docs and /redoc.
-from fastapi.responses import JSONResponse  # noqa: E402
-
 from fleetvault import __version__ as _ENGINE_VERSION  # noqa: E402
 
 
@@ -472,6 +571,66 @@ def _ceo_body(o: dict) -> str:
 {recovery}
 {roster}
 {activity}"""
+
+
+def _success_body(acct) -> str:
+    if not acct:
+        return ("<div class='card'><span class='eyebrow'>Payment received</span>"
+                "<h1>Welcome to FleetVault</h1>"
+                "<p class='lead'>Thanks! Your account is being set up. If you don't see a login "
+                "credential yet, check your email or <a href='/login'>sign in</a> shortly.</p></div>")
+    plan = "FleetVault Command" if acct["plan"] == "command" else "the Margin Leak Audit"
+    return f"""
+<div class="card">
+  <span class="eyebrow">Payment received</span>
+  <h1>Welcome to FleetVault</h1>
+  <p class="lead">Your account for <b>{esc(acct['email'])}</b> is active on {esc(plan)}.</p>
+  <label class="field" style="margin-top:18px"><span class="lab">Your access key — save this to sign in</span>
+    <input type="text" readonly value="{esc(acct['access_token'])}"
+      onclick="this.select()" style="font-family:var(--mono)"></label>
+  <p class="hint">Keep this private — it's your login credential. You can always sign in with your
+    email + this key.</p>
+  <a class="btn btn-gold" href="/account" style="margin-top:8px">Go to your account →</a>
+</div>"""
+
+
+def _login_body(error: str = "") -> str:
+    err = f"<div class='err'>{esc(error)}</div>" if error else ""
+    return f"""
+<div class="card">
+  <span class="eyebrow">Customer sign in</span>
+  <h1>Sign in to FleetVault</h1>
+  <p class="lead">Use the email you paid with and the access key shown after checkout.</p>
+  {err}
+  <form method="post" action="/login" style="margin-top:16px">
+    <label class="field"><span class="lab">Email</span>
+      <input type="text" name="email" placeholder="you@fleet.com" required></label>
+    <label class="field"><span class="lab">Access key</span>
+      <input type="text" name="token" placeholder="your access key" required></label>
+    <button class="btn btn-gold" type="submit">Sign in →</button>
+  </form>
+  <p class="hint" style="margin-top:14px">No account yet? <a href="/pricing">See pricing</a>.</p>
+</div>"""
+
+
+def _account_body(acct: dict) -> str:
+    status = acct["status"]
+    color = {"active": "var(--green)", "past_due": "var(--gold)", "canceled": "var(--red)"}.get(status, "var(--muted)")
+    plan_name = "FleetVault Command — $10,000/mo" if acct["plan"] == "command" else "Margin Leak Audit — one-time"
+    return f"""
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+    <div><span class="eyebrow">Your account</span><h1 style="margin-top:8px">{esc(acct['email'])}</h1></div>
+    <a class="chip" href="/logout">Sign out</a>
+  </div>
+  <div class="cats" style="margin-top:20px">
+    <div class="cat"><span>Plan</span><span class="amt" style="font-size:16px">{esc(plan_name)}</span></div>
+    <div class="cat"><span>Status</span><span class="mono" style="color:{color};text-transform:uppercase">{esc(status)}</span></div>
+  </div>
+  <p class="hint" style="margin-top:18px">Member since {esc(str(acct.get('created_at','')))} (unix).
+    Questions or changes to your subscription? Contact your FleetVault rep.</p>
+  <a class="btn btn-ghost" href="/" style="margin-top:12px">Run an audit →</a>
+</div>"""
 
 
 def _pricing_body() -> str:

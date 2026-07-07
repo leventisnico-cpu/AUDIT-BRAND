@@ -229,6 +229,11 @@ def favicon() -> FileResponse:
     return FileResponse(os.path.join(WEBSITE_DIR, "favicon.svg"), media_type="image/svg+xml")
 
 
+@app.get("/og.png", include_in_schema=False)
+def og_image() -> FileResponse:
+    return FileResponse(os.path.join(WEBSITE_DIR, "og.png"), media_type="image/png")
+
+
 @app.get("/audit", response_class=HTMLResponse)
 def index() -> str:
     return page("FleetVault — run a Margin Leak Audit", _form_body())

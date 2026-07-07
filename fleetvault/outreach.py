@@ -1,0 +1,180 @@
+"""Outreach — per-firm, three-touch email sequences from the prospect pipeline.
+
+Every email is a *skeleton customized to the freight firm it's sent to*: the
+firm's name, the officer's first name, its city/state, and — the part that does
+the selling — a leak estimate and ROI multiple computed from ITS OWN fleet size
+(power units from the FMCSA census), using the same $/truck/mo rate the audited
+sample fleets exhibit.
+
+Three touches, spaced for a professional cadence:
+    T+0   the number      — "your fleet's size implies ~$X/mo leaking"
+    T+4d  the proof       — the 240-truck audit, category by category
+    T+9d  the close       — short breakup note, easy yes/no
+
+Compliance: every body carries a physical-address placeholder and an opt-out
+line (CAN-SPAM). Bigger fleets (est ≥ 5× Command) get the 5× Pledge; smaller
+fleets get the audit-payback frame instead — we never promise a multiple the
+math doesn't support. Output: a sender-ready CSV (one row per firm per touch)
+plus JSON, written to the operations directory by the Outreach agent daily.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import os
+from typing import List, Optional
+
+PER_TRUCK_MONTHLY = 540.0        # audited leak rate on FleetVault sample fleets
+COMMAND_PRICE = 10000.0
+AUDIT_PRICE = 1500.0
+PLEDGE_FLOOR = 5.0               # only cite the 5x Pledge when the math clears it
+
+SIGNATURE = (
+    "{sender_name}\n"
+    "FleetVault — Know every mile. Keep every dollar.\n"
+    "{site_url} · {sender_phone}\n\n"
+    "FleetVault, {company_address}\n"
+    "If you'd rather not hear from us, reply \"unsubscribe\" and we won't write again."
+)
+
+
+def _title(s: str) -> str:
+    return " ".join(w.capitalize() for w in (s or "").split())
+
+
+def _first_name(officer: str) -> str:
+    return _title((officer or "").split()[0]) if (officer or "").strip() else "there"
+
+
+def _company(row: dict) -> str:
+    return _title(row.get("dba_name") or row.get("legal_name") or "your fleet")
+
+
+def _money(x: float) -> str:
+    return f"${x:,.0f}"
+
+
+def build_sequence(row: dict, site_url: str = "https://fleetvault.example") -> Optional[dict]:
+    """The three-touch sequence for one prospect row (fmcsa prospects.csv schema)."""
+    try:
+        trucks = int(float(row.get("power_units") or 0))
+    except (TypeError, ValueError):
+        trucks = 0
+    if trucks <= 0:
+        return None
+
+    first = _first_name(row.get("officer_name", ""))
+    company = _company(row)
+    city = _title(row.get("city", ""))
+    state = (row.get("state") or "").upper()
+    est = trucks * PER_TRUCK_MONTHLY
+    roi = est / COMMAND_PRICE
+    audit_payback = est / AUDIT_PRICE
+
+    if roi >= PLEDGE_FLOOR:
+        value_line = (f"At that scale we back it with the FleetVault 5x Pledge: if the audit "
+                      f"doesn't identify at least five times the Command subscription in "
+                      f"recoverable margin, Command is free until it does.")
+    else:
+        value_line = (f"The audit is a flat {_money(AUDIT_PRICE)} — at your size, the findings "
+                      f"typically pay that back {audit_payback:,.0f}x over in the first month alone.")
+
+    t1_subject = f"{company}: roughly {_money(est)}/mo you can't see on the P&L"
+    t1_body = f"""Hi {first},
+
+Fleets running {trucks} trucks typically leak about {_money(est)} a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+
+We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+
+{value_line}
+
+Worth 15 minutes to see what {company}'s number is?
+
+{{signature}}"""
+
+    t2_subject = f"What a 240-truck audit found: {_money(128670)}/mo, line by line"
+    t2_body = f"""Hi {first},
+
+Following up with the receipts. A recent FleetVault audit of a 240-truck operation — 16,098 loads, 90 days of data — surfaced $128,670/month of recoverable margin:
+
+  - Under-market pricing (4 lanes billed below market)  $43,056/mo
+  - Unmonetized deadhead (backhaul pairing)             $27,698/mo
+  - Below-breakeven lanes (2 lanes)                     $24,134/mo
+  - Unbilled detention                                  $16,190/mo
+  - Factoring fee drift                                 $13,584/mo
+  - Fuel leakage & high-burn units                      $4,008/mo
+
+That's 12.9x the cost of the monitoring that keeps it fixed. Scaled to {company}'s {trucks} trucks, the same per-truck rates put your number near {_money(est)}/mo.
+
+The audit is {_money(AUDIT_PRICE)} flat, credited to month one if you continue. If we find less than expected, you'll know your operation is tighter than most — worth knowing too.
+
+Can I send over the two-page sample report?
+
+{{signature}}"""
+
+    t3_subject = f"Closing the file on {company}?"
+    t3_body = f"""Hi {first},
+
+I'll keep this short. If margin recovery isn't a priority for {company} this quarter, no problem — reply "not now" and I'll close the file.
+
+But if there's even a chance {_money(est)} a month is walking out the door{f' in {city}, {state}' if city and state else ''}, the audit is 90 days of data you already have, {_money(AUDIT_PRICE)} flat, and a ranked recovery plan in a week.
+
+Either answer helps me stop cluttering your inbox.
+
+{{signature}}"""
+
+    return {
+        "company": company,
+        "contact": _title(row.get("officer_name", "")) or "Owner",
+        "first_name": first,
+        "dot_number": row.get("dot_number", ""),
+        "power_units": trucks,
+        "city": city, "state": state,
+        "est_monthly_leak": round(est, 0),
+        "roi_multiple": round(roi, 1),
+        "uses_pledge": roi >= PLEDGE_FLOOR,
+        "touches": [
+            {"day": 0, "subject": t1_subject, "body": t1_body},
+            {"day": 4, "subject": t2_subject, "body": t2_body},
+            {"day": 9, "subject": t3_subject, "body": t3_body},
+        ],
+    }
+
+
+def build_sequences(prospects_csv: str, limit: int = 25, site_url: str = "https://fleetvault.example") -> List[dict]:
+    if not os.path.isfile(prospects_csv):
+        return []
+    with open(prospects_csv, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    out = []
+    for row in rows[:limit]:  # prospects.csv arrives sorted by power units, desc
+        seq = build_sequence(row, site_url=site_url)
+        if seq:
+            out.append(seq)
+    return out
+
+
+def write_outreach(sequences: List[dict], out_dir: str) -> dict:
+    """Write a sender-ready CSV (one row per firm per touch) + JSON."""
+    os.makedirs(out_dir, exist_ok=True)
+    csv_path = os.path.join(out_dir, "outreach_sequences.csv")
+    json_path = os.path.join(out_dir, "outreach_sequences.json")
+    cols = ["company", "contact", "first_name", "dot_number", "power_units", "city", "state",
+            "est_monthly_leak", "roi_multiple", "touch", "send_day", "subject", "body"]
+    with open(csv_path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader()
+        for s in sequences:
+            for i, t in enumerate(s["touches"], start=1):
+                w.writerow({
+                    "company": s["company"], "contact": s["contact"], "first_name": s["first_name"],
+                    "dot_number": s["dot_number"], "power_units": s["power_units"],
+                    "city": s["city"], "state": s["state"],
+                    "est_monthly_leak": s["est_monthly_leak"], "roi_multiple": s["roi_multiple"],
+                    "touch": i, "send_day": t["day"], "subject": t["subject"], "body": t["body"],
+                })
+    with open(json_path, "w", encoding="utf-8") as fh:
+        json.dump(sequences, fh, indent=2)
+    return {"csv": csv_path, "json": json_path,
+            "firms": len(sequences), "emails": sum(len(s["touches"]) for s in sequences)}

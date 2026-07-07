@@ -128,34 +128,21 @@ class CommandOfficerAgent(WorkerAgent):
 
 class OutreachAgent(WorkerAgent):
     name = "Outreach"
-    role = "Draft first-touch outreach"
-
-    TEMPLATE = ("Hi {name}, I ran a quick read on {company}: fleets your size "
-                "(~{trucks} trucks) are typically leaking ~$12k/month to unprofitable "
-                "lanes, unbilled detention, and factoring drift that never shows on the P&L. "
-                "We find it in a 90-day Margin Leak Audit — flat $1,500, credited to month one. "
-                "Worth a 15-minute look at your numbers? — FleetVault")
+    role = "Build per-firm outreach sequences"
 
     def run(self, ctx: OpsContext) -> AgentResult:
+        from .outreach import build_sequences, write_outreach
         prospects = os.path.join(ctx.repo_root, "prospects.csv")
-        if not os.path.isfile(prospects):
-            return AgentResult(self.name, self.role, True, "no prospects yet — skipped", {"drafts": 0})
-        rows = list(csv.DictReader(open(prospects, encoding="utf-8")))
-        top = rows[:25]  # prospects.csv is already sorted by power units, desc
-        drafts = []
-        for r in top:
-            company = r.get("legal_name") or r.get("dba_name") or r.get("name") or "your fleet"
-            officer = (r.get("officer_name") or "").split()[0] if r.get("officer_name") else "there"
-            trucks = r.get("power_units") or r.get("trucks") or "your"
-            drafts.append({"company": company, "contact": officer, "power_units": trucks,
-                           "message": self.TEMPLATE.format(name=officer, company=company, trucks=trucks)})
-        path = os.path.join(ctx.ops_dir, "outreach_drafts.csv")
-        with open(path, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=["company", "contact", "power_units", "message"])
-            w.writeheader()
-            w.writerows(drafts)
+        sequences = build_sequences(prospects, limit=25)
+        if not sequences:
+            return AgentResult(self.name, self.role, True, "no prospects yet — skipped",
+                               {"firms": 0, "emails": 0})
+        out = write_outreach(sequences, ctx.ops_dir)
+        pledged = sum(1 for s in sequences if s["uses_pledge"])
         return AgentResult(self.name, self.role, True,
-                           f"{len(drafts)} outreach drafts ready", {"drafts": len(drafts)})
+                           f"{out['firms']} firms × 3-touch sequences ({out['emails']} emails; "
+                           f"{pledged} qualify for the 5× Pledge)",
+                           {"firms": out["firms"], "emails": out["emails"], "pledge_qualified": pledged})
 
 
 class CFOAgent(WorkerAgent):

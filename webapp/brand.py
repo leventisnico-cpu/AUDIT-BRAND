@@ -114,6 +114,7 @@ def page(title: str, body: str) -> str:
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>{esc(title)}</title>
 <style>{STYLE}</style>
 </head><body>
@@ -123,7 +124,7 @@ def page(title: str, body: str) -> str:
     <a href="/ceo" style="color:var(--muted);font-size:14px">Command Deck</a>
     <a href="/pricing" style="color:var(--muted);font-size:14px">Pricing</a>
     <a href="/account" style="color:var(--muted);font-size:14px">Account</a>
-    <a class="btn btn-ghost" href="/">New audit</a>
+    <a class="btn btn-ghost" href="/audit">New audit</a>
   </span>
 </div></header>
 <main><div class="wrap">

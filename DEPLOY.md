@@ -1,33 +1,28 @@
-# Deploying the FleetVault marketing site
+# Deploying FleetVault — one deploy launches everything
 
-The marketing site is the static folder **`website/`** (`index.html`, `legal.html`).
-Because this repo is **private**, GitHub Pages would need a paid plan — so instead
-we host on a service that serves a private repo's static site for free. Pick one;
-all three auto-redeploy on every push to `website/`.
+**The portal serves the marketing site itself.** `GET /` is the landing page,
+`/legal` the legal page, and the "Book your audit" CTA flows straight into
+`/pricing` → Stripe Checkout → `/account` — all on one origin. So a single
+deployment of `webapp/` puts the ENTIRE brand live: marketing site, funnel,
+checkout, customer accounts, developer API, and the CEO Command Deck.
 
-Committed config in this repo:
-- `netlify.toml` → Netlify (publish dir `website/`, `/legal` pretty URL)
-- `vercel.json` → Vercel (output dir `website/`, clean URLs)
+No static-site host (Netlify/Vercel/Pages) is required. (`netlify.toml` /
+`vercel.json` remain in the repo only as an optional static mirror of
+`website/` if you ever want a CDN copy; note the CTA there points at `/pricing`,
+which only resolves on the portal.)
 
-## Option 1 — Netlify (recommended, config already committed)
-1. netlify.com → **Add new site → Import an existing project** → connect GitHub → pick this repo.
-2. Netlify reads `netlify.toml`; leave build settings as detected (publish = `website`).
-3. Deploy. You get `https://<name>.netlify.app`; add a custom domain in **Domain settings**.
+## The one deployment (Render — or Fly/Railway/any Python host)
 
-## Option 2 — Cloudflare Pages
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick this repo.
-2. Build settings: **Framework preset: None**, **Build command: (empty)**,
-   **Build output directory: `website`**.
-3. Deploy. You get `https://<name>.pages.dev`.
+1. **render.com** → sign in with GitHub → **New → Web Service** → pick this repo.
+2. Settings:
+   - **Build command:** `pip install -e ".[web]"`
+   - **Start command:** `uvicorn webapp.app:app --host 0.0.0.0 --port $PORT`
+   - (Starter tier recommended; add a **Disk** at `/data` so accounts persist.)
+3. Add the environment variables below, then **Deploy**.
+4. Your whole brand is live at `https://<name>.onrender.com` — landing page at `/`,
+   audit tool at `/audit`, pricing at `/pricing`, your deck at `/ceo`.
 
-## Option 3 — Vercel (config already committed)
-1. vercel.com → **Add New → Project** → import this repo.
-2. Vercel reads `vercel.json` (output dir `website`). Framework preset: **Other**.
-3. Deploy. You get `https://<name>.vercel.app`.
-
-## The portal is separate
-`webapp/` is a FastAPI server, not a static site — it can't go on a static host.
-Run it on a Python host (Render, Fly.io, Railway, or a VM):
+Running it anywhere else is the same two commands:
 
 ```bash
 pip install -e ".[web]"

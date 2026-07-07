@@ -260,7 +260,9 @@ def download(run_id: str, name: str):
 
 @app.get("/ceo", response_class=HTMLResponse)
 def ceo(_: bool = Depends(require_admin)) -> str:
+    from fleetvault.agents import load_latest_operations
     overview = dashboard.collect_overview(runs_dir=RUNS_DIR)
+    overview["operations"] = load_latest_operations()
     return page("FleetVault — Command Deck", _ceo_body(overview))
 
 
@@ -541,6 +543,30 @@ def _ceo_body(o: dict) -> str:
       </table></div>
     </div>"""
 
+    # autonomous operations (last worker-agent run)
+    ops = o.get("operations")
+    ops_html = ""
+    if ops:
+        rows = ""
+        for a in ops.get("agents", []):
+            mark = "<span style='color:var(--green)'>✓</span>" if a.get("ok") else "<span style='color:var(--red)'>✗</span>"
+            rows += (f"<tr><td>{mark} {esc(a.get('agent',''))}</td>"
+                     f"<td class='muted'>{esc(a.get('role',''))}</td>"
+                     f"<td>{esc(a.get('summary',''))}</td></tr>")
+        status = "all green" if ops.get("ok") else "needs attention"
+        ops_html = f"""
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+        <h2 style="font-size:19px">Autonomous operations</h2>
+        <span class="mono muted">last run {esc(ops.get('as_of',''))} · {esc(status)}</span>
+      </div>
+      <p class="hint">Worker agents run the daily loop — prospect, audit, monitor, draft outreach, roll up.</p>
+      <div class="tscroll"><table>
+        <thead><tr><th>Agent</th><th>Role</th><th>Result</th></tr></thead>
+        <tbody>{rows}</tbody>
+      </table></div>
+    </div>"""
+
     # recent activity
     act = ""
     for r in o["recent_runs"]:
@@ -569,6 +595,7 @@ def _ceo_body(o: dict) -> str:
   <div class="tiles">{tiles}</div>
 </div>
 {recovery}
+{ops_html}
 {roster}
 {activity}"""
 

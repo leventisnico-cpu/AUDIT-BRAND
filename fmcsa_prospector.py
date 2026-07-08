@@ -35,6 +35,7 @@ import urllib.request
 from collections import Counter
 
 SODA_BASE = "https://data.transportation.gov/resource/az4n-8mr2.json"
+SODA_METADATA_URL = "https://data.transportation.gov/api/views/az4n-8mr2.json"
 SODA_PAGE_SIZE = 50000
 DOWNLOAD_TIMEOUT = 120
 
@@ -130,14 +131,87 @@ def is_flag_set(value):
     return value.strip().upper() in TRUTHY_FLAGS
 
 
-def download_census(min_trucks, max_trucks, state):
-    """Pull filtered rows from the Socrata SODA API. Returns a list of dicts."""
-    where = (
-        f"nbr_power_unit >= {min_trucks} AND nbr_power_unit <= {max_trucks}"
-        " AND phy_country in ('US', 'USA')"
-    )
-    if state:
-        where += f" AND upper(phy_state) = '{state}'"
+def _get_json(url):
+    """GET a JSON URL; on an HTTP error, surface the response body (Socrata
+    returns the actual SoQL problem — 'No such column ...' — in the body)."""
+    request = urllib.request.Request(url, headers={"Accept": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        try:
+            detail = error.read().decode("utf-8", "replace")[:400]
+        except Exception:
+            detail = ""
+        raise urllib.error.HTTPError(
+            url, error.code, f"{error.reason} — {detail}".strip(" —"),
+            error.headers, None)
+
+
+def fetch_dataset_columns():
+    """Return {field_name: socrata_type} for the census dataset."""
+    meta = _get_json(SODA_METADATA_URL)
+    return {
+        (col.get("fieldName") or "").lower(): (col.get("dataTypeName") or "")
+        for col in meta.get("columns", [])
+        if col.get("fieldName")
+    }
+
+
+def _first_present(logical, columns):
+    """First column-name candidate for a logical field that the dataset has."""
+    for candidate in COLUMN_CANDIDATES[logical]:
+        if candidate in columns:
+            return candidate
+    return None
+
+
+def build_query_variants(min_trucks, max_trucks, state, columns):
+    """Candidate ($where, $order) pairs, most-specific first.
+
+    filter_carriers() re-applies every filter client-side, so the server-side
+    $where only needs to shrink the download — a simpler variant that succeeds
+    beats a precise one the API rejects with a 400.
+    """
+    variants = []
+
+    def power_expr(name, cast):
+        expr = f"{name}::number" if cast else name
+        return f"{expr} >= {min_trucks} AND {expr} <= {max_trucks}"
+
+    if columns:
+        pu = _first_present("power_units", columns)
+        if pu:
+            cast = columns.get(pu) != "number"
+            where = power_expr(pu, cast)
+            country = _first_present("country", columns)
+            if country:
+                where += f" AND upper({country}) in ('US', 'USA')"
+            st = _first_present("state", columns)
+            if state and st:
+                where += f" AND upper({st}) = '{state}'"
+            dot = _first_present("dot", columns)
+            variants.append((where, dot or ":id"))
+            # Same filter without the country/state extras, stable :id order
+            variants.append((power_expr(pu, cast), ":id"))
+
+    # Metadata-free fallbacks: the classic layout, raw then ::number-cast
+    for cast in (False, True):
+        where = power_expr("nbr_power_unit", cast) + " AND phy_country in ('US', 'USA')"
+        if state:
+            where += f" AND upper(phy_state) = '{state}'"
+        variants.append((where, "dot_number"))
+        variants.append((power_expr("nbr_power_unit", cast), ":id"))
+
+    seen, unique = set(), []
+    for v in variants:
+        if v not in seen:
+            seen.add(v)
+            unique.append(v)
+    return unique
+
+
+def _download_pages(where, order):
     rows = []
     offset = 0
     while True:
@@ -145,18 +219,45 @@ def download_census(min_trucks, max_trucks, state):
             "$where": where,
             "$limit": SODA_PAGE_SIZE,
             "$offset": offset,
-            "$order": "dot_number",
+            "$order": order,
         })
-        url = f"{SODA_BASE}?{params}"
-        request = urllib.request.Request(url, headers={"Accept": "application/json"})
-        with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT) as response:
-            page = json.load(response)
+        page = _get_json(f"{SODA_BASE}?{params}")
         rows.extend(page)
         print(f"  downloaded {len(rows):,} rows...", file=sys.stderr)
         if len(page) < SODA_PAGE_SIZE:
             break
         offset += SODA_PAGE_SIZE
     return rows
+
+
+def download_census(min_trucks, max_trucks, state):
+    """Pull filtered rows from the Socrata SODA API. Returns a list of dicts.
+
+    The dataset's column names/types have shifted over time, so the query is
+    built from the live dataset metadata (numeric filters cast with ::number
+    when the column is typed text). If a query variant is rejected with a 400,
+    the next simpler variant is tried before giving up.
+    """
+    try:
+        columns = fetch_dataset_columns()
+        print(f"  dataset metadata: {len(columns)} columns", file=sys.stderr)
+    except Exception as error:
+        print(f"  metadata fetch failed ({error}); using default queries",
+              file=sys.stderr)
+        columns = {}
+
+    last_error = None
+    for where, order in build_query_variants(min_trucks, max_trucks, state, columns):
+        try:
+            return _download_pages(where, order)
+        except urllib.error.HTTPError as error:
+            if error.code != 400:
+                raise
+            print(f"  query rejected (400): {error.reason}\n"
+                  f"    $where={where}  $order={order}\n"
+                  f"  trying a simpler query...", file=sys.stderr)
+            last_error = error
+    raise last_error if last_error else RuntimeError("no query variants built")
 
 
 def load_local_file(path):

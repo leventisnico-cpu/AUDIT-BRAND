@@ -20,15 +20,16 @@ validated; this is assembly, not construction. Timings assume ~2.5 focused hours
       (checkout.session.completed, customer.subscription.deleted,
       invoice.payment_failed) → paste `whsec_…` into `STRIPE_WEBHOOK_SECRET`
 
-## 2 · Real prospect list (10 min) — do this before email setup
-The committed pipeline runs on a synthetic demo census (the cloud sandbox can't
-reach data.transportation.gov). From your own machine:
-- [ ] `python3 fmcsa_prospector.py` — downloads the live FMCSA census and writes
-      `prospects.csv` + `email_finder_upload.csv` with **real carriers**
-      (if the download URL is blocked, the script prints 3 manual sources)
-- [ ] Regenerate sequences from the real list:
-      `python3 -c "from fleetvault.outreach import *; write_outreach(build_sequences('prospects.csv'), 'operations')"`
-      (or set `FLEETVAULT_CENSUS_FILE=<census.csv>` and run `fleetvault agents run`)
+## 2 · Real prospect list (5 min) — do this before email setup
+The daily workflow pulls the **live FMCSA census on GitHub's runners**
+(`FLEETVAULT_CENSUS_FILE=LIVE`; falls back to the demo census only if the
+download fails). To get real sequences right now:
+- [ ] GitHub → **Actions → "Daily operations (worker agents)" → Run workflow**
+- [ ] When green, open the run → download the **operations-digest** artifact —
+      it contains `outreach_sequences.csv` + `email_finder_upload.csv` built
+      from **real carriers**
+- [ ] (Fallback, from your laptop: `python3 fmcsa_prospector.py` then
+      `python3 -c "from fleetvault.outreach import *; write_outreach(build_sequences('prospects.csv'), 'operations')"`)
 
 ## 3 · Email infrastructure (30 min + warm-up runs in background)
 - [ ] Sign up: **Instantly.ai** (or Smartlead) — the sender

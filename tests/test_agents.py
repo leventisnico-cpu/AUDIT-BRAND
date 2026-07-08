@@ -54,3 +54,25 @@ def test_cfo_agent_metrics(tmp_path):
     ctx = _ctx(tmp_path)
     r = CFOAgent().run(ctx)
     assert r.ok and "mrr" in r.metrics and "pipeline_leads" in r.metrics
+
+
+def test_prospector_live_mode_omits_file_flag(tmp_path, monkeypatch):
+    """census_file=LIVE must run the prospector without --file (real download)."""
+    import subprocess as sp
+    from fleetvault.agents import ProspectorAgent, OpsContext
+    captured = {}
+
+    def fake_run(cmd, **kw):
+        captured["cmd"] = cmd
+        class R: returncode = 0; stdout = ""; stderr = ""
+        return R()
+
+    monkeypatch.setattr(sp, "run", fake_run)
+    ctx = OpsContext(client="sample", as_of="2026-07-08",
+                     ops_dir=str(tmp_path / "ops"), census_file="LIVE")
+    ProspectorAgent().run(ctx)
+    assert "--file" not in captured["cmd"]
+
+    ctx2 = OpsContext(client="sample", as_of="2026-07-08", ops_dir=str(tmp_path / "ops2"))
+    ProspectorAgent().run(ctx2)
+    assert "--file" in captured["cmd"]          # default sample path still passed

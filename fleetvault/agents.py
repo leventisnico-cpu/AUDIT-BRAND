@@ -7,6 +7,8 @@ Each agent owns one job in the operating loop and runs unattended on a schedule:
     CommandOfficer  → weekly Monday report, alerts digest, recovered-value ledger
     Outreach        → draft first-touch outreach for the top fresh prospects
     CFO             → roll the whole brand up into an operations digest
+    Assistant       → digital assistant: calendar feed (meetings + deals closed)
+                      and the CEO's morning briefing
 
 `run_operations()` runs the crew in order, tolerates any single agent failing,
 and writes a dated + `latest` ops digest (JSON) the CEO deck reads back. It's
@@ -170,7 +172,25 @@ class CFOAgent(WorkerAgent):
                             "clients": k["clients_total"], "pipeline_leads": k["pipeline_leads"]})
 
 
-CREW = [ProspectorAgent, AnalystAgent, CommandOfficerAgent, OutreachAgent, CFOAgent]
+class AssistantAgent(WorkerAgent):
+    name = "Assistant"
+    role = "Digital assistant — calendar feed & morning briefing"
+
+    def run(self, ctx: OpsContext) -> AgentResult:
+        from .assistant import write_assistant
+        out = write_assistant(ctx.ops_dir, ctx.as_of, repo_root=ctx.repo_root,
+                              overview=ctx.cache.get("overview"))
+        return AgentResult(self.name, self.role, True,
+                           f"{out['meetings_today']} meeting(s) today · "
+                           f"{out['deals_active']} active deal(s) · briefing + calendar feed written",
+                           {"meetings_today": out["meetings_today"],
+                            "meetings_total": out["meetings_total"],
+                            "deals_active": out["deals_active"]})
+
+
+# Assistant runs last: it briefs on what the rest of the crew just produced.
+CREW = [ProspectorAgent, AnalystAgent, CommandOfficerAgent, OutreachAgent, CFOAgent,
+        AssistantAgent]
 
 
 def run_operations(client: str = "sample", as_of: str = "", only: Optional[List[str]] = None,

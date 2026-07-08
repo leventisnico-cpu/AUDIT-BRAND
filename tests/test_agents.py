@@ -11,14 +11,15 @@ def _ctx(tmp_path, client="sample"):
 
 def test_crew_is_the_expected_roster():
     names = [c.name for c in CREW]
-    assert names == ["Prospector", "Analyst", "CommandOfficer", "Outreach", "CFO"]
+    assert names == ["Prospector", "Analyst", "CommandOfficer", "Outreach", "CFO", "Assistant"]
 
 
 def test_run_operations_full_loop(tmp_path):
     digest = run_operations(client="sample", ctx=_ctx(tmp_path))
     assert digest["ok"] is True
     agents = {a["agent"]: a for a in digest["agents"]}
-    assert set(agents) == {"Prospector", "Analyst", "CommandOfficer", "Outreach", "CFO"}
+    assert set(agents) == {"Prospector", "Analyst", "CommandOfficer", "Outreach", "CFO",
+                           "Assistant"}
     # Analyst surfaced the recoverable total
     assert 20000 <= agents["Analyst"]["metrics"]["total_monthly"] <= 30000
     # CommandOfficer produced alerts

@@ -28,7 +28,7 @@ except Exception:
 
 import yaml
 from fastapi import Cookie, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 
 from fleetvault import accounts, billing, dashboard
@@ -387,6 +387,26 @@ def account_page(acct: dict = Depends(current_account)):
 @app.get("/health")
 def health() -> dict:
     return {"status": "ok", "billing_configured": billing.is_configured()}
+
+
+# --- digital-assistant calendar feed ------------------------------------------
+# Subscribe once in Google Calendar ("Add calendar → From URL"):
+#   https://<app>/assistant.ics?token=<FLEETVAULT_ASSISTANT_TOKEN>
+# and client meetings + deals closed appear on the CEO's phone automatically.
+# Locked behind a token: the pipeline and client list are not public.
+@app.get("/assistant.ics", include_in_schema=False)
+def assistant_feed(token: str = ""):
+    expected = os.environ.get("FLEETVAULT_ASSISTANT_TOKEN", "")
+    if not expected:
+        raise HTTPException(status_code=503,
+                            detail="Assistant feed is locked. Set FLEETVAULT_ASSISTANT_TOKEN to enable it.")
+    if not token or not secrets.compare_digest(token, expected):
+        raise HTTPException(status_code=403, detail="Bad or missing token.")
+    from fleetvault.assistant import render_feed
+    ics = render_feed(store=_store())
+    return Response(content=ics, media_type="text/calendar; charset=utf-8",
+                    headers={"Cache-Control": "private, max-age=900",
+                             "Content-Disposition": 'inline; filename="fleetvault-assistant.ics"'})
 
 
 # ------------------------------------------------------------- JSON API ------

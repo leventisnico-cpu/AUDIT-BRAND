@@ -23,7 +23,15 @@ jobs:
       - name: Install
         run: pip install -e ".[web]"
 
-      - name: Run the worker-agent crew
+      - name: Run the worker-agent crew (LIVE FMCSA census)
+        id: live
+        continue-on-error: true
+        env:
+          FLEETVAULT_CENSUS_FILE: LIVE   # runners have open egress → real carriers
+        run: fleetvault agents run --client sample
+
+      - name: Fallback — sample census (live download unavailable)
+        if: steps.live.outcome == 'failure'
         run: fleetvault agents run --client sample
 
       - name: Upload operations digest

@@ -78,9 +78,13 @@ class ProspectorAgent(WorkerAgent):
     def run(self, ctx: OpsContext) -> AgentResult:
         out = os.path.join(ctx.repo_root, "prospects.csv")
         script = os.path.join(ctx.repo_root, "fmcsa_prospector.py")
-        cmd = [sys.executable, script, "--file", ctx.census_file, "--output", out,
+        cmd = [sys.executable, script, "--output", out,
                "--email-finder-output", os.path.join(ctx.ops_dir, "email_finder_upload.csv")]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        # FLEETVAULT_CENSUS_FILE=LIVE -> download the real FMCSA census (needs
+        # open egress, e.g. CI runners); a path -> use that file; default sample.
+        if ctx.census_file and ctx.census_file.upper() != "LIVE":
+            cmd += ["--file", ctx.census_file]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
         if proc.returncode != 0:
             return self._fail(f"prospector failed: {(proc.stderr or proc.stdout)[:200]}")
         n = max(0, sum(1 for _ in open(out, encoding="utf-8")) - 1) if os.path.isfile(out) else 0

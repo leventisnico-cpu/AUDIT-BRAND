@@ -7,6 +7,7 @@ Each agent owns one job in the operating loop and runs unattended on a schedule:
     CommandOfficer  → weekly Monday report, alerts digest, recovered-value ledger
     Outreach        → draft first-touch outreach for the top fresh prospects
     CFO             → roll the whole brand up into an operations digest
+    Marketer        → today's ready-to-paste social post (launch-kit rotation)
     Assistant       → digital assistant: calendar feed (meetings + deals closed)
                       and the CEO's morning briefing
 
@@ -172,6 +173,20 @@ class CFOAgent(WorkerAgent):
                             "clients": k["clients_total"], "pipeline_leads": k["pipeline_leads"]})
 
 
+class MarketerAgent(WorkerAgent):
+    name = "Marketer"
+    role = "Daily social content queue"
+
+    def run(self, ctx: OpsContext) -> AgentResult:
+        from .marketing import write_social_queue
+        plan = write_social_queue(ctx.ops_dir, ctx.as_of,
+                                  stats=ctx.cache.get("overview"))
+        what = (f"{plan['channel']}: \"{plan['slot']}\" queued"
+                if plan["channel"] else "engagement day — checklist queued")
+        return AgentResult(self.name, self.role, True, what,
+                           {"channel": plan["channel"] or "none", "slot": plan["slot"]})
+
+
 class AssistantAgent(WorkerAgent):
     name = "Assistant"
     role = "Digital assistant — calendar feed & morning briefing"
@@ -188,9 +203,10 @@ class AssistantAgent(WorkerAgent):
                             "deals_active": out["deals_active"]})
 
 
+# CFO rolls up first so Marketer/Assistant can cite live numbers;
 # Assistant runs last: it briefs on what the rest of the crew just produced.
 CREW = [ProspectorAgent, AnalystAgent, CommandOfficerAgent, OutreachAgent, CFOAgent,
-        AssistantAgent]
+        MarketerAgent, AssistantAgent]
 
 
 def run_operations(client: str = "sample", as_of: str = "", only: Optional[List[str]] = None,

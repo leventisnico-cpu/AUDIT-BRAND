@@ -43,7 +43,11 @@ class OpsContext:
         if self.ops_dir is None:
             self.ops_dir = os.path.join(self.repo_root, "operations")
         if self.census_file is None:
-            self.census_file = os.path.join(self.repo_root, "sample_data", "sample_census.csv")
+            # Production: point FLEETVAULT_CENSUS_FILE at a real FMCSA census
+            # download and the Prospector builds the pipeline from real carriers.
+            self.census_file = os.environ.get(
+                "FLEETVAULT_CENSUS_FILE",
+                os.path.join(self.repo_root, "sample_data", "sample_census.csv"))
         os.makedirs(self.ops_dir, exist_ok=True)
 
 
@@ -169,8 +173,11 @@ def run_operations(client: str = "sample", as_of: str = "", only: Optional[List[
                    ctx: Optional[OpsContext] = None) -> dict:
     """Run the daily operating loop. Returns the ops digest (also written to disk)."""
     if not as_of:
-        import datetime
-        as_of = datetime.date.today().isoformat()
+        if ctx is not None and ctx.as_of:
+            as_of = ctx.as_of          # honor the caller's context date
+        else:
+            import datetime
+            as_of = datetime.date.today().isoformat()
     if ctx is None:
         ctx = OpsContext(client=client, as_of=as_of)
     only_set = {n.lower() for n in only} if only else None

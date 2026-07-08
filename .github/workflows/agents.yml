@@ -7,8 +7,11 @@ name: Daily operations (worker agents)
 
 on:
   schedule:
-    - cron: "0 12 * * *"   # daily at 12:00 UTC
+    - cron: "0 12 * * *"   # daily at 12:00 UTC (08:00 Toronto)
   workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths: [".github/workflows/agents.yml"]   # self-test on workflow changes
 
 jobs:
   operate:

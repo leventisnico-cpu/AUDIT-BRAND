@@ -41,6 +41,9 @@ download fails). To get real sequences right now:
       **turn on warm-up** (runs 2–3 weeks; you can send small volume meanwhile)
 - [ ] Import `operations/outreach_sequences.csv`
       · map `subject` / `body`; schedule steps by `send_day` (0 / 4 / 9)
+      · **9 AM in the firm's timezone**: split the import into one campaign per
+        `timezone` column value (Eastern/Central/Mountain/Pacific) and set each
+        campaign's send window to 9:00 AM in that timezone — see OUTREACH.md
       · fill signature variables: your name, phone, live site URL, business address
 - [ ] Start with the **top 10 firms only** (biggest fleets, pledge-qualified),
       ≤30/day thereafter

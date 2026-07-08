@@ -25,12 +25,20 @@ address + opt-out line (CAN-SPAM).
    (their bulk-enrich). Export emails, join on company name.
 2. **Pick a sender.** Instantly.ai / Smartlead / Apollo sequences all import CSV.
    Map columns: `subject`, `body`, and schedule by `send_day` (0 / 4 / 9).
-3. **Fill the placeholders** in the signature: `{sender_name}`, `{sender_phone}`,
+3. **Send at 9:00 AM in the FIRM's timezone — not yours.** Every row carries a
+   `timezone` (IANA, derived from the firm's state) and `send_time_local`
+   (`09:00`). In Instantly/Smartlead, split the import into one campaign per
+   `timezone` value (Eastern / Central / Mountain+Phoenix / Pacific) and set
+   each campaign's schedule window to 9:00–11:00 AM **in that campaign's
+   timezone**. A Dallas fleet gets 9 AM Central; a Sacramento fleet 9 AM
+   Pacific. (From Toronto that means batches go out 9 AM, 10 AM, 11 AM/12 PM,
+   and 12 PM ET.)
+4. **Fill the placeholders** in the signature: `{sender_name}`, `{sender_phone}`,
    `{site_url}` (your live portal URL), `{company_address}` (required by CAN-SPAM).
-4. **Warm up before volume.** New domain: send from a *subdomain* (e.g.
+5. **Warm up before volume.** New domain: send from a *subdomain* (e.g.
    `go.fleetvault.com`), set up **SPF, DKIM, DMARC**, warm 2–3 weeks, keep under
    ~30 new firms/day. Never blast day one — deliverability is the whole game.
-5. **Route replies to a human.** Positive replies → book the audit (`/pricing`).
+6. **Route replies to a human.** Positive replies → book the audit (`/pricing`).
    "Unsubscribe"/"not now" → suppress the firm (remove its DOT number from
    prospects before the next agent run).
 

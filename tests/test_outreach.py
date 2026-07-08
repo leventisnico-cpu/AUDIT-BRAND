@@ -3,7 +3,10 @@
 import csv
 import os
 
-from fleetvault.outreach import PLEDGE_FLOOR, build_sequence, build_sequences, write_outreach
+from fleetvault.outreach import (
+    DEFAULT_TIMEZONE, PLEDGE_FLOOR, STATE_TIMEZONES,
+    build_sequence, build_sequences, write_outreach,
+)
 
 
 def _row(trucks=142, officer="MARIA SAMPLE", dba="LONE STAR EXPRESS",
@@ -51,6 +54,29 @@ def test_skips_rows_without_fleet_size():
     assert build_sequence({"legal_name": "X", "power_units": "abc"}) is None
 
 
+def test_send_time_respects_the_firms_timezone():
+    # 9:00 AM local for every firm, whatever its state's timezone.
+    dallas = build_sequence(_row(state="TX"))
+    sacramento = build_sequence(_row(state="CA", city="SACRAMENTO"))
+    boise = build_sequence(_row(state="ID", city="BOISE"))
+    albany = build_sequence(_row(state="NY", city="ALBANY"))
+    assert dallas["timezone"] == "America/Chicago"
+    assert sacramento["timezone"] == "America/Los_Angeles"
+    assert boise["timezone"] == "America/Denver"
+    assert albany["timezone"] == "America/New_York"
+    for s in (dallas, sacramento, boise, albany):
+        assert s["send_time_local"] == "09:00"
+
+
+def test_every_state_maps_to_a_timezone():
+    import zoneinfo
+    assert len(STATE_TIMEZONES) == 51                 # 50 states + DC
+    for tz in set(STATE_TIMEZONES.values()) | {DEFAULT_TIMEZONE}:
+        zoneinfo.ZoneInfo(tz)                          # must be a real IANA zone
+    unknown = build_sequence(_row(state="", city=""))
+    assert unknown["timezone"] == DEFAULT_TIMEZONE     # blank state still schedules
+
+
 def test_write_outreach_csv(tmp_path):
     rows = [_row(), _row(trucks=60, officer="JOHN EXAMPLE", dba="", legal="PEACH STATE HAULING")]
     csv_path = tmp_path / "prospects.csv"
@@ -65,3 +91,5 @@ def test_write_outreach_csv(tmp_path):
     assert len(lines) == 6
     assert {l["touch"] for l in lines} == {"1", "2", "3"}
     assert all(l["subject"] and l["body"] for l in lines)
+    assert all(l["timezone"] == "America/Chicago" and l["send_time_local"] == "09:00"
+               for l in lines)   # both fixture firms are TX -> Central, 9 AM local

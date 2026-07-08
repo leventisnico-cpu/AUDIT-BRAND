@@ -10,6 +10,9 @@ Three touches, spaced for a professional cadence:
     T+0   the number      — "your fleet's size implies ~$X/mo leaking"
     T+4d  the proof       — the 240-truck audit, category by category
     T+9d  the close       — short breakup note, easy yes/no
+Every touch is scheduled for 9:00 AM in the FIRM's own timezone (derived from
+its state), so a Dallas fleet and a Sacramento fleet each see the email at 9 AM
+local — the sequences carry a `timezone` + `send_time_local` per row.
 
 Compliance: every body carries a physical-address placeholder and an opt-out
 line (CAN-SPAM). Bigger fleets (est ≥ 5× Command) get the 5× Pledge; smaller
@@ -29,6 +32,30 @@ PER_TRUCK_MONTHLY = 540.0        # audited leak rate on FleetVault sample fleets
 COMMAND_PRICE = 10000.0
 AUDIT_PRICE = 1500.0
 PLEDGE_FLOOR = 5.0               # only cite the 5x Pledge when the math clears it
+
+SEND_HOUR_LOCAL = 9              # every touch lands at 9:00 AM in the FIRM's timezone
+
+# Dominant IANA timezone per state. Multi-zone states take the zone covering
+# most of the state's population (e.g. TX/TN -> Central, ID -> Mountain).
+# The sender schedules each firm at SEND_HOUR_LOCAL in this zone.
+_ET = "America/New_York"
+_CT = "America/Chicago"
+_MT = "America/Denver"
+_PT = "America/Los_Angeles"
+STATE_TIMEZONES = {
+    "CT": _ET, "DC": _ET, "DE": _ET, "FL": _ET, "GA": _ET, "IN": _ET,
+    "KY": _ET, "MA": _ET, "MD": _ET, "ME": _ET, "MI": _ET, "NC": _ET,
+    "NH": _ET, "NJ": _ET, "NY": _ET, "OH": _ET, "PA": _ET, "RI": _ET,
+    "SC": _ET, "VA": _ET, "VT": _ET, "WV": _ET,
+    "AL": _CT, "AR": _CT, "IA": _CT, "IL": _CT, "KS": _CT, "LA": _CT,
+    "MN": _CT, "MO": _CT, "MS": _CT, "ND": _CT, "NE": _CT, "OK": _CT,
+    "SD": _CT, "TN": _CT, "TX": _CT, "WI": _CT,
+    "AZ": "America/Phoenix", "CO": _MT, "ID": _MT, "MT": _MT, "NM": _MT,
+    "UT": _MT, "WY": _MT,
+    "CA": _PT, "NV": _PT, "OR": _PT, "WA": _PT,
+    "AK": "America/Anchorage", "HI": "Pacific/Honolulu",
+}
+DEFAULT_TIMEZONE = _ET           # unknown/blank state -> Eastern (never skip a firm)
 
 SIGNATURE = (
     "{sender_name}\n"
@@ -131,6 +158,8 @@ Either answer helps me stop cluttering your inbox.
         "dot_number": row.get("dot_number", ""),
         "power_units": trucks,
         "city": city, "state": state,
+        "timezone": STATE_TIMEZONES.get(state, DEFAULT_TIMEZONE),
+        "send_time_local": f"{SEND_HOUR_LOCAL:02d}:00",
         "est_monthly_leak": round(est, 0),
         "roi_multiple": round(roi, 1),
         "uses_pledge": roi >= PLEDGE_FLOOR,
@@ -161,6 +190,7 @@ def write_outreach(sequences: List[dict], out_dir: str) -> dict:
     csv_path = os.path.join(out_dir, "outreach_sequences.csv")
     json_path = os.path.join(out_dir, "outreach_sequences.json")
     cols = ["company", "contact", "first_name", "dot_number", "power_units", "city", "state",
+            "timezone", "send_time_local",
             "est_monthly_leak", "roi_multiple", "touch", "send_day", "subject", "body"]
     with open(csv_path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
@@ -171,6 +201,7 @@ def write_outreach(sequences: List[dict], out_dir: str) -> dict:
                     "company": s["company"], "contact": s["contact"], "first_name": s["first_name"],
                     "dot_number": s["dot_number"], "power_units": s["power_units"],
                     "city": s["city"], "state": s["state"],
+                    "timezone": s["timezone"], "send_time_local": s["send_time_local"],
                     "est_monthly_leak": s["est_monthly_leak"], "roi_multiple": s["roi_multiple"],
                     "touch": i, "send_day": t["day"], "subject": t["subject"], "body": t["body"],
                 })

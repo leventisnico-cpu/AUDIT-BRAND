@@ -19,6 +19,9 @@ validated; this is assembly, not construction. Timings assume ~2.5 focused hours
 - [ ] Stripe → Developers → Webhooks → add `https://<app>/webhooks/stripe`
       (checkout.session.completed, customer.subscription.deleted,
       invoice.payment_failed) → paste `whsec_…` into `STRIPE_WEBHOOK_SECRET`
+- [ ] Set `FLEETVAULT_ASSISTANT_TOKEN`, then Google Calendar → Add calendar →
+      From URL → `https://<app>/assistant.ics?token=…` — client meetings and
+      deals closed now appear on your phone automatically (see ASSISTANT.md)
 
 ## 2 · Real prospect list (5 min) — do this before email setup
 The daily workflow pulls the **live FMCSA census on GitHub's runners**

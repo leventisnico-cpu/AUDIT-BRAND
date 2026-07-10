@@ -84,7 +84,7 @@ td.pos{color:var(--green)} td.neg{color:var(--red)}
 .tile{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}
 .tile .k{font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--muted)}
 .tile .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
-.tile .v.g{color:var(--green)} .tile .v.gold{color:var(--gold)} .tile .v.p{color:var(--paper)}
+.tile .v.g{color:var(--green)} .tile .v.gold{color:var(--gold)} .tile .v.p{color:var(--paper)} .tile .v.red{color:var(--red)}
 .tile .sub{color:var(--muted-2);font-size:12.5px;margin-top:4px}
 .bar{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:12px}
 .bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--green))}

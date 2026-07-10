@@ -540,6 +540,18 @@ def _results_body(s: dict) -> str:
 </div>"""
 
 
+def _retention_tile(k: dict, tile) -> str:
+    # Net retention: (start - lost) / start per month. Revenue is for vanity,
+    # retention is for sanity — bands: ≥90 great, 80–89 okay, <80 leaky.
+    pct = k.get("net_retention_pct")
+    if pct is None:
+        return tile("Net retention", "—", "p", "no paying accounts yet this month")
+    cls = "g" if pct >= 90 else ("gold" if pct >= 80 else "red")
+    label = "great — growth compounds" if pct >= 90 else (
+        "okay — room to improve" if pct >= 80 else "leaky — growth will stall")
+    return tile("Net retention", f"{pct:.0f}%", cls, label)
+
+
 def _ceo_body(o: dict) -> str:
     k = o["kpis"]
     fmt_ts = o["fmt_ts"]
@@ -556,6 +568,7 @@ def _ceo_body(o: dict) -> str:
         tile("Active clients", str(k["clients_total"]),
              "p", f"{k['clients_on_command']} command · {k['clients_audited'] - k['clients_on_command']} audited · {k['clients_prospect']} prospect"),
         tile("Pipeline leads", f"{k['pipeline_leads']:,}", "p", "fmcsa prospects sourced"),
+        _retention_tile(k, tile),
     ])
 
     # recovery progress

@@ -118,6 +118,42 @@ def _pipeline_leads(repo_root: str) -> int:
     return len(rows)
 
 
+def net_retention(months: int = 3, store=None, now: Optional[float] = None) -> list:
+    """Monthly net retention from the accounts store, newest first.
+
+    The Scale-Your-Business tracker: for each month, CS = clients you started
+    the month with, CL = clients lost (canceled) during it, and
+    net retention % = (CS - CL) / CS × 100. Bands: great ≥90, okay 80–89,
+    poor <80 (leaky — growth will stall).
+    """
+    if store is None:
+        from .accounts import AccountStore
+        store = AccountStore()
+    accts = store.all_accounts()
+    ref = datetime.fromtimestamp(now, tz=timezone.utc) if now else datetime.now(timezone.utc)
+
+    def month_start(year: int, month: int) -> float:
+        return datetime(year, month, 1, tzinfo=timezone.utc).timestamp()
+
+    out = []
+    year, month = ref.year, ref.month
+    for _ in range(months):
+        start = month_start(year, month)
+        end = month_start(year + 1, 1) if month == 12 else month_start(year, month + 1)
+        cs = sum(1 for a in accts if a["created_at"] < start
+                 and not (a["status"] == "canceled" and a["updated_at"] < start))
+        cl = sum(1 for a in accts if a["status"] == "canceled"
+                 and start <= a["updated_at"] < end)
+        pct = round(100.0 * (cs - cl) / cs, 1) if cs else None
+        band = None
+        if pct is not None:
+            band = "great" if pct >= 90 else ("okay" if pct >= 80 else "poor")
+        out.append({"month": f"{year:04d}-{month:02d}", "clients_start": cs,
+                    "clients_lost": cl, "net_retention_pct": pct, "band": band})
+        year, month = (year - 1, 12) if month == 1 else (year, month - 1)
+    return out
+
+
 def collect_overview(clients_dir: str = CLIENTS_DIR, runs_dir: Optional[str] = None,
                      repo_root: str = REPO_ROOT) -> dict:
     clients = []
@@ -155,5 +191,13 @@ def collect_overview(clients_dir: str = CLIENTS_DIR, runs_dir: Optional[str] = N
     # recovery progress (banked vs found)
     kpis["recovery_pct"] = round(100 * recovered_monthly / identified_monthly, 1) if identified_monthly else 0.0
 
+    # retention (paying accounts; the metric that decides if growth compounds)
+    try:
+        retention = net_retention()
+    except Exception:
+        retention = []
+    latest = next((r for r in retention if r["net_retention_pct"] is not None), None)
+    kpis["net_retention_pct"] = latest["net_retention_pct"] if latest else None
+
     return {"generated_at": None, "kpis": kpis, "clients": clients, "recent_runs": runs,
-            "fmt_ts": _fmt_ts}
+            "net_retention": retention, "fmt_ts": _fmt_ts}

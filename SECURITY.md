@@ -6,7 +6,9 @@ ELD). We take its confidentiality and integrity seriously.
 ## Reporting a vulnerability
 
 Please report suspected vulnerabilities privately to **security@fleetvault**
-(replace with your real security contact before launch). Include steps to
+(replace with your real security contact before launch). Support and
+security reports get a reply within **1 business day** (our support SLA).
+Include steps to
 reproduce and, if possible, a proof of concept. Do **not** open a public issue
 for security reports.
 

@@ -38,6 +38,13 @@ address + opt-out line (CAN-SPAM).
 5. **Warm up before volume.** New domain: send from a *subdomain* (e.g.
    `go.fleetvault.com`), set up **SPF, DKIM, DMARC**, warm 2–3 weeks, keep under
    ~30 new firms/day. Never blast day one — deliverability is the whole game.
+
+**Batch size.** The Outreach agent sequences the top **25** firms per run
+(prospects are sorted by fleet size, so it's always the 25 biggest). Once the
+domain is warm, turn the dial with `FLEETVAULT_OUTREACH_LIMIT` — e.g. set
+`FLEETVAULT_OUTREACH_LIMIT: 50` in the env of the "Run the worker-agent crew"
+step in `.github/workflows/agents.yml`. Invalid or non-positive values fall
+back to 25.
 6. **Route replies to a human.** Positive replies → book the audit (`/pricing`).
    "Unsubscribe"/"not now" → suppress the firm (remove its DOT number from
    prospects before the next agent run).

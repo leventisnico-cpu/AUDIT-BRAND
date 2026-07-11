@@ -58,6 +58,33 @@ def test_cfo_agent_metrics(tmp_path):
     assert r.ok and "mrr" in r.metrics and "pipeline_leads" in r.metrics
 
 
+def test_outreach_limit_env_override(tmp_path, monkeypatch):
+    """FLEETVAULT_OUTREACH_LIMIT turns the firms-per-run dial; junk values
+    fall back to the default 25."""
+    from fleetvault.agents import OutreachAgent
+    captured = {}
+
+    def fake_build(prospects_csv, limit=25, **kw):
+        captured["limit"] = limit
+        return []
+
+    monkeypatch.setattr("fleetvault.outreach.build_sequences", fake_build)
+    agent, ctx = OutreachAgent(), _ctx(tmp_path)
+
+    monkeypatch.setenv("FLEETVAULT_OUTREACH_LIMIT", "60")
+    agent.run(ctx)
+    assert captured["limit"] == 60
+
+    for junk in ("not-a-number", "0", "-5"):
+        monkeypatch.setenv("FLEETVAULT_OUTREACH_LIMIT", junk)
+        agent.run(ctx)
+        assert captured["limit"] == 25
+
+    monkeypatch.delenv("FLEETVAULT_OUTREACH_LIMIT")
+    agent.run(ctx)
+    assert captured["limit"] == 25
+
+
 def test_prospector_live_mode_omits_file_flag(tmp_path, monkeypatch):
     """census_file=LIVE must run the prospector without --file (real download)."""
     import subprocess as sp

@@ -141,10 +141,18 @@ class OutreachAgent(WorkerAgent):
     name = "Outreach"
     role = "Build per-firm outreach sequences"
 
+    DEFAULT_LIMIT = 25  # firms per run; a deliverability-safe cold-email volume
+
     def run(self, ctx: OpsContext) -> AgentResult:
         from .outreach import build_sequences, write_outreach
         prospects = os.path.join(ctx.repo_root, "prospects.csv")
-        sequences = build_sequences(prospects, limit=25)
+        try:
+            limit = int(os.environ.get("FLEETVAULT_OUTREACH_LIMIT", self.DEFAULT_LIMIT))
+        except ValueError:
+            limit = self.DEFAULT_LIMIT
+        if limit < 1:
+            limit = self.DEFAULT_LIMIT
+        sequences = build_sequences(prospects, limit=limit)
         if not sequences:
             return AgentResult(self.name, self.role, True, "no prospects yet — skipped",
                                {"firms": 0, "emails": 0})

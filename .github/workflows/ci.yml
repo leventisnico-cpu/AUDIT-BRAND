@@ -27,6 +27,9 @@ jobs:
       - name: Run the full sample pipeline end-to-end
         run: fleetvault run --client sample
 
+      - name: Verify every subsystem connects
+        run: fleetvault doctor
+
       - name: Run tests
         run: python -m coverage run -m pytest -q
 

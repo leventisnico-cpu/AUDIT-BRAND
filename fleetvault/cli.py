@@ -5,6 +5,7 @@
     fleetvault report   --client <name>   # build the .docx + .pdf audit
     fleetvault run      --client <name>   # all three, end to end
     fleetvault gen-sample                 # (re)generate the sample fleet dataset
+    fleetvault doctor                     # verify every subsystem connects
 """
 
 from __future__ import annotations
@@ -188,6 +189,25 @@ def cmd_agents(args) -> int:
     return 0 if digest["ok"] else 1
 
 
+def cmd_doctor(args) -> int:
+    from .doctor import healthy, run_checks
+    cfg = load_client_config(args.client)
+    print(_c(f"\n{BANNER} — doctor [{cfg.name}]", "1"))
+    checks = run_checks(cfg=cfg)
+    marks = {"ok": ("✓", "1;32"), "warn": ("!", "1;33"), "fail": ("✗", "1;31")}
+    for c in checks:
+        mark, color = marks[c.status]
+        print(_c(f"  {mark} {c.name:<12}", color) + c.detail)
+    fails = sum(1 for c in checks if c.status == "fail")
+    warns = sum(1 for c in checks if c.status == "warn")
+    if healthy(checks):
+        note = f" · {warns} not configured yet (inert by design)" if warns else ""
+        print(_c(f"\n  Everything connects{note}\n", "1;32"))
+        return 0
+    print(_c(f"\n  {fails} connection(s) BROKEN — fix before shipping\n", "1;31"))
+    return 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="fleetvault", description=BANNER)
     sub = p.add_subparsers(dest="command", required=True)
@@ -226,6 +246,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("action", choices=["run", "list"], help="run the crew | list the agents")
     sp.add_argument("--only", metavar="NAMES", help="comma-separated agent names to run")
     sp.set_defaults(func=cmd_agents)
+
+    sp = sub.add_parser("doctor", help="verify every subsystem connects (engine → portal)")
+    add_client(sp); sp.set_defaults(func=cmd_doctor)
     return p
 
 

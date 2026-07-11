@@ -17,10 +17,19 @@ from __future__ import annotations
 
 import csv
 import os
+import sys
 from dataclasses import dataclass
 from typing import List, Optional
 
 from .config import REPO_ROOT, ClientConfig, load_client_config
+
+
+def _ensure_repo_on_path() -> None:
+    """webapp/ and fmcsa_prospector.py live at the repo root, not inside the
+    installed package — when running as the `fleetvault` console script the
+    root isn't on sys.path, so put it there before importing them."""
+    if REPO_ROOT not in sys.path:
+        sys.path.insert(0, REPO_ROOT)
 
 
 @dataclass
@@ -96,6 +105,7 @@ def _check_prospector() -> Check:
     if not os.path.isfile(census):
         return _fail("prospector", "sample_data/sample_census.csv is missing")
     try:
+        _ensure_repo_on_path()
         import fmcsa_prospector as fp
         rows = fp.load_local_file(census)
         kept = fp.filter_carriers(rows, 20, 150, None)
@@ -128,10 +138,12 @@ def _check_agents() -> List[Check]:
 def _check_portal() -> List[Check]:
     checks: List[Check] = []
     try:
+        _ensure_repo_on_path()
         from webapp.app import app
         checks.append(_ok("portal", f"webapp imports · {len(app.routes)} routes mounted"))
-    except ImportError:
-        checks.append(_warn("portal", "fastapi not installed — pip install '.[web]' to serve the portal"))
+    except ImportError as exc:
+        missing = getattr(exc, "name", None) or exc
+        checks.append(_warn("portal", f"'{missing}' not importable — pip install '.[web]' to serve the portal"))
     except Exception as exc:
         checks.append(_fail("portal", f"webapp failed to import: {exc}"))
 

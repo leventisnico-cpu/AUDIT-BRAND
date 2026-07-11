@@ -49,6 +49,7 @@ fleetvault ingest|analyze|report --client <name>     # individual stages
 fleetvault gen-sample --client sample    # regenerate the sample fleet dataset
 fleetvault command alerts|monday|ledger --client <name>   # monitoring layer
 fleetvault agents run --client sample    # run the whole worker-agent crew locally
+fleetvault doctor                        # verify every subsystem connects (exit 1 if broken)
 
 uvicorn webapp.app:app --reload          # portal at http://127.0.0.1:8000
 python3 fmcsa_prospector.py --file sample_data/sample_census.csv   # prospector smoke test

@@ -191,6 +191,8 @@ fleetvault command alerts  --client sample   # ranked, actionable alerts
 fleetvault command monday  --client sample   # weekly Monday Margin Report (HTML+CSV)
 fleetvault command ledger  --client sample --record            # log findings to the ledger
 fleetvault command ledger  --client sample --recovered detention  # mark a category banked
+fleetvault doctor                            # one-shot health check: engine → report →
+                                             # command → agents → portal → billing → accounts
 ```
 
 - **Alerts** — lanes below breakeven, loads dispatched under breakeven, unbilled

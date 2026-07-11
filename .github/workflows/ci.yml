@@ -28,4 +28,7 @@ jobs:
         run: fleetvault run --client sample
 
       - name: Run tests
-        run: python -m pytest -q
+        run: python -m coverage run -m pytest -q
+
+      - name: Enforce the per-file coverage floor (75%)
+        run: python tools/check_coverage.py --floor 75

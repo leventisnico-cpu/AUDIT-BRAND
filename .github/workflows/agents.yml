@@ -35,9 +35,24 @@ jobs:
           FLEETVAULT_CENSUS_FILE: LIVE   # runners have open egress → real carriers
         run: fleetvault agents run --client sample
 
+      # Only rerun on a PROSPECTOR failure (census download broke). Any other
+      # agent failing must NOT trigger this: rerunning on the sample census
+      # would overwrite the good LIVE prospect/outreach files with demo data.
+      # (Belt & braces: write_outreach also quarantines SAMPLE firms into a
+      # separate DEMO csv, so demo sequences can never sit in the real file.)
       - name: Fallback — sample census (live download unavailable)
         if: steps.live.outcome == 'failure'
-        run: fleetvault agents run --client sample
+        run: |
+          python3 -c "
+          import json, sys
+          try:
+              d = json.load(open('operations/latest.json'))
+              prospector_ok = any(a['agent'] == 'Prospector' and a['ok'] for a in d['agents'])
+          except Exception:
+              prospector_ok = False
+          sys.exit(0 if not prospector_ok else 1)
+          " && fleetvault agents run --client sample \
+            || echo 'LIVE census succeeded; a different agent failed — keeping LIVE data, not rerunning on sample.'
 
       - name: Upload operations digest
         if: always()

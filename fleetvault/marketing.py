@@ -115,8 +115,11 @@ RULES = (
 def plan_for(as_of: str, site_url: str = DEFAULT_SITE) -> dict:
     """The content plan for one date. Weekends are engagement days."""
     day = _date.fromisoformat(as_of)
-    key = (day.isocalendar()[1] % 2, day.weekday())
-    slot = _SCHEDULE.get((key[0], key[1]))
+    # Anchor parity to a fixed epoch Monday, not ISO week numbers — 53-week ISO
+    # years (e.g. 2026) would otherwise repeat one week's slate twice in a row.
+    epoch = _date(2026, 7, 6)   # a Monday; week-1 slate
+    parity = ((day - epoch).days // 7) % 2
+    slot = _SCHEDULE.get((parity, day.weekday()))
     if day.weekday() >= 5 or slot is None:
         return {"date": as_of, "channel": None, "slot": "engagement day",
                 "body": None,

@@ -33,8 +33,14 @@ address + opt-out line (CAN-SPAM).
    timezone**. A Dallas fleet gets 9 AM Central; a Sacramento fleet 9 AM
    Pacific. (From Toronto that means batches go out 9 AM, 10 AM, 11 AM/12 PM,
    and 12 PM ET.)
-4. **Fill the placeholders** in the signature: `{sender_name}`, `{sender_phone}`,
-   `{site_url}` (your live portal URL), `{company_address}` (required by CAN-SPAM).
+4. **Map the signature variables.** Every exported body already ends with the
+   CAN-SPAM signature block (postal-address slot + unsubscribe line). In the
+   sender, map its variables: `{sender_name}`, `{sender_phone}`, `{site_url}`
+   (your live portal URL), `{company_address}` (required by CAN-SPAM).
+   Never delete the block — the opt-out line is a legal requirement.
+   Note: demo-census firms are quarantined into `outreach_sequences.DEMO.csv`
+   automatically; `outreach_sequences.csv` only ever contains real carriers.
+   If the real file is empty, the run used the demo census — don't import.
 5. **Warm up before volume.** New domain: send from a *subdomain* (e.g.
    `go.fleetvault.com`), set up **SPF, DKIM, DMARC**, warm 2–3 weeks, keep under
    ~30 new firms/day. Never blast day one — deliverability is the whole game.

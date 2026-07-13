@@ -101,6 +101,12 @@ def _table(data, col_widths, right_cols=None, total_row=False):
     return t
 
 
+def _x(v) -> str:
+    """XML-escape a data-derived value for reportlab Paragraph markup — a client
+    or customer name containing & or < must never break (or style) the PDF."""
+    return (str(v).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
 def render_pdf(res: AuditResult, pdf_path: str) -> str:
     os.makedirs(os.path.dirname(os.path.abspath(pdf_path)) or ".", exist_ok=True)
     s = _styles()
@@ -113,7 +119,7 @@ def render_pdf(res: AuditResult, pdf_path: str) -> str:
     P("FLEETVAULT", "brand")
     P("Know every mile. Keep every dollar.", "tag")
     P("MARGIN LEAK AUDIT", "title")
-    P(f"Prepared for {res.cfg.name}", "subtitle")
+    P(f"Prepared for {_x(res.cfg.name)}", "subtitle")
     P("RECOVERABLE MARGIN IDENTIFIED", "kicker")
     P(f"{money(res.total_monthly)} / month", "big")
     P(f"{money(res.total_annual)} annualized &middot; based on {res.tcpm.period_days} days of your operating data", "cap")
@@ -126,10 +132,10 @@ def render_pdf(res: AuditResult, pdf_path: str) -> str:
     story.append(_hrule())
     story.append(Spacer(1, 6))
     n_loads = len(res.tcpm.loads)
-    P(f"Over the {res.tcpm.period_days}-day audit period, {res.cfg.name} generated <b>{money(res.tcpm.total_revenue)}</b> "
+    P(f"Over the {res.tcpm.period_days}-day audit period, {_x(res.cfg.name)} generated <b>{money(res.tcpm.total_revenue)}</b> "
       f"in gross revenue across <b>{n_loads:,}</b> loads. Our analysis of your settlements, fuel card data, factoring "
       f"statements, and load history identified <b><font color='#0F2A43'>{money(res.total_monthly)} per month</font></b> "
-      f"in recoverable margin across four categories:", "body")
+      f"in recoverable margin across {len(res.categories)} categories:", "body")
     rows = [["Leak Category", "Monthly Impact", "Recoverability"]]
     for c in res.recovery_plan:
         rows.append([c.label, money(c.monthly), c.recoverability])
@@ -168,22 +174,22 @@ def render_pdf(res: AuditResult, pdf_path: str) -> str:
     bl = []
     if len(losing):
         w = losing.iloc[0]
-        bl.append(f"<b>{w['lane']}</b> is your highest-loss lane: loaded ratio of {pct(w['loaded_ratio'],0)} puts true "
+        bl.append(f"<b>{_x(w['lane'])}</b> is your highest-loss lane: loaded ratio of {pct(w['loaded_ratio'],0)} puts true "
                   f"cost at {money2(w['true_cpm'])}/mile against {money2(w['rev_cpm'])} revenue — every load loses money "
                   f"({money(abs(w['net_margin_monthly']))}/mo).")
     if len(losing) > 1:
         w = losing.iloc[1]
-        bl.append(f"<b>{w['lane']}</b> runs marginally underwater ({money(abs(w['net_margin_monthly']))}/mo), driven by "
+        bl.append(f"<b>{_x(w['lane'])}</b> runs marginally underwater ({money(abs(w['net_margin_monthly']))}/mo), driven by "
                   f"detention and deadhead (loaded ratio {pct(w['loaded_ratio'],0)}). See Section 3.")
     lowrate = res.lanes.customers.sort_values("rev_cpm").iloc[0]
-    bl.append(f"<b>{lowrate['customer']}</b> pays around {money2(lowrate['rev_cpm'])}/mile — below your fleet average of "
+    bl.append(f"<b>{_x(lowrate['customer'])}</b> pays around {money2(lowrate['rev_cpm'])}/mile — below your fleet average of "
               f"{money2(res.tcpm.avg_rev_cpm)}/mile. Rebalancing this customer mix is a major lever.")
     for b in bl:
         story.append(Paragraph(b, s["bullet"], bulletText="•"))
     P("Recommended actions", "sub")
     for r in losing.itertuples():
         ask = max(0.05, r.true_cpm - r.rev_cpm + 0.05)
-        story.append(Paragraph(f"Reprice or exit {r.lane}: request ~+{money2(ask)}/mile or pair backhaul freight. "
+        story.append(Paragraph(f"Reprice or exit {_x(r.lane)}: request ~+{money2(ask)}/mile or pair backhaul freight. "
                                f"Impact: ~{money(abs(r.net_margin_monthly))}/mo.", s["bullet"], bulletText="•"))
     story.append(Spacer(1, 10))
 
@@ -212,7 +218,7 @@ def render_pdf(res: AuditResult, pdf_path: str) -> str:
     P("Fuel", "sub")
     P(f"Fuel card data shows <b>{money(f.fuel_leak_monthly)}/mo</b> of leakage: out-of-network purchases forfeiting your "
       f"negotiated discount ({money(f.fuel_oon_penalty_monthly)}/mo across {f.out_of_network_gallons:,.0f} gallons), plus "
-      f"{len(f.high_burn_units)} unit(s) [{units}] burning fuel above fleet average on comparable mileage — flagged for "
+      f"{len(f.high_burn_units)} unit(s) [{_x(units)}] burning fuel above fleet average on comparable mileage — flagged for "
       f"maintenance review ({money(f.fuel_high_burn_monthly)}/mo).", "body")
 
     # ---- 4. cash flow ----
@@ -223,7 +229,7 @@ def render_pdf(res: AuditResult, pdf_path: str) -> str:
     crows = [["Customer / Broker", "Avg days to pay", "% of revenue", "Note"]]
     for r in res.cashflow.by_customer.head(6).itertuples():
         dtp = "—" if r.avg_days_to_pay != r.avg_days_to_pay else f"{r.avg_days_to_pay:.0f}"
-        crows.append([r.customer, dtp, pct(r.revenue_share, 0), Paragraph(r.note or "", s["body"])])
+        crows.append([r.customer, dtp, pct(r.revenue_share, 0), Paragraph(_x(r.note or ""), s["body"])])
     story.append(_table(crows, [1.8, 1.3, 1.2, 2.4], right_cols={1, 2}))
     story.append(Spacer(1, 6))
     P("Findings", "sub")
@@ -231,7 +237,7 @@ def render_pdf(res: AuditResult, pdf_path: str) -> str:
         cand = res.cashflow.direct_bill_candidate
         row = res.cashflow.by_customer.set_index("customer").loc[cand]
         story.append(Paragraph(
-            f"Your fastest material payer (<b>{cand}</b>, {row['avg_days_to_pay']:.0f} days) represents "
+            f"Your fastest material payer (<b>{_x(cand)}</b>, {row['avg_days_to_pay']:.0f} days) represents "
             f"{pct(row['revenue_share'],0)} of revenue — moving them to direct billing would remove "
             f"~{money(res.cashflow.direct_bill_saving_monthly)}/mo of factoring cost from your best freight.",
             s["bullet"], bulletText="•"))

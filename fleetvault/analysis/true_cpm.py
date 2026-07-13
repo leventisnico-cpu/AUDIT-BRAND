@@ -94,17 +94,22 @@ def compute_true_cpm(cfg: ClientConfig, settlements: pd.DataFrame, fuel: pd.Data
     breakeven_cpm = breakeven_true_cost / breakeven_loaded if breakeven_loaded else 0.0
     avg_rev_cpm = total_revenue / total_loaded if total_loaded else 0.0
 
+    # The trail must reconstruct: record the SAME sums the value was computed
+    # from (the loaded-miles>0 subset), not the all-loads totals — a paid
+    # repositioning move (0 loaded miles) would otherwise make the recorded
+    # inputs disagree with the recorded value.
     trail.record(
         section="True cost/mile",
         finding="Fleet all-in breakeven cost per loaded mile",
-        formula="total_true_cost / total_loaded_miles",
+        formula="breakeven_true_cost / breakeven_loaded_miles (loads with loaded_miles > 0)",
         inputs={
-            "total_true_cost": total_true_cost,
+            "breakeven_true_cost": breakeven_true_cost,
+            "breakeven_loaded_miles": breakeven_loaded,
+            "total_true_cost_all_loads": total_true_cost,
             "total_driver_pay": total_driver_pay,
             "total_fuel_cost": total_fuel_cost,
             "total_fixed_cost": total_fixed_cost,
             "months": months,
-            "total_loaded_miles": total_loaded,
         },
         value=breakeven_cpm,
         unit="$/mi",

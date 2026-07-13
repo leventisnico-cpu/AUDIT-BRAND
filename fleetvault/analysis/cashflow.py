@@ -39,7 +39,10 @@ def _customer_behavior(settlements: pd.DataFrame, factoring: pd.DataFrame) -> pd
     if "days_to_pay" in settlements.columns and settlements["days_to_pay"].notna().any():
         dtp = settlements.groupby("customer")["days_to_pay"].mean().rename("avg_days_to_pay")
         out = out.join(dtp, how="left")
-    elif "customer" in factoring.columns and factoring["customer"].notna().any():
+    elif ("customer" in factoring.columns
+          and factoring["customer"].astype(str).str.strip().ne("").any()):
+        # (blank strings are "present" to notna(); an all-blank column must
+        # fall through to the fleet-wide mean, not group by "")
         dtp = factoring.groupby("customer")["days_to_pay"].mean().rename("avg_days_to_pay")
         out = out.join(dtp, how="left")
     else:
@@ -115,7 +118,8 @@ def compute_cashflow(cfg: ClientConfig, settlements: pd.DataFrame, factoring: pd
 
     # Per-customer factoring cost, when the factoring feed identifies customers.
     cust_factoring = None
-    if "customer" in factoring.columns and factoring["customer"].notna().any():
+    if ("customer" in factoring.columns
+            and factoring["customer"].astype(str).str.strip().ne("").any()):
         cust_factoring = (factoring["fee"].fillna(0) + factoring["wire_fees"].fillna(0))
         cust_factoring = cust_factoring.groupby(factoring["customer"]).sum()
 
@@ -140,17 +144,20 @@ def compute_cashflow(cfg: ClientConfig, settlements: pd.DataFrame, factoring: pd
             formula = "customer_revenue_share * (total_factoring_fees / months)  [estimate]"
             inputs = {"customer": candidate, "revenue_share": float(row["revenue_share"]),
                       "total_factoring_fees": fees.total_fee + fees.total_wire, "months": tcpm.months}
-        trail.record(
-            section="Cash flow",
-            finding=f"Direct-bill saving — move {candidate} off factoring",
-            formula=formula,
-            inputs=inputs,
-            value=saving,
-        )
-        # If the fast payer isn't actually factored, there's no saving to claim.
+        # If the fast payer isn't actually factored, there's no saving to claim —
+        # and nothing to record: the trail must never name a finding the result
+        # doesn't ship.
         if saving <= 0:
             candidate = None
             saving = 0.0
+        else:
+            trail.record(
+                section="Cash flow",
+                finding=f"Direct-bill saving — move {candidate} off factoring",
+                formula=formula,
+                inputs=inputs,
+                value=saving,
+            )
 
     trail.record(
         section="Cash flow",

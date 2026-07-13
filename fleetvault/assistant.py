@@ -58,12 +58,18 @@ def _esc(text: str) -> str:
 
 
 def _fold(line: str) -> str:
-    """RFC 5545 line folding: continuation lines start with a space."""
-    out, limit = [], 74
-    while len(line) > limit:
-        out.append(line[:limit])
-        line = " " + line[limit:]
-    out.append(line)
+    """RFC 5545 line folding (75-octet limit, measured in UTF-8 bytes — an
+    emoji is 4 octets). Continuation lines start with a space; splits never
+    land inside a multi-byte character."""
+    out, cur, cur_bytes, limit = [], "", 0, 74
+    for ch in line:
+        b = len(ch.encode("utf-8"))
+        if cur_bytes + b > limit:
+            out.append(cur)
+            cur, cur_bytes = " ", 1
+        cur += ch
+        cur_bytes += b
+    out.append(cur)
     return "\r\n".join(out)
 
 

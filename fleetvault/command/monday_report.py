@@ -8,6 +8,7 @@ page in the FleetVault brand and a companion CSV.
 from __future__ import annotations
 
 import csv
+import datetime as _dt
 import os
 from typing import Dict, Optional
 
@@ -60,8 +61,15 @@ def _load_snapshot(path: str) -> Dict[str, float]:
 def build_monday_report(res, out_dir: str, snapshot_dir: str, as_of: str) -> dict:
     os.makedirs(out_dir, exist_ok=True)
     os.makedirs(snapshot_dir, exist_ok=True)
-    snap_path = os.path.join(snapshot_dir, "monday_snapshot.csv")
-    prev = _load_snapshot(snap_path)
+    # Snapshots are keyed by ISO week: the crew runs DAILY, and an unkeyed
+    # snapshot would make the "week-over-week" deltas compare to yesterday.
+    year, week, _ = _dt.date.fromisoformat(as_of).isocalendar()
+    snap_path = os.path.join(snapshot_dir, f"monday_snapshot-{year:04d}W{week:02d}.csv")
+    prev_week = _dt.date.fromisoformat(as_of) - _dt.timedelta(days=7)
+    py, pw, _ = prev_week.isocalendar()
+    prev = _load_snapshot(os.path.join(snapshot_dir, f"monday_snapshot-{py:04d}W{pw:02d}.csv"))
+    if not prev:   # migration: fall back to the legacy unkeyed snapshot once
+        prev = _load_snapshot(os.path.join(snapshot_dir, "monday_snapshot.csv"))
 
     lanes = res.lanes.lanes.sort_values("net_margin_monthly", ascending=False)
     total = float(lanes["net_margin_total"].sum()) / res.tcpm.months

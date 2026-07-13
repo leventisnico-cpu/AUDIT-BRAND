@@ -50,7 +50,8 @@ def _print_warnings(res) -> None:
 def cmd_gen_sample(args) -> int:
     from sample_data.generator import generate_sample_data
     cfg = load_client_config(args.client)
-    info = generate_sample_data(cfg.raw_dir)
+    gen = cfg.data.get("sample_data") or {}
+    info = generate_sample_data(cfg.raw_dir, trucks=int(gen.get("trucks", 46)))
     print(f"Generated sample data in {info['raw_dir']}:")
     print(f"  {info['loads']:,} loads · {info['fuel_txns']:,} fuel txns · "
           f"{info['factoring_invoices']:,} factoring invoices · {info['eld_stops']:,} ELD stops")
@@ -179,7 +180,11 @@ def cmd_agents(args) -> int:
         return 0
     only = [x.strip() for x in args.only.split(",")] if args.only else None
     print(_c(f"\n{BANNER} — operations run [{args.client}]", "1"))
-    digest = run_operations(client=args.client, only=only)
+    try:
+        digest = run_operations(client=args.client, only=only)
+    except ValueError as exc:          # e.g. a typo'd --only agent name
+        print(_c(f"  error: {exc}", "31"))
+        return 2
     for a in digest["agents"]:
         mark = "✓" if a["ok"] else "✗"
         color = "1;32" if a["ok"] else "1;31"
@@ -238,7 +243,7 @@ def build_parser() -> argparse.ArgumentParser:
                     help="alerts | monday (margin report) | ledger (recovered value)")
     sp.add_argument("--record", action="store_true", help="ledger: record current findings")
     sp.add_argument("--recovered", metavar="CATEGORY",
-                    help="ledger: mark a category (lanes|detention|factoring|fuel) recovered")
+                    help="ledger: mark a category (rates|backhaul|lanes|detention|factoring|fuel) recovered")
     sp.set_defaults(func=cmd_command)
 
     sp = sub.add_parser("agents", help="autonomous worker agents (daily operations)")

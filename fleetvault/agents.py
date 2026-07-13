@@ -90,7 +90,10 @@ class ProspectorAgent(WorkerAgent):
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
         if proc.returncode != 0:
             return self._fail(f"prospector failed: {(proc.stderr or proc.stdout)[:200]}")
-        n = max(0, sum(1 for _ in open(out, encoding="utf-8")) - 1) if os.path.isfile(out) else 0
+        n = 0
+        if os.path.isfile(out):
+            with open(out, newline="", encoding="utf-8") as fh:
+                n = max(0, sum(1 for _ in csv.reader(fh)) - 1)  # records, not lines
         return AgentResult(self.name, self.role, True,
                            f"{n} carrier prospects in the pipeline", {"leads": n})
 
@@ -156,12 +159,16 @@ class OutreachAgent(WorkerAgent):
         if not sequences:
             return AgentResult(self.name, self.role, True, "no prospects yet — skipped",
                                {"firms": 0, "emails": 0})
+        from .outreach import _is_demo_firm
         out = write_outreach(sequences, ctx.ops_dir)
-        pledged = sum(1 for s in sequences if s["uses_pledge"])
+        pledged = sum(1 for s in sequences if s["uses_pledge"] and not _is_demo_firm(s))
+        demo_note = (f" · {out['demo_firms']} demo firm(s) quarantined to the DEMO file"
+                     if out.get("demo_firms") else "")
         return AgentResult(self.name, self.role, True,
                            f"{out['firms']} firms × 3-touch sequences ({out['emails']} emails; "
-                           f"{pledged} qualify for the 5× Pledge)",
-                           {"firms": out["firms"], "emails": out["emails"], "pledge_qualified": pledged})
+                           f"{pledged} qualify for the 5× Pledge){demo_note}",
+                           {"firms": out["firms"], "emails": out["emails"],
+                            "pledge_qualified": pledged, "demo_firms": out.get("demo_firms", 0)})
 
 
 class CFOAgent(WorkerAgent):
@@ -229,6 +236,13 @@ def run_operations(client: str = "sample", as_of: str = "", only: Optional[List[
     if ctx is None:
         ctx = OpsContext(client=client, as_of=as_of)
     only_set = {n.lower() for n in only} if only else None
+    if only_set:
+        known = {cls.name.lower() for cls in CREW}
+        unknown = only_set - known
+        if unknown:
+            # A typo'd --only must not report "Operations OK" over an empty run.
+            raise ValueError(f"unknown agent(s): {', '.join(sorted(unknown))}. "
+                             f"Valid: {', '.join(c.name for c in CREW)}")
 
     results: List[AgentResult] = []
     for cls in CREW:

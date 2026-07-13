@@ -284,8 +284,8 @@ def normalize_soda_rows(rows):
 def filter_carriers(rows, min_trucks, max_trucks, state):
     """Apply all business filters and dedupe by DOT number."""
     available = set()
-    for row in rows[:1]:
-        available = set(row.keys())
+    for row in rows:
+        available.update(row.keys())
     has_status = any(c in available for c in COLUMN_CANDIDATES["status"])
     has_for_hire = any(
         c in available
@@ -346,6 +346,13 @@ def guess_website(row):
     return domain
 
 
+def defuse_csv(value):
+    """Prefix ' to values starting with = + - @ so carrier-self-reported fields
+    (legal_name etc.) can't execute as formulas when opened in Excel/Sheets."""
+    s = str(value)
+    return "'" + s if s[:1] in ("=", "+", "-", "@") else value
+
+
 def write_outputs(carriers, prospects_path, email_finder_path):
     with open(prospects_path, "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
@@ -354,17 +361,17 @@ def write_outputs(carriers, prospects_path, email_finder_path):
                          "officer_name", "phone"])
         for row in carriers:
             writer.writerow([
-                pick(row, "legal_name"),
-                pick(row, "dba_name"),
+                defuse_csv(pick(row, "legal_name")),
+                defuse_csv(pick(row, "dba_name")),
                 pick(row, "dot"),
                 row["_power_units"],
                 pick(row, "drivers"),
-                pick(row, "street"),
-                pick(row, "city"),
+                defuse_csv(pick(row, "street")),
+                defuse_csv(pick(row, "city")),
                 pick(row, "state").upper(),
                 pick(row, "zip"),
-                pick(row, "officer"),
-                pick(row, "phone") or pick(row, "cell_phone"),
+                defuse_csv(pick(row, "officer")),
+                defuse_csv(pick(row, "phone") or pick(row, "cell_phone")),
             ])
 
     with open(email_finder_path, "w", newline="", encoding="utf-8") as handle:
@@ -375,7 +382,8 @@ def write_outputs(carriers, prospects_path, email_finder_path):
             if not officer:
                 continue
             company = pick(row, "dba_name") or pick(row, "legal_name")
-            writer.writerow([officer.title(), company.title(), guess_website(row)])
+            writer.writerow([defuse_csv(officer.title()), defuse_csv(company.title()),
+                             defuse_csv(guess_website(row))])
 
 
 def print_summary(carriers):

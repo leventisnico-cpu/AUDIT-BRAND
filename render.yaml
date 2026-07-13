@@ -1,0 +1,43 @@
+# FleetVault — Render Blueprint
+# Deploy: render.com → New → Blueprint → select this repo → Apply.
+# Render reads this file and configures everything below automatically.
+# You will only be prompted for the four `sync: false` secrets:
+#   FLEETVAULT_ADMIN_USER / FLEETVAULT_ADMIN_PASSWORD  (your CEO deck login)
+#   STRIPE_SECRET_KEY                                   (sk_test_... from dashboard.stripe.com/test/apikeys)
+#   STRIPE_WEBHOOK_SECRET                               (whsec_... — add AFTER creating the webhook; put a placeholder first)
+# Session secret and assistant-calendar token are generated automatically;
+# read the assistant token afterwards in the service's Environment tab for the
+# /assistant.ics?token=... calendar URL.
+
+services:
+  - type: web
+    name: fleetvault
+    runtime: python
+    plan: starter
+    buildCommand: pip install -e ".[web]"
+    startCommand: uvicorn webapp.app:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true
+    healthCheckPath: /
+    disk:
+      name: fleetvault-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: FLEETVAULT_DB
+        value: /data/fleetvault.db
+      - key: FLEETVAULT_ADMIN_USER
+        sync: false
+      - key: FLEETVAULT_ADMIN_PASSWORD
+        sync: false
+      - key: FLEETVAULT_SESSION_SECRET
+        generateValue: true
+      - key: FLEETVAULT_ASSISTANT_TOKEN
+        generateValue: true
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_AUDIT
+        value: price_1Tq41oQ29vNa94neLPrnZFAh
+      - key: STRIPE_PRICE_COMMAND
+        value: price_1TqPZvQ29vNa94neHDmhZL9J

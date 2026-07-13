@@ -56,6 +56,10 @@ def _jsonable(obj: Any) -> Any:
     if isinstance(obj, (list, tuple)):
         return [_jsonable(v) for v in obj]
     if isinstance(obj, float):
+        # NaN/inf are not valid JSON — json.dumps would emit bare `NaN`, making
+        # the trail unparseable. Missing means null.
+        if obj != obj or obj in (float("inf"), float("-inf")):
+            return None
         return round(obj, 4)
     if hasattr(obj, "item"):  # numpy scalar
         try:

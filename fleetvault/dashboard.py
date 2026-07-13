@@ -142,8 +142,12 @@ def net_retention(months: int = 3, store=None, now: Optional[float] = None) -> l
         end = month_start(year + 1, 1) if month == 12 else month_start(year, month + 1)
         cs = sum(1 for a in accts if a["created_at"] < start
                  and not (a["status"] == "canceled" and a["updated_at"] < start))
+        # Churn of the STARTING cohort only — an account acquired and lost
+        # within the same month is not part of CS, so counting its cancellation
+        # in CL would understate retention (and can push it negative).
         cl = sum(1 for a in accts if a["status"] == "canceled"
-                 and start <= a["updated_at"] < end)
+                 and start <= a["updated_at"] < end
+                 and a["created_at"] < start)
         pct = round(100.0 * (cs - cl) / cs, 1) if cs else None
         band = None
         if pct is not None:
@@ -170,8 +174,21 @@ def collect_overview(clients_dir: str = CLIENTS_DIR, runs_dir: Optional[str] = N
 
     identified_monthly = sum(c["identified_monthly"] for c in clients)
     recovered_monthly = sum(c["recovered_monthly"] for c in clients)
-    mrr = len(on_command) * COMMAND_MRR
-    audit_revenue = len(audited) * AUDIT_FEE
+    # Revenue follows the PAYING accounts store once it has any accounts — a
+    # canceled subscription must drop out of MRR the day the webhook lands.
+    # Before the first real account exists, fall back to the engagement-derived
+    # demo view (client dirs with a Command ledger) so the deck still previews.
+    try:
+        from .accounts import AccountStore
+        acct_counts = AccountStore().counts()
+    except Exception:
+        acct_counts = {"total": 0, "active": 0, "command": 0, "audit": 0}
+    if acct_counts["total"] > 0:
+        mrr = acct_counts["command"] * COMMAND_MRR
+        audit_revenue = acct_counts["audit"] * AUDIT_FEE
+    else:
+        mrr = len(on_command) * COMMAND_MRR
+        audit_revenue = len(audited) * AUDIT_FEE
     runs = _recent_runs(runs_dir)
 
     kpis = {

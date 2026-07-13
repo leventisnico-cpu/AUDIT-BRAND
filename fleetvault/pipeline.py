@@ -29,7 +29,10 @@ def ensure_sample_data(cfg: ClientConfig) -> Optional[dict]:
     if isinstance(gen, dict):
         from sample_data.generator import generate_sample_data
         return generate_sample_data(cfg.raw_dir, trucks=int(gen.get("trucks", 46)))
-    if cfg.name.lower().startswith("sample") or os.path.basename(cfg.root) == "sample":
+    # Only the literal clients/sample directory auto-generates demo data — a
+    # REAL client whose display name happens to start with "Sample..." must
+    # never get fake CSVs injected into a real audit.
+    if os.path.basename(cfg.root) == "sample":
         from sample_data.generator import generate_sample_data
         return generate_sample_data(cfg.raw_dir)
     return None

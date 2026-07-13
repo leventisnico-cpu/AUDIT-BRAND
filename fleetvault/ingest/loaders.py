@@ -45,7 +45,9 @@ FEED_GLOBS = {
 }
 
 _TRUE = {"1", "true", "t", "yes", "y", "in", "in_network", "innetwork", "network"}
-_FALSE = {"0", "false", "f", "no", "n", "out", "out_of_network", "oon", ""}
+# A blank is NOT false — it's missing data, and must fail a required field so
+# the gate sees it (a blank treated as "out-of-network" would fabricate a leak).
+_FALSE = {"0", "false", "f", "no", "n", "out", "out_of_network", "oon"}
 
 
 class DataQualityError(Exception):
@@ -151,6 +153,13 @@ def load_feed(cfg: ClientConfig, feed: str, path: Optional[str] = None) -> pd.Da
             series = df[col].replace("", pd.NA)
             if date_fmt:
                 coerced = pd.to_datetime(series, format=date_fmt, errors="coerce")
+                # A single pinned format can't cover feeds that mix date-only and
+                # timestamp columns (e.g. ELD arrive/depart). Values the pinned
+                # format rejects get one generic retry instead of bricking the run.
+                retry = coerced.isna() & series.notna()
+                if retry.any():
+                    coerced.loc[retry] = pd.to_datetime(
+                        series[retry], errors="coerce", dayfirst=dayfirst)
             else:
                 # No explicit format: infer, honoring the client's day/month order.
                 coerced = pd.to_datetime(series, errors="coerce", dayfirst=dayfirst)
@@ -194,6 +203,15 @@ def load_feed(cfg: ClientConfig, feed: str, path: Optional[str] = None) -> pd.Da
 
     # Drop the small residue of bad rows (<= gate) but record that we did.
     clean = df[row_ok].reset_index(drop=True)
+
+    # Boolean columns must leave here with a real boolean dtype. `map(_to_bool)`
+    # yields object dtype whenever any value failed to parse, and object-dtype
+    # `~series` does Python int invert (-1/-2) instead of logical NOT — which
+    # turns downstream boolean masks into KeyErrors. Nullable "boolean" keeps
+    # None for optional columns while making ~/fillna behave logically.
+    for col in BOOL_FIELDS.get(feed, []):
+        if col in clean.columns:
+            clean[col] = clean[col].astype("boolean")
 
     # An empty (or header-only) feed passes the percentage gate vacuously but
     # produces no analysis — stop cleanly here instead of crashing downstream.

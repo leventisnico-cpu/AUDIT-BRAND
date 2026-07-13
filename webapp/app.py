@@ -70,13 +70,22 @@ def require_admin(credentials: HTTPBasicCredentials = Depends(_basic)) -> bool:
 
 
 async def _save_upload(up: UploadFile, dest: str) -> None:
-    data = await up.read()
-    if len(data) > MAX_UPLOAD_BYTES:
-        raise HTTPException(status_code=413,
-                            detail=f"{up.filename or 'file'} exceeds the "
-                                   f"{MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit.")
+    # Stream in chunks and stop AT the limit — reading the whole body first
+    # would let one oversized POST occupy gigabytes of memory before the 413.
+    written = 0
     with open(dest, "wb") as fh:
-        fh.write(data)
+        while True:
+            chunk = await up.read(1024 * 1024)
+            if not chunk:
+                break
+            written += len(chunk)
+            if written > MAX_UPLOAD_BYTES:
+                fh.close()
+                os.unlink(dest)
+                raise HTTPException(status_code=413,
+                                    detail=f"{up.filename or 'file'} exceeds the "
+                                           f"{MAX_UPLOAD_BYTES // (1024 * 1024)} MB upload limit.")
+            fh.write(chunk)
 
 
 # --- customer accounts + signed session cookie -------------------------------
@@ -87,11 +96,16 @@ def _store() -> accounts.AccountStore:
     return accounts.AccountStore()
 
 
+# Unconfigured deployments get a RANDOM per-process secret, never a public
+# constant a stranger could sign cookies with. Sessions won't survive a restart
+# until FLEETVAULT_SESSION_SECRET is set — that's the correct failure mode.
+_EPHEMERAL_SECRET = secrets.token_bytes(32)
+
+
 def _session_secret() -> bytes:
     s = (os.environ.get("FLEETVAULT_SESSION_SECRET")
-         or os.environ.get("FLEETVAULT_ADMIN_PASSWORD")
-         or "fleetvault-dev-insecure-secret")
-    return s.encode()
+         or os.environ.get("FLEETVAULT_ADMIN_PASSWORD"))
+    return s.encode() if s else _EPHEMERAL_SECRET
 
 
 def _sign_email(email: str) -> str:

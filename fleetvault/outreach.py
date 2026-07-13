@@ -66,6 +66,15 @@ SIGNATURE = (
 )
 
 
+def _defuse_csv(value):
+    """Neutralize spreadsheet formula injection: carrier-self-reported fields
+    (legal_name etc.) starting with = + - @ would execute as formulas when the
+    operator opens the CSV in Excel/Sheets. Prefix with ' (Excel's own
+    text-literal marker)."""
+    s = str(value)
+    return "'" + s if s[:1] in ("=", "+", "-", "@") else value
+
+
 def _title(s: str) -> str:
     return " ".join(w.capitalize() for w in (s or "").split())
 
@@ -153,6 +162,7 @@ Either answer helps me stop cluttering your inbox.
 
     return {
         "company": company,
+        "legal_name": _title(row.get("legal_name", "")),
         "contact": _title(row.get("officer_name", "")) or "Owner",
         "first_name": first,
         "dot_number": row.get("dot_number", ""),
@@ -184,28 +194,58 @@ def build_sequences(prospects_csv: str, limit: int = 25, site_url: str = "https:
     return out
 
 
+def _is_demo_firm(seq: dict) -> bool:
+    """Guardrail #3 as code: firms from the demo census carry a 'SAMPLE'
+    legal or company name and must never reach a real sender import."""
+    return (str(seq.get("company", "")).upper().startswith("SAMPLE")
+            or str(seq.get("legal_name", "")).upper().startswith("SAMPLE"))
+
+
 def write_outreach(sequences: List[dict], out_dir: str) -> dict:
-    """Write a sender-ready CSV (one row per firm per touch) + JSON."""
+    """Write a sender-ready CSV (one row per firm per touch) + JSON.
+
+    Demo firms (SAMPLE …) are quarantined into ``outreach_sequences.DEMO.csv``
+    so the file the runbook says to import into the sender only ever contains
+    real carriers. Every body ships with the CAN-SPAM signature block appended
+    (physical address + opt-out), with {sender_*} placeholders the sender's
+    variable mapping fills.
+    """
     os.makedirs(out_dir, exist_ok=True)
     csv_path = os.path.join(out_dir, "outreach_sequences.csv")
+    demo_path = os.path.join(out_dir, "outreach_sequences.DEMO.csv")
     json_path = os.path.join(out_dir, "outreach_sequences.json")
     cols = ["company", "contact", "first_name", "dot_number", "power_units", "city", "state",
             "timezone", "send_time_local",
             "est_monthly_leak", "roi_multiple", "touch", "send_day", "subject", "body"]
-    with open(csv_path, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=cols)
-        w.writeheader()
-        for s in sequences:
-            for i, t in enumerate(s["touches"], start=1):
-                w.writerow({
-                    "company": s["company"], "contact": s["contact"], "first_name": s["first_name"],
-                    "dot_number": s["dot_number"], "power_units": s["power_units"],
-                    "city": s["city"], "state": s["state"],
-                    "timezone": s["timezone"], "send_time_local": s["send_time_local"],
-                    "est_monthly_leak": s["est_monthly_leak"], "roi_multiple": s["roi_multiple"],
-                    "touch": i, "send_day": t["day"], "subject": t["subject"], "body": t["body"],
-                })
+
+    real = [s for s in sequences if not _is_demo_firm(s)]
+    demo = [s for s in sequences if _is_demo_firm(s)]
+
+    def _write(path, seqs):
+        with open(path, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=cols)
+            w.writeheader()
+            for s in seqs:
+                for i, t in enumerate(s["touches"], start=1):
+                    body = t["body"].replace("{signature}", SIGNATURE)
+                    w.writerow({
+                        "company": _defuse_csv(s["company"]), "contact": _defuse_csv(s["contact"]),
+                        "first_name": _defuse_csv(s["first_name"]),
+                        "dot_number": s["dot_number"], "power_units": s["power_units"],
+                        "city": _defuse_csv(s["city"]), "state": s["state"],
+                        "timezone": s["timezone"], "send_time_local": s["send_time_local"],
+                        "est_monthly_leak": s["est_monthly_leak"], "roi_multiple": s["roi_multiple"],
+                        "touch": i, "send_day": t["day"],
+                        "subject": _defuse_csv(t["subject"]), "body": body,
+                    })
+
+    _write(csv_path, real)
+    if demo:
+        _write(demo_path, demo)
+    elif os.path.isfile(demo_path):
+        os.unlink(demo_path)   # stale demo file must not linger next to real data
     with open(json_path, "w", encoding="utf-8") as fh:
         json.dump(sequences, fh, indent=2)
     return {"csv": csv_path, "json": json_path,
-            "firms": len(sequences), "emails": sum(len(s["touches"]) for s in sequences)}
+            "firms": len(real), "demo_firms": len(demo),
+            "emails": sum(len(s["touches"]) for s in real)}

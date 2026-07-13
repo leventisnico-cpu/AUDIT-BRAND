@@ -176,7 +176,7 @@ def _exec_summary(doc, res: AuditResult):
         f"{money(res.tcpm.total_revenue)} in gross revenue across {n_loads:,} loads. Our analysis of your "
         f"settlements, fuel card data, factoring statements, and load history identified "), size=11, color=GREY)
     _set_run(p.add_run(f"{money(res.total_monthly)} per month"), size=11, bold=True, color=NAVY)
-    _set_run(p.add_run(" in recoverable margin across four categories:"), size=11, color=GREY)
+    _set_run(p.add_run(f" in recoverable margin across {len(res.categories)} categories:"), size=11, color=GREY)
 
     rows = [[c.label, money(c.monthly), c.recoverability] for c in res.recovery_plan]
     rows.append(["TOTAL", money(res.total_monthly), ""])

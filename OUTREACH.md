@@ -78,7 +78,9 @@ DMARC and MX on the sending domain every run and flags anything missing in the
 crew summary + morning briefing. Turn it on once by setting the GitHub Actions
 repo variable `FLEETVAULT_SENDING_DOMAIN` (Settings → Secrets and variables →
 Actions → Variables) to your domain — and `FLEETVAULT_DKIM_SELECTOR` if you
-didn't use Google's default `google` selector.
+didn't use Google's default `google` selector. **No GitHub-settings access?**
+Commit a one-line `sending-domain.txt` at the repo root containing the domain
+instead — the watchdog reads it as a fallback (env var wins if both exist).
 
 ## Cadence
 

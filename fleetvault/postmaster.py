@@ -38,6 +38,7 @@ DEFAULT_DKIM_SELECTOR = "google"
 
 ENV_DOMAIN = "FLEETVAULT_SENDING_DOMAIN"
 ENV_SELECTOR = "FLEETVAULT_DKIM_SELECTOR"
+DOMAIN_FILE = "sending-domain.txt"   # one-line committed fallback (see below)
 
 
 def _doh_query(name: str, rtype: str) -> Optional[List[str]]:
@@ -91,8 +92,28 @@ def summarize(result: dict) -> str:
     return line
 
 
-def sending_domain() -> Optional[str]:
-    return (os.environ.get(ENV_DOMAIN) or "").strip() or None
+def sending_domain(repo_root: Optional[str] = None) -> Optional[str]:
+    """The domain to monitor. Precedence: env var, then a committed one-line
+    ``sending-domain.txt`` at the repo root — so a session with only file
+    access (e.g. Claude Cowork, no GitHub-Settings powers) can still turn the
+    watchdog on by committing the file. Blank/comment lines are ignored."""
+    env = (os.environ.get(ENV_DOMAIN) or "").strip()
+    if env:
+        return env
+    if repo_root is None:
+        from .config import REPO_ROOT
+        repo_root = REPO_ROOT
+    path = os.path.join(repo_root, DOMAIN_FILE)
+    if os.path.isfile(path):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                for line in fh:
+                    line = line.strip()
+                    if line and not line.startswith("#"):
+                        return line
+        except OSError:
+            pass
+    return None
 
 
 def dkim_selector() -> str:

@@ -91,8 +91,9 @@ sample fleet's known ~$12.6k/month answer is what the tests assert against).
 
 **The agents crew** (`fleetvault/agents.py`, plus `outreach.py`,
 `marketing.py`, `assistant.py`) — seven agents run in a fixed order via
-`run_operations()`: Prospector → Analyst → CommandOfficer → Outreach → CFO →
-Marketer → Assistant. Any single agent may fail without killing the run.
+`run_operations()`: Prospector → Analyst → CommandOfficer → Postmaster →
+Outreach → CFO → Marketer → Assistant. Postmaster checks SPF/DKIM/DMARC/MX on
+FLEETVAULT_SENDING_DOMAIN (repo Actions variable; inert when unset). Any single agent may fail without killing the run.
 Output goes to `operations/` (dated + `latest` JSON digest, outreach CSVs,
 social queue, briefing, calendar `.ics`), which the CEO deck reads back. The
 Prospector reads the census file named by `FLEETVAULT_CENSUS_FILE` (the
@@ -122,8 +123,8 @@ change to it re-fires the agents workflow (self-test path filter).
 
 - **Daily 12:00 UTC** — GitHub Actions `agents.yml` runs the crew on the LIVE
   FMCSA census (fallback: sample, but a fallback run means something broke —
-  investigate): Prospector → Analyst → CommandOfficer → Outreach → CFO →
-  Marketer → Assistant. Output: the `operations-digest` artifact
+  investigate): Prospector → Analyst → CommandOfficer → Postmaster →
+  Outreach → CFO → Marketer → Assistant. Output: the `operations-digest` artifact
   (outreach_sequences.csv, email_finder_upload.csv, social-queue-<date>.md,
   briefing-<date>.md, assistant.ics, ops digest JSON).
 - **Stripe webhook → accounts store** — payments provision accounts;

@@ -55,6 +55,31 @@ back to 25.
    "Unsubscribe"/"not now" → suppress the firm (remove its DOT number from
    prospects before the next agent run).
 
+## Deliverability (day zero → week 3)
+
+Landing in spam on day zero is the EXPECTED result for a fresh domain — no
+sending history, no DKIM. The fix sequence, in order of impact:
+
+1. **DKIM tonight** (biggest single spam-score fix): admin.google.com → Apps →
+   Google Workspace → Gmail → Authenticate email → Generate new record → copy
+   the TXT → registrar DNS → Add TXT record, host `google._domainkey`, paste
+   the long value → save → back in Google Admin press **Start authentication**.
+2. **Mark "Not spam"** on any test sends that landed in junk — a real positive
+   reputation signal (Instantly's warm-up network automates this at scale).
+3. **Instantly warm-up ON** and leave it on for 2–3 weeks. Volume stays at the
+   top-10-then-≤30/day ramp regardless of how good week one looks.
+4. **Reply visibility**: the morning briefings monitor the leventisnico@gmail.com
+   inbox. If prospect replies land in a different mailbox (the Workspace
+   account), set up forwarding from that account (Gmail → Settings → Forwarding)
+   or replies will be invisible to the daily loop.
+
+**Automated watchdog**: the daily crew's **Postmaster agent** checks SPF, DKIM,
+DMARC and MX on the sending domain every run and flags anything missing in the
+crew summary + morning briefing. Turn it on once by setting the GitHub Actions
+repo variable `FLEETVAULT_SENDING_DOMAIN` (Settings → Secrets and variables →
+Actions → Variables) to your domain — and `FLEETVAULT_DKIM_SELECTOR` if you
+didn't use Google's default `google` selector.
+
 ## Cadence
 
 - **T+0** — the number (their estimated monthly leak)

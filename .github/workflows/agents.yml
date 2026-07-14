@@ -33,6 +33,11 @@ jobs:
         continue-on-error: true
         env:
           FLEETVAULT_CENSUS_FILE: LIVE   # runners have open egress → real carriers
+          # Postmaster: set the repo variable once (Settings → Secrets and
+          # variables → Actions → Variables → FLEETVAULT_SENDING_DOMAIN) and
+          # the crew checks SPF/DKIM/DMARC/MX on it daily. Empty = inert.
+          FLEETVAULT_SENDING_DOMAIN: ${{ vars.FLEETVAULT_SENDING_DOMAIN }}
+          FLEETVAULT_DKIM_SELECTOR: ${{ vars.FLEETVAULT_DKIM_SELECTOR }}
         run: fleetvault agents run --client sample
 
       # Only rerun on a PROSPECTOR failure (census download broke). Any other

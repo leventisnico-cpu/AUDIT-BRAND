@@ -5,6 +5,7 @@ Each agent owns one job in the operating loop and runs unattended on a schedule:
     Prospector      → refresh the lead pipeline (fmcsa carrier census)
     Analyst         → run the Margin Leak Audit on each client with data
     CommandOfficer  → weekly Monday report, alerts digest, recovered-value ledger
+    Postmaster      → SPF/DKIM/DMARC/MX health of the sending domain
     Outreach        → draft first-touch outreach for the top fresh prospects
     CFO             → roll the whole brand up into an operations digest
     Marketer        → today's ready-to-paste social post (launch-kit rotation)
@@ -140,6 +141,26 @@ class CommandOfficerAgent(WorkerAgent):
                             "monday_report": report["html"]})
 
 
+class PostmasterAgent(WorkerAgent):
+    name = "Postmaster"
+    role = "Email deliverability (SPF/DKIM/DMARC/MX)"
+
+    def run(self, ctx: OpsContext) -> AgentResult:
+        from . import postmaster
+        domain = postmaster.sending_domain()
+        if not domain:
+            return AgentResult(self.name, self.role, True,
+                               "not configured — set FLEETVAULT_SENDING_DOMAIN to monitor "
+                               "the sending domain's DNS health",
+                               {"configured": False})
+        result = postmaster.check_domain(domain, postmaster.dkim_selector())
+        ctx.cache["deliverability"] = result
+        return AgentResult(self.name, self.role, True, postmaster.summarize(result),
+                           {"configured": True, "domain": result["domain"],
+                            "all_ok": result["all_ok"], "missing": result["missing"],
+                            **result["checks"]})
+
+
 class OutreachAgent(WorkerAgent):
     name = "Outreach"
     role = "Build per-firm outreach sequences"
@@ -209,7 +230,8 @@ class AssistantAgent(WorkerAgent):
     def run(self, ctx: OpsContext) -> AgentResult:
         from .assistant import write_assistant
         out = write_assistant(ctx.ops_dir, ctx.as_of, repo_root=ctx.repo_root,
-                              overview=ctx.cache.get("overview"))
+                              overview=ctx.cache.get("overview"),
+                              deliverability=ctx.cache.get("deliverability"))
         return AgentResult(self.name, self.role, True,
                            f"{out['meetings_today']} meeting(s) today · "
                            f"{out['deals_active']} active deal(s) · briefing + calendar feed written",
@@ -220,8 +242,8 @@ class AssistantAgent(WorkerAgent):
 
 # CFO rolls up first so Marketer/Assistant can cite live numbers;
 # Assistant runs last: it briefs on what the rest of the crew just produced.
-CREW = [ProspectorAgent, AnalystAgent, CommandOfficerAgent, OutreachAgent, CFOAgent,
-        MarketerAgent, AssistantAgent]
+CREW = [ProspectorAgent, AnalystAgent, CommandOfficerAgent, PostmasterAgent,
+        OutreachAgent, CFOAgent, MarketerAgent, AssistantAgent]
 
 
 def run_operations(client: str = "sample", as_of: str = "", only: Optional[List[str]] = None,

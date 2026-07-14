@@ -226,7 +226,8 @@ def render_feed(store=None, repo_root: str = REPO_ROOT,
 # --- daily briefing ---------------------------------------------------------------
 
 def build_briefing(as_of: str, meetings: List[dict], counts: dict,
-                   overview: Optional[dict] = None) -> str:
+                   overview: Optional[dict] = None,
+                   deliverability: Optional[dict] = None) -> str:
     """Morning-briefing markdown for the operations artifact."""
     today = [m for m in meetings if m["start"].date().isoformat() == as_of]
     upcoming = [m for m in meetings if m["start"].date().isoformat() > as_of][:5]
@@ -245,6 +246,15 @@ def build_briefing(as_of: str, meetings: List[dict], counts: dict,
     if overview:
         lines.append(f"- MRR: **${overview.get('mrr', 0):,.0f}** · "
                      f"pipeline leads: {overview.get('pipeline_leads', 0)}")
+    if deliverability:
+        lines += ["", "## Deliverability"]
+        marks = {"ok": "✅", "missing": "❌", "unknown": "❓"}
+        checks = " · ".join(f"{k.upper()} {marks.get(v, '?')}"
+                            for k, v in deliverability.get("checks", {}).items())
+        lines.append(f"- {deliverability.get('domain', '?')}: {checks}")
+        if deliverability.get("missing"):
+            lines.append(f"- **Fix today:** {', '.join(m.upper() for m in deliverability['missing'])} "
+                         f"— cold email underdelivers until these records exist (see OUTREACH.md)")
     lines += ["", "## Next meetings"]
     if upcoming:
         for m in upcoming:
@@ -257,7 +267,8 @@ def build_briefing(as_of: str, meetings: List[dict], counts: dict,
 
 
 def write_assistant(ops_dir: str, as_of: str, repo_root: str = REPO_ROOT,
-                    store=None, overview: Optional[dict] = None) -> dict:
+                    store=None, overview: Optional[dict] = None,
+                    deliverability: Optional[dict] = None) -> dict:
     """Write the feed + briefing into the operations directory. Returns metrics."""
     if store is None:
         from .accounts import AccountStore
@@ -267,7 +278,7 @@ def write_assistant(ops_dir: str, as_of: str, repo_root: str = REPO_ROOT,
                              os.path.join(ops_dir, MEETINGS_FILE))
     counts = store.counts()
     ics = build_assistant_ics(meetings, deal_events(store.all_accounts()))
-    briefing = build_briefing(as_of, meetings, counts, overview)
+    briefing = build_briefing(as_of, meetings, counts, overview, deliverability)
     ics_path = os.path.join(ops_dir, "assistant.ics")
     brief_path = os.path.join(ops_dir, f"briefing-{as_of}.md")
     with open(ics_path, "w", encoding="utf-8", newline="") as fh:

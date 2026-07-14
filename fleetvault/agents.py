@@ -147,11 +147,11 @@ class PostmasterAgent(WorkerAgent):
 
     def run(self, ctx: OpsContext) -> AgentResult:
         from . import postmaster
-        domain = postmaster.sending_domain()
+        domain = postmaster.sending_domain(ctx.repo_root)
         if not domain:
             return AgentResult(self.name, self.role, True,
-                               "not configured — set FLEETVAULT_SENDING_DOMAIN to monitor "
-                               "the sending domain's DNS health",
+                               "not configured — set FLEETVAULT_SENDING_DOMAIN or commit "
+                               "sending-domain.txt to monitor the sending domain's DNS health",
                                {"configured": False})
         result = postmaster.check_domain(domain, postmaster.dkim_selector())
         ctx.cache["deliverability"] = result

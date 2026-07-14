@@ -96,3 +96,19 @@ def test_briefing_carries_the_deliverability_section(tmp_path):
     md = build_briefing("2026-07-13", [], {"active": 0}, deliverability=deliv)
     assert "## Deliverability" in md
     assert "DKIM ❌" in md and "Fix today" in md
+
+
+def test_domain_from_committed_file_env_wins(tmp_path, monkeypatch):
+    (tmp_path / "sending-domain.txt").write_text(
+        "# the cold-outreach sending domain\nfleetvault.com\n", encoding="utf-8")
+    monkeypatch.delenv("FLEETVAULT_SENDING_DOMAIN", raising=False)
+    assert postmaster.sending_domain(str(tmp_path)) == "fleetvault.com"
+    monkeypatch.setenv("FLEETVAULT_SENDING_DOMAIN", "other.com")
+    assert postmaster.sending_domain(str(tmp_path)) == "other.com"   # env wins
+
+
+def test_domain_file_absent_or_all_comments_is_inert(tmp_path, monkeypatch):
+    monkeypatch.delenv("FLEETVAULT_SENDING_DOMAIN", raising=False)
+    assert postmaster.sending_domain(str(tmp_path)) is None
+    (tmp_path / "sending-domain.txt").write_text("# nothing yet\n", encoding="utf-8")
+    assert postmaster.sending_domain(str(tmp_path)) is None

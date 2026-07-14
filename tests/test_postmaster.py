@@ -68,7 +68,10 @@ def test_lookup_failure_is_unknown_not_missing(monkeypatch):
 
 def test_agent_is_inert_without_the_domain_env(tmp_path, monkeypatch):
     monkeypatch.delenv("FLEETVAULT_SENDING_DOMAIN", raising=False)
-    ctx = OpsContext(client="sample", as_of="2026-07-13", ops_dir=str(tmp_path / "ops"))
+    # Isolated repo_root: the REAL repo now commits sending-domain.txt, so the
+    # inert path only exists when neither env nor file is present.
+    ctx = OpsContext(client="sample", as_of="2026-07-13",
+                     repo_root=str(tmp_path), ops_dir=str(tmp_path / "ops"))
     r = PostmasterAgent().run(ctx)
     assert r.ok and r.metrics == {"configured": False}
     assert "deliverability" not in ctx.cache

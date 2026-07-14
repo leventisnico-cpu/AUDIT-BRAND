@@ -1,0 +1,2 @@
+# FleetVault cold-outreach sending domain — monitored daily by the Postmaster agent
+getfleetvault.com

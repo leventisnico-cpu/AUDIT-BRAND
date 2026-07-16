@@ -1,0 +1,137 @@
+"""Tests for the FleetVault sender — ramp, timezone window, cadence, suppression,
+SAMPLE guard, and dry-run safety. No network: `run` stays in dry-run so nothing
+sends, and the planning logic is exercised directly.
+"""
+
+from __future__ import annotations
+
+import csv
+import os
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
+
+from fleetvault import sender
+from fleetvault.sender import SenderState, daily_ceiling, plan_run, run, load_suppression
+
+
+COLS = ["company", "contact", "dot_number", "timezone", "touch", "send_day", "subject", "body"]
+
+
+def _write_csv(path, rows):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS)
+        w.writeheader()
+        for r in rows:
+            w.writerow(r)
+
+
+def _row(company="Acme Freight", email="ops@acme.com", tz="America/New_York",
+         touch=1, day=0, dot="123"):
+    return {"company": company, "contact": email, "dot_number": dot, "timezone": tz,
+            "touch": touch, "send_day": day, "subject": "hi", "body": "body {opt}"}
+
+
+# 9:30 AM Eastern on a Wednesday, in UTC (ET = UTC-4 in July -> 13:30 UTC)
+WED_930_ET = datetime(2026, 7, 15, 13, 30, tzinfo=ZoneInfo("UTC"))
+
+
+def test_ramp_starts_at_five_and_climbs():
+    st = SenderState(campaign_start="2026-07-15")
+    assert daily_ceiling(st, date(2026, 7, 15)) == 5      # day 1
+    assert daily_ceiling(st, date(2026, 7, 16)) == 10     # day 2
+    assert daily_ceiling(st, date(2026, 7, 20)) == 30     # capped
+    assert daily_ceiling(st, date(2026, 8, 20)) == 30     # never exceeds max
+
+
+def test_ramp_cap_limits_eligible(tmp_path):
+    csv_path = tmp_path / "seq.csv"
+    _write_csv(csv_path, [_row(company=f"F{i}", email=f"o{i}@x.com", dot=str(i))
+                          for i in range(20)])
+    st = SenderState(campaign_start="2026-07-15")
+    plans = plan_run(str(csv_path), now_utc=WED_930_ET, state=st,
+                     suppression=set(), remaining_today=5)
+    assert sum(p.would_send for p in plans) == 5           # only 5 on day one
+
+
+def test_timezone_window_blocks_outside_hours(tmp_path):
+    csv_path = tmp_path / "seq.csv"
+    _write_csv(csv_path, [_row(tz="America/Los_Angeles")])   # 9:30 ET = 6:30 PT
+    st = SenderState(campaign_start="2026-07-15")
+    plans = plan_run(str(csv_path), now_utc=WED_930_ET, state=st,
+                     suppression=set(), remaining_today=30)
+    assert plans[0].would_send is False
+    assert "window" in plans[0].reason
+
+
+def test_cadence_blocks_early_touches(tmp_path):
+    csv_path = tmp_path / "seq.csv"
+    _write_csv(csv_path, [_row(touch=2, day=4)])
+    st = SenderState(campaign_start="2026-07-15")          # day 0
+    plans = plan_run(str(csv_path), now_utc=WED_930_ET, state=st,
+                     suppression=set(), remaining_today=30)
+    assert plans[0].would_send is False
+    assert "cadence" in plans[0].reason
+
+
+def test_suppression_blocks_send(tmp_path):
+    csv_path = tmp_path / "seq.csv"
+    _write_csv(csv_path, [_row(email="ops@acme.com")])
+    st = SenderState(campaign_start="2026-07-15")
+    plans = plan_run(str(csv_path), now_utc=WED_930_ET, state=st,
+                     suppression={"ops@acme.com"}, remaining_today=30)
+    assert plans[0].would_send is False
+    assert "suppress" in plans[0].reason
+
+
+def test_suppression_matches_domain(tmp_path):
+    csv_path = tmp_path / "seq.csv"
+    _write_csv(csv_path, [_row(email="ceo@acme.com")])
+    st = SenderState(campaign_start="2026-07-15")
+    plans = plan_run(str(csv_path), now_utc=WED_930_ET, state=st,
+                     suppression={"acme.com"}, remaining_today=30)
+    assert plans[0].would_send is False
+
+
+def test_sample_rows_never_send(tmp_path):
+    csv_path = tmp_path / "seq.csv"
+    _write_csv(csv_path, [_row(company="SAMPLE Freight Co", email="x@sample.com")])
+    st = SenderState(campaign_start="2026-07-15")
+    plans = plan_run(str(csv_path), now_utc=WED_930_ET, state=st,
+                     suppression=set(), remaining_today=30)
+    assert plans[0].would_send is False
+    assert "SAMPLE" in plans[0].reason
+
+
+def test_already_sent_not_resent(tmp_path):
+    csv_path = tmp_path / "seq.csv"
+    _write_csv(csv_path, [_row(dot="123", touch=1)])
+    st = SenderState(campaign_start="2026-07-15", sent={"123|1": "2026-07-15T13:30:00+00:00"})
+    plans = plan_run(str(csv_path), now_utc=WED_930_ET, state=st,
+                     suppression=set(), remaining_today=30)
+    assert plans[0].would_send is False
+    assert "already sent" in plans[0].reason
+
+
+def test_run_defaults_to_dry_run(tmp_path, monkeypatch):
+    csv_path = tmp_path / "seq.csv"
+    _write_csv(csv_path, [_row()])
+    monkeypatch.delenv("FLEETVAULT_SEND_LIVE", raising=False)
+    summary = run(str(csv_path), out_dir=str(tmp_path), live=True, now_utc=WED_930_ET)
+    assert summary["mode"] == "DRY-RUN"       # env opt-in absent -> never live
+    assert summary["sent"] == 0
+    assert os.path.isfile(tmp_path / "sender_log.json")
+
+
+def test_eligible_row_would_send_in_dry_run(tmp_path):
+    csv_path = tmp_path / "seq.csv"
+    _write_csv(csv_path, [_row()])
+    summary = run(str(csv_path), out_dir=str(tmp_path), live=False, now_utc=WED_930_ET)
+    assert summary["eligible_now"] == 1
+    assert summary["daily_ceiling"] == 5
+
+
+def test_load_suppression_ignores_comments(tmp_path):
+    p = tmp_path / "supp.txt"
+    p.write_text("# header\nops@acme.com\n\nACME2.com\n")
+    s = load_suppression(str(p))
+    assert "ops@acme.com" in s and "acme2.com" in s and "# header" not in s

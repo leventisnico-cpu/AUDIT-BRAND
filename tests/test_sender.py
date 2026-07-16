@@ -135,3 +135,71 @@ def test_load_suppression_ignores_comments(tmp_path):
     p.write_text("# header\nops@acme.com\n\nACME2.com\n")
     s = load_suppression(str(p))
     assert "ops@acme.com" in s and "acme2.com" in s and "# header" not in s
+
+
+# --- coverage for the non-sending plumbing (state, window, message build) ------
+
+def test_state_round_trips_through_disk(tmp_path):
+    path = str(tmp_path / "ops" / "sender_state.json")
+    state = SenderState(campaign_start="2026-07-10",
+                        sent={"123|1": "2026-07-10T13:00:00+00:00"},
+                        per_day={"2026-07-10": 5})
+    state.save(path)
+    loaded = SenderState.load(path, today="2026-07-16")
+    assert loaded.campaign_start == "2026-07-10"       # not reset to today
+    assert loaded.sent == state.sent and loaded.per_day == state.per_day
+
+
+def test_window_blocks_weekends_and_survives_bad_timezone(tmp_path):
+    csv_path = str(tmp_path / "seq.csv")
+    _write_csv(csv_path, [_row()])
+    sat_930_et = datetime(2026, 7, 18, 13, 30, tzinfo=ZoneInfo("UTC"))  # Saturday
+    plans = plan_run(csv_path, now_utc=sat_930_et,
+                     state=SenderState(campaign_start="2026-07-18"),
+                     suppression=set(), remaining_today=5)
+    assert not plans[0].would_send and "window" in plans[0].reason
+
+    _write_csv(csv_path, [_row(tz="Not/AZone")])        # falls back to Eastern
+    plans = plan_run(csv_path, now_utc=WED_930_ET,
+                     state=SenderState(campaign_start="2026-07-15"),
+                     suppression=set(), remaining_today=5)
+    assert plans[0].would_send                           # bad tz never crashes
+
+
+def test_blank_email_is_treated_as_suppressed(tmp_path):
+    csv_path = str(tmp_path / "seq.csv")
+    _write_csv(csv_path, [_row(email="")])
+    plans = plan_run(csv_path, now_utc=WED_930_ET,
+                     state=SenderState(campaign_start="2026-07-15"),
+                     suppression=set(), remaining_today=5)
+    assert not plans[0].would_send and "suppressed" in plans[0].reason
+
+
+def test_build_message_carries_compliance_headers():
+    plan = sender.SendPlan(company="Acme", to_email="ops@acme.com", touch=1,
+                           subject="hello", body="text", timezone="America/New_York")
+    msg = sender._build_message(plan, "nico@getfleetvault.com", "nico@getfleetvault.com")
+    assert msg["To"] == "ops@acme.com" and msg["Subject"] == "hello"
+    assert "getfleetvault.com" in msg["Message-ID"]
+    assert msg["Reply-To"] == "nico@getfleetvault.com"
+    assert "FleetVault" in msg["From"]
+
+
+def test_live_flag_without_smtp_creds_errors_without_sending(tmp_path, monkeypatch):
+    """live=True + env opt-in but no credentials: an error is recorded and no
+    SMTP connection is ever attempted (nothing to send with)."""
+    csv_path = str(tmp_path / "seq.csv")
+    _write_csv(csv_path, [_row()])
+    monkeypatch.setenv("FLEETVAULT_SEND_LIVE", "1")
+    monkeypatch.delenv("FLEETVAULT_SMTP_USER", raising=False)
+    monkeypatch.delenv("FLEETVAULT_SMTP_PASSWORD", raising=False)
+
+    import smtplib
+    def boom(*a, **k):
+        raise AssertionError("SMTP must not be constructed without creds")
+    monkeypatch.setattr(smtplib, "SMTP", boom)
+
+    summary = run(csv_path, out_dir=str(tmp_path / "ops"), live=True, now_utc=WED_930_ET)
+    assert summary["mode"] == "LIVE"
+    assert summary["sent"] == 0
+    assert any("SMTP_USER/PASSWORD" in e for e in summary["errors"])

@@ -67,6 +67,7 @@ class SendPlan:
     subject: str
     body: str
     timezone: str
+    key: str = ""             # dedupe key (dot|touch) — state.sent is keyed by this
     reason: str = ""          # why skipped (empty if it would send)
     would_send: bool = False
 
@@ -156,7 +157,7 @@ def plan_run(csv_path: str, *, now_utc: datetime, state: SenderState,
         email = (row.get("contact") or "").strip()
         p = SendPlan(company=row.get("company", ""), to_email=email, touch=touch,
                      subject=row.get("subject", ""), body=row.get("body", ""),
-                     timezone=row.get("timezone", "America/New_York"))
+                     timezone=row.get("timezone", "America/New_York"), key=key)
 
         if _is_sample(row):
             p.reason = "SAMPLE row — never send"
@@ -232,8 +233,9 @@ def run(csv_path: str, out_dir: str = "operations", *, live: bool = False,
                 for p in to_send:
                     try:
                         s.send_message(_build_message(p, from_addr, reply_to))
-                        # record against the ORIGINAL row key
-                        state.sent[f"{p.company}|{p.touch}"] = now_utc.isoformat()
+                        # record against the SAME key plan_run dedupes on — recording
+                        # company|touch while checking dot|touch re-sent every touch
+                        state.sent[p.key] = now_utc.isoformat()
                         sent_count += 1
                     except Exception as exc:   # keep going; one bad address != stop
                         errors.append(f"{p.to_email}: {exc}")

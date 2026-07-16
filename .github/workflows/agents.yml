@@ -7,7 +7,10 @@ name: Daily operations (worker agents)
 
 on:
   schedule:
-    - cron: "0 12 * * *"   # daily at 12:00 UTC (08:00 Toronto)
+    # Off-peak minute: GitHub delays on-the-hour crons by up to ~2h at busy
+    # times (observed: "0 12" firing 13:44). 10:47 lands ~11:00-11:30 UTC,
+    # comfortably before the 12:34 UTC morning briefing reads the results.
+    - cron: "47 10 * * *"
   workflow_dispatch:
   push:
     branches: ["main"]

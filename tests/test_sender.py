@@ -203,3 +203,39 @@ def test_live_flag_without_smtp_creds_errors_without_sending(tmp_path, monkeypat
     assert summary["mode"] == "LIVE"
     assert summary["sent"] == 0
     assert any("SMTP_USER/PASSWORD" in e for e in summary["errors"])
+
+
+def test_live_send_records_the_key_plan_run_dedupes_on(tmp_path, monkeypatch):
+    """Regression: a second live run must NOT re-send — the sent-state key must
+    match plan_run's dot|touch dedupe key. SMTP is fully mocked; nothing sends."""
+    csv_path = str(tmp_path / "seq.csv")
+    _write_csv(csv_path, [_row(dot="777")])
+    ops = str(tmp_path / "ops")
+    monkeypatch.setenv("FLEETVAULT_SEND_LIVE", "1")
+    monkeypatch.setenv("FLEETVAULT_SMTP_USER", "nico@getfleetvault.com")
+    monkeypatch.setenv("FLEETVAULT_SMTP_PASSWORD", "x" * 16)
+
+    sent_messages = []
+
+    class FakeSMTP:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def starttls(self, **k): pass
+        def login(self, *a): pass
+        def send_message(self, msg): sent_messages.append(msg["To"])
+
+    import smtplib
+    monkeypatch.setattr(smtplib, "SMTP", FakeSMTP)
+
+    first = run(csv_path, out_dir=ops, live=True, now_utc=WED_930_ET)
+    assert first["sent"] == 1 and sent_messages == ["ops@acme.com"]
+
+    # State must be keyed by dot|touch (what plan_run checks)
+    state = SenderState.load(os.path.join(ops, "sender_state.json"), "2026-07-15")
+    assert "777|1" in state.sent
+
+    second = run(csv_path, out_dir=ops, live=True, now_utc=WED_930_ET)
+    assert second["sent"] == 0                      # no re-send
+    assert sent_messages == ["ops@acme.com"]        # SMTP called exactly once
+    assert second["skips"].get("already sent") == 1

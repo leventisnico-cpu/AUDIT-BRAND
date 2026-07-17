@@ -163,6 +163,7 @@ Either answer helps me stop cluttering your inbox.
     return {
         "company": company,
         "legal_name": _title(row.get("legal_name", "")),
+        "email": (row.get("email") or "").strip().lower(),
         "contact": _title(row.get("officer_name", "")) or "Owner",
         "first_name": first,
         "dot_number": row.get("dot_number", ""),
@@ -214,7 +215,7 @@ def write_outreach(sequences: List[dict], out_dir: str) -> dict:
     csv_path = os.path.join(out_dir, "outreach_sequences.csv")
     demo_path = os.path.join(out_dir, "outreach_sequences.DEMO.csv")
     json_path = os.path.join(out_dir, "outreach_sequences.json")
-    cols = ["company", "contact", "first_name", "dot_number", "power_units", "city", "state",
+    cols = ["company", "contact", "email", "first_name", "dot_number", "power_units", "city", "state",
             "timezone", "send_time_local",
             "est_monthly_leak", "roi_multiple", "touch", "send_day", "subject", "body"]
 
@@ -230,6 +231,7 @@ def write_outreach(sequences: List[dict], out_dir: str) -> dict:
                     body = t["body"].replace("{signature}", SIGNATURE)
                     w.writerow({
                         "company": _defuse_csv(s["company"]), "contact": _defuse_csv(s["contact"]),
+                        "email": _defuse_csv(s.get("email", "")),
                         "first_name": _defuse_csv(s["first_name"]),
                         "dot_number": s["dot_number"], "power_units": s["power_units"],
                         "city": _defuse_csv(s["city"]), "state": s["state"],

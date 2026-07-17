@@ -239,3 +239,28 @@ def test_live_send_records_the_key_plan_run_dedupes_on(tmp_path, monkeypatch):
     assert second["sent"] == 0                      # no re-send
     assert sent_messages == ["ops@acme.com"]        # SMTP called exactly once
     assert second["skips"].get("already sent") == 1
+
+
+def test_officer_name_without_address_never_sends(tmp_path):
+    """A row whose contact is a NAME (no email column, no @) must be suppressed,
+    never attempted as an SMTP recipient."""
+    csv_path = str(tmp_path / "seq.csv")
+    row = _row(); row["contact"] = "Maria Gonzalez"       # name, not an address
+    _write_csv(csv_path, [row])
+    plans = plan_run(csv_path, now_utc=WED_930_ET,
+                     state=SenderState(campaign_start="2026-07-15"),
+                     suppression=set(), remaining_today=5)
+    assert not plans[0].would_send and "suppressed" in plans[0].reason
+
+
+def test_email_column_preferred_over_contact(tmp_path):
+    csv_path = str(tmp_path / "seq.csv")
+    row = _row(); row["contact"] = "Maria Gonzalez"
+    cols = COLS + ["email"]
+    with open(csv_path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader(); w.writerow({**row, "email": "MARIA@acmefreight.com"})
+    plans = plan_run(csv_path, now_utc=WED_930_ET,
+                     state=SenderState(campaign_start="2026-07-15"),
+                     suppression=set(), remaining_today=5)
+    assert plans[0].would_send and plans[0].to_email == "maria@acmefreight.com"

@@ -112,7 +112,7 @@ def load_suppression(path: str) -> set:
 
 def _suppressed(email: str, suppression: set) -> bool:
     email = (email or "").strip().lower()
-    if not email:
+    if not email or "@" not in email:
         return True
     if email in suppression:
         return True
@@ -154,7 +154,12 @@ def plan_run(csv_path: str, *, now_utc: datetime, state: SenderState,
         touch = int(row.get("touch") or 0)
         dot = str(row.get("dot_number") or row.get("company"))
         key = f"{dot}|{touch}"
-        email = (row.get("contact") or "").strip()
+        # Prefer the carrier's self-reported MCS-150 email column; the legacy
+        # contact column holds an officer NAME. Anything without "@" can never
+        # be an address -> suppressed, not attempted.
+        email = (row.get("email") or "").strip().lower()
+        if not email and "@" in (row.get("contact") or ""):
+            email = row.get("contact").strip().lower()
         p = SendPlan(company=row.get("company", ""), to_email=email, touch=touch,
                      subject=row.get("subject", ""), body=row.get("body", ""),
                      timezone=row.get("timezone", "America/New_York"), key=key)

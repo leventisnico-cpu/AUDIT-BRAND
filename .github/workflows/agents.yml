@@ -66,6 +66,13 @@ jobs:
       # read job logs. Print the top prospect rows (the only non-deterministic
       # input — sequence bodies regenerate locally from these) between markers.
       # ~10 KB of base64; read-only, no extra permissions.
+      # Zero-cost address verification: syntax + MX per domain (DoH). Runs on
+      # the top-100 rows; output joins the artifact and the log echo below.
+      - name: Verify prospect emails (syntax + MX)
+        if: always()
+        continue-on-error: true
+        run: python3 tools/verify_emails.py prospects.csv --limit 100
+
       - name: Echo top prospects for the EA session
         if: always()
         run: |
@@ -73,8 +80,11 @@ jobs:
             echo "===PROSPECTS-B64-BEGIN==="
             head -101 prospects.csv | base64 -w 120
             echo "===PROSPECTS-B64-END==="
-          else
-            echo "no prospects.csv this run"
+          fi
+          if [ -f operations/email_verification.csv ]; then
+            echo "===VERIFY-B64-BEGIN==="
+            base64 -w 120 operations/email_verification.csv
+            echo "===VERIFY-B64-END==="
           fi
 
       - name: Upload operations digest

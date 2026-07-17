@@ -358,7 +358,7 @@ def write_outputs(carriers, prospects_path, email_finder_path):
         writer = csv.writer(handle)
         writer.writerow(["legal_name", "dba_name", "dot_number", "power_units",
                          "drivers", "street", "city", "state", "zip",
-                         "officer_name", "phone"])
+                         "officer_name", "phone", "email"])
         for row in carriers:
             writer.writerow([
                 defuse_csv(pick(row, "legal_name")),
@@ -372,6 +372,7 @@ def write_outputs(carriers, prospects_path, email_finder_path):
                 pick(row, "zip"),
                 defuse_csv(pick(row, "officer")),
                 defuse_csv(pick(row, "phone") or pick(row, "cell_phone")),
+                defuse_csv(pick(row, "email").lower()),
             ])
 
     with open(email_finder_path, "w", newline="", encoding="utf-8") as handle:

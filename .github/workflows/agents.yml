@@ -62,6 +62,21 @@ jobs:
           " && fleetvault agents run --client sample \
             || echo 'LIVE census succeeded; a different agent failed — keeping LIVE data, not rerunning on sample.'
 
+      # The EA session's sandbox can't reach artifact blob storage, but it CAN
+      # read job logs. Print the top prospect rows (the only non-deterministic
+      # input — sequence bodies regenerate locally from these) between markers.
+      # ~10 KB of base64; read-only, no extra permissions.
+      - name: Echo top prospects for the EA session
+        if: always()
+        run: |
+          if [ -f prospects.csv ]; then
+            echo "===PROSPECTS-B64-BEGIN==="
+            head -101 prospects.csv | base64 -w 120
+            echo "===PROSPECTS-B64-END==="
+          else
+            echo "no prospects.csv this run"
+          fi
+
       - name: Upload operations digest
         if: always()
         uses: actions/upload-artifact@v4

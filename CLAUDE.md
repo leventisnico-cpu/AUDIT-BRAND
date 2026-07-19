@@ -198,7 +198,7 @@ the 30-day goal in `marketing/PARTNERS.md`.
 | Lead gen | `fmcsa_prospector.py` (sample census: `sample_data/sample_census.csv`) |
 | CI + daily ops workflows | `.github/workflows/ci.yml`, `.github/workflows/agents.yml` |
 | Static marketing site | `website/` (self-contained; the portal also serves it at `/`) |
-| Runbooks | LAUNCH_DAY.md (launch), OUTREACH.md (email), ASSISTANT.md (calendar), DEPLOY.md (Render), marketing/ACCOUNTS.md (signups), marketing/PARTNERS.md (partners) |
+| Runbooks | LAUNCH_DAY.md (launch), OUTREACH.md (email), ASSISTANT.md (calendar), DEPLOY.md (Render), marketing/ACCOUNTS.md (signups), marketing/PARTNERS.md (partners), BROWSER_OPERATOR.md (browser-agent prompt for Nico's dashboard clicks) |
 | Strategy | MASTER_PLAN.md, SCALE_PLAYBOOK.md (the operating philosophy) |
 | Brand voice + assets | brand/BRAND.md, marketing/social/launch-kit.md |
 

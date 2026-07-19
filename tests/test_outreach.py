@@ -96,7 +96,11 @@ def test_write_outreach_csv(tmp_path):
                for l in lines)   # both fixture firms are TX -> Central, 9 AM local
 
 
-def test_exported_bodies_carry_the_can_spam_signature(tmp_path):
+def test_exported_bodies_carry_the_can_spam_signature(tmp_path, monkeypatch):
+    for var in ("FLEETVAULT_SENDER_NAME", "FLEETVAULT_FROM", "FLEETVAULT_SMTP_USER",
+                "FLEETVAULT_SENDER_PHONE", "FLEETVAULT_SITE_URL",
+                "FLEETVAULT_COMPANY_ADDRESS"):
+        monkeypatch.delenv(var, raising=False)
     rows = [_row(legal="LONE STAR FREIGHT LLC")]
     csv_path = tmp_path / "prospects.csv"
     with open(csv_path, "w", newline="") as fh:
@@ -108,8 +112,38 @@ def test_exported_bodies_carry_the_can_spam_signature(tmp_path):
     for body in bodies:
         assert "{signature}" not in body                    # token substituted...
         assert "unsubscribe" in body                        # ...with the opt-out line
-        assert "{company_address}" in body                  # postal-address slot present
-        assert "{sender_name}" in body                      # sender fills via variables
+        # the self-hosted sender delivers verbatim -> signature must arrive
+        # fully rendered, with the operating identity, no placeholders left
+        assert "{sender_name}" not in body and "{company_address}" not in body
+        assert "{site_url}" not in body and "{sender_phone}" not in body
+        assert "Nico Leventis" in body
+        assert "nico@getfleetvault.com" in body
+        assert "getfleetvault.com" in body
+
+
+def test_signature_identity_is_env_overridable(monkeypatch):
+    from fleetvault.outreach import render_signature, sender_profile, ADDRESS_UNSET
+    for var in ("FLEETVAULT_SENDER_NAME", "FLEETVAULT_FROM", "FLEETVAULT_SMTP_USER",
+                "FLEETVAULT_SENDER_PHONE", "FLEETVAULT_SITE_URL",
+                "FLEETVAULT_COMPANY_ADDRESS"):
+        monkeypatch.delenv(var, raising=False)
+    sig = render_signature()
+    assert sig.splitlines()[0] == "Nico Leventis"
+    assert "nico@getfleetvault.com" in sig
+    assert ADDRESS_UNSET in sig            # loud marker until the address is set
+    assert " · \n" not in sig and not sig.rstrip().endswith("·")  # blank phone drops cleanly
+
+    monkeypatch.setenv("FLEETVAULT_SENDER_NAME", "N. Leventis")
+    monkeypatch.setenv("FLEETVAULT_FROM", "hello@getfleetvault.com")
+    monkeypatch.setenv("FLEETVAULT_SENDER_PHONE", "(416) 555-0100")
+    monkeypatch.setenv("FLEETVAULT_COMPANY_ADDRESS", "100 King St W, Toronto, ON M5X 1A9")
+    sig = render_signature()
+    assert sig.splitlines()[0] == "N. Leventis"
+    assert "hello@getfleetvault.com" in sig
+    assert "(416) 555-0100" in sig
+    assert "100 King St W, Toronto, ON M5X 1A9" in sig
+    assert ADDRESS_UNSET not in sig
+    assert sender_profile()["sender_email"] == "hello@getfleetvault.com"
 
 
 def test_demo_firms_are_quarantined_from_the_real_export(tmp_path):

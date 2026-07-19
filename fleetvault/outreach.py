@@ -57,13 +57,45 @@ STATE_TIMEZONES = {
 }
 DEFAULT_TIMEZONE = _ET           # unknown/blank state -> Eastern (never skip a firm)
 
-SIGNATURE = (
-    "{sender_name}\n"
-    "FleetVault — Know every mile. Keep every dollar.\n"
-    "{site_url} · {sender_phone}\n\n"
-    "FleetVault, {company_address}\n"
-    "If you'd rather not hear from us, reply \"unsubscribe\" and we won't write again."
-)
+# --- Sender identity ---------------------------------------------------------
+# The self-hosted sender (fleetvault.sender) delivers bodies verbatim, so the
+# signature must be COMPLETE when the CSV is written — no third-party variable
+# mapping fills it later. Identity is env-overridable per deploy; the defaults
+# are the operating mailbox on the live sending domain. The postal address has
+# no safe default (CAN-SPAM requires a real one), so until
+# FLEETVAULT_COMPANY_ADDRESS is set the slot renders as a loud marker that any
+# dry-run or import review will catch.
+DEFAULT_SENDER_NAME = "Nico Leventis"
+DEFAULT_SENDER_EMAIL = "nico@getfleetvault.com"
+DEFAULT_SITE_URL = "getfleetvault.com"
+ADDRESS_UNSET = "Toronto, ON [SET FLEETVAULT_COMPANY_ADDRESS BEFORE LIVE SEND]"
+
+
+def sender_profile() -> dict:
+    """The identity that signs every outbound email. Env first, then defaults."""
+    env = os.environ.get
+    return {
+        "sender_name": (env("FLEETVAULT_SENDER_NAME") or DEFAULT_SENDER_NAME).strip(),
+        "sender_email": (env("FLEETVAULT_FROM") or env("FLEETVAULT_SMTP_USER")
+                         or DEFAULT_SENDER_EMAIL).strip(),
+        "sender_phone": (env("FLEETVAULT_SENDER_PHONE") or "").strip(),
+        "site_url": (env("FLEETVAULT_SITE_URL") or DEFAULT_SITE_URL).strip(),
+        "company_address": (env("FLEETVAULT_COMPANY_ADDRESS") or "").strip(),
+    }
+
+
+def render_signature(profile: Optional[dict] = None) -> str:
+    """The CAN-SPAM signature block, fully filled — no placeholders left."""
+    p = profile or sender_profile()
+    contact = " · ".join(x for x in (p["site_url"], p["sender_email"], p["sender_phone"]) if x)
+    address = p["company_address"] or ADDRESS_UNSET
+    return (
+        f"{p['sender_name']}\n"
+        "FleetVault — Know every mile. Keep every dollar.\n"
+        f"{contact}\n\n"
+        f"FleetVault, {address}\n"
+        "If you'd rather not hear from us, reply \"unsubscribe\" and we won't write again."
+    )
 
 
 def _defuse_csv(value):
@@ -208,8 +240,9 @@ def write_outreach(sequences: List[dict], out_dir: str) -> dict:
     Demo firms (SAMPLE …) are quarantined into ``outreach_sequences.DEMO.csv``
     so the file the runbook says to import into the sender only ever contains
     real carriers. Every body ships with the CAN-SPAM signature block appended
-    (physical address + opt-out), with {sender_*} placeholders the sender's
-    variable mapping fills.
+    (identity + physical address + opt-out), fully rendered from
+    ``sender_profile()`` — the self-hosted sender delivers bodies verbatim, so
+    nothing may be left as a placeholder.
     """
     os.makedirs(out_dir, exist_ok=True)
     csv_path = os.path.join(out_dir, "outreach_sequences.csv")
@@ -221,6 +254,7 @@ def write_outreach(sequences: List[dict], out_dir: str) -> dict:
 
     real = [s for s in sequences if not _is_demo_firm(s)]
     demo = [s for s in sequences if _is_demo_firm(s)]
+    signature = render_signature()
 
     def _write(path, seqs):
         with open(path, "w", newline="", encoding="utf-8") as fh:
@@ -228,7 +262,7 @@ def write_outreach(sequences: List[dict], out_dir: str) -> dict:
             w.writeheader()
             for s in seqs:
                 for i, t in enumerate(s["touches"], start=1):
-                    body = t["body"].replace("{signature}", SIGNATURE)
+                    body = t["body"].replace("{signature}", signature)
                     w.writerow({
                         "company": _defuse_csv(s["company"]), "contact": _defuse_csv(s["contact"]),
                         "email": _defuse_csv(s.get("email", "")),

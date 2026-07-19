@@ -33,10 +33,14 @@ address + opt-out line (CAN-SPAM).
    timezone**. A Dallas fleet gets 9 AM Central; a Sacramento fleet 9 AM
    Pacific. (From Toronto that means batches go out 9 AM, 10 AM, 11 AM/12 PM,
    and 12 PM ET.)
-4. **Map the signature variables.** Every exported body already ends with the
-   CAN-SPAM signature block (postal-address slot + unsubscribe line). In the
-   sender, map its variables: `{sender_name}`, `{sender_phone}`, `{site_url}`
-   (your live portal URL), `{company_address}` (required by CAN-SPAM).
+4. **Check the signature.** Every exported body already ends with the CAN-SPAM
+   signature block, **fully rendered** — identity defaults to
+   Nico Leventis / nico@getfleetvault.com / getfleetvault.com, overridable via
+   `FLEETVAULT_SENDER_NAME` / `FLEETVAULT_SENDER_PHONE` / `FLEETVAULT_SITE_URL`.
+   Set `FLEETVAULT_COMPANY_ADDRESS` (a real postal address — required by
+   CAN-SPAM) before any live send: until it's set, signatures carry a visible
+   `[SET FLEETVAULT_COMPANY_ADDRESS...]` marker so an unfinished export can't
+   slip out unnoticed.
    Never delete the block — the opt-out line is a legal requirement.
    Note: demo-census firms are quarantined into `outreach_sequences.DEMO.csv`
    automatically; `outreach_sequences.csv` only ever contains real carriers.

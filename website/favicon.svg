@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <rect width="24" height="24" rx="5" fill="#0F2A43"/>
-  <path d="M12 3.5 5 6.6v4.6c0 3.4 3 6.5 7 7.8 4-1.3 7-4.4 7-7.8V6.6l-7-3.1Z" stroke="#D6A73F" stroke-width="1.5"/>
-  <path d="M8.8 12l2.1 2.1 4.3-4.6" stroke="#34B87A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" rx="30" fill="#0a1b2a"/>
+  <g transform="translate(12,12) scale(0.9)">
+    <!-- vault door ring -->
+    <path fill-rule="evenodd" fill="#13334f" d="M 16 120
+       a 104 104 0 1 0 208 0 a 104 104 0 1 0 -208 0 Z
+       M 29 120 a 91 91 0 1 0 182 0
+       a 91 91 0 1 0 -182 0 Z"/>
+    <!-- dial graduations machined into the ring -->
+    <line x1="221.50" y1="120.00" x2="213.50" y2="120.00" stroke="#1d466b" stroke-width="3.4" stroke-linecap="butt"/><line x1="218.04" y1="146.27" x2="213.21" y2="144.98" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="207.90" y1="170.75" x2="203.57" y2="168.25" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="191.77" y1="191.77" x2="188.24" y2="188.24" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="170.75" y1="207.90" x2="168.25" y2="203.57" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="146.27" y1="218.04" x2="144.98" y2="213.21" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="120.00" y1="221.50" x2="120.00" y2="213.50" stroke="#1d466b" stroke-width="3.4" stroke-linecap="butt"/><line x1="93.73" y1="218.04" x2="95.02" y2="213.21" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="69.25" y1="207.90" x2="71.75" y2="203.57" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="48.23" y1="191.77" x2="51.76" y2="188.24" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="32.10" y1="170.75" x2="36.43" y2="168.25" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="21.96" y1="146.27" x2="26.79" y2="144.98" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="18.50" y1="120.00" x2="26.50" y2="120.00" stroke="#1d466b" stroke-width="3.4" stroke-linecap="butt"/><line x1="21.96" y1="93.73" x2="26.79" y2="95.02" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="32.10" y1="69.25" x2="36.43" y2="71.75" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="48.23" y1="48.23" x2="51.76" y2="51.76" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="69.25" y1="32.10" x2="71.75" y2="36.43" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="93.73" y1="21.96" x2="95.02" y2="26.79" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="120.00" y1="18.50" x2="120.00" y2="26.50" stroke="#1d466b" stroke-width="3.4" stroke-linecap="butt"/><line x1="146.27" y1="21.96" x2="144.98" y2="26.79" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="170.75" y1="32.10" x2="168.25" y2="36.43" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="191.77" y1="48.23" x2="188.24" y2="51.76" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="207.90" y1="69.25" x2="203.57" y2="71.75" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/><line x1="218.04" y1="93.73" x2="213.21" y2="95.02" stroke="#1d466b" stroke-width="2.2" stroke-linecap="butt"/>
+    <!-- V spokes : two lanes converging, welded to the rim -->
+    <path fill="#d6a73f" d="M 57 64 L 93 64 L 120 152 L 147 64 L 183 64
+       L 134.5 213 L 105.5 213 Z"/>
+    <!-- lane centerline, receding -->
+    <rect x="115.6" y="70"  width="8.8" height="16.5" fill="#e7eef4"/>
+    <rect x="116.5" y="94"  width="7.0" height="12.5" fill="#e7eef4"/>
+    <rect x="117.4" y="114" width="5.2" height="9.0" fill="#e7eef4"/>
+    <rect x="118.2" y="130" width="3.6" height="6.2" fill="#e7eef4"/>
+    <!-- the keyhole at the convergence -->
+    <circle cx="120" cy="176" r="7.6" fill="#13334f"/>
+    <path fill="#13334f" d="M 117 181.5 L 123 181.5 L 125.6 200 L 114.4 200 Z"/>
+  </g></svg>

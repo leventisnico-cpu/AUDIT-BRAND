@@ -22,7 +22,10 @@ dependencies = [
 web = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "python-multipart>=0.0.9", "python-dotenv>=1.0", "stripe>=7.0"]
 # Stripe billing (portal checkout) — optional; the app runs without it.
 billing = ["stripe>=7.0"]
-test = ["pytest>=7.0", "fastapi>=0.110", "python-multipart>=0.0.9", "httpx>=0.27", "stripe>=7.0", "coverage>=7.0"]
+# Autonomous Operations OS (fleetvault_agents/) — DB layer + LLM SDK.
+# Gmail additionally needs: google-api-python-client, google-auth (live only).
+agents = ["sqlalchemy>=2.0", "anthropic>=0.40"]
+test = ["pytest>=7.0", "fastapi>=0.110", "python-multipart>=0.0.9", "httpx>=0.27", "stripe>=7.0", "coverage>=7.0", "sqlalchemy>=2.0"]
 
 [project.scripts]
 fleetvault = "fleetvault.cli:main"
@@ -31,7 +34,7 @@ fleetvault = "fleetvault.cli:main"
 include = ["fleetvault*", "sample_data*"]
 
 [tool.coverage.run]
-source = ["fleetvault", "webapp", "fmcsa_prospector"]
+source = ["fleetvault", "fleetvault_agents", "webapp", "fmcsa_prospector"]
 
 [tool.coverage.report]
 show_missing = true

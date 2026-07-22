@@ -193,6 +193,7 @@ the 30-day goal in `marketing/PARTNERS.md`.
 | Report (docx + PDF) | `fleetvault/report/` (reference template: `FleetVault-Margin-Leak-Audit-Template.docx`, regen via `tools/make_reference_template.py`) |
 | Command (alerts, Monday report, ledger) | `fleetvault/command/` |
 | Agents crew | `fleetvault/agents.py` (+ marketing.py, assistant.py, outreach.py) |
+| Autonomous Operations OS (agent fleet: approvals, audit, Digital Twin SDR) | `fleetvault_agents/` (see its README.md; DRY_RUN by default) |
 | Portal + CEO deck + feed | `webapp/app.py`, `webapp/brand.py` |
 | Billing / accounts / retention | `fleetvault/billing.py`, `accounts.py`, `dashboard.py` |
 | Lead gen | `fmcsa_prospector.py` (sample census: `sample_data/sample_census.csv`) |

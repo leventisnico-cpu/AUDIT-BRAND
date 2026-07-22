@@ -7,6 +7,12 @@ date-based milestones during pre-1.0.
 ## [Unreleased]
 
 ### Added
+- **Autonomous Operations OS** (`fleetvault_agents/`) — shared agent framework
+  (BaseAgent, tool registry with side-effect metadata, approval queue, append-only
+  audit log, LLM wrapper, notifier) plus the first agent, the Digital Twin SDR,
+  in DRY_RUN: FMCSA prospecting → pledge-gated personalized drafts → approval
+  queue. Every irreversible action waits for owner approval; kill switches and
+  warm-up caps enforced framework-wide. Phases 0–1 of the Agent Fleet brief.
 - **Brand kit** — `brand/logo.svg`, `brand/logo-dark.svg`, and `brand/BRAND.md`
   (palette, type, voice, logo usage).
 - **Company docs** — `MASTER_PLAN.md`, `LICENSE`, `SECURITY.md`, this changelog.

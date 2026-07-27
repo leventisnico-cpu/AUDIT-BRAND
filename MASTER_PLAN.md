@@ -62,6 +62,32 @@ integration, deeper moat. If the honest answer is "it makes something ~10%
 better," it is not built. Applied at the Friday "Sharpen Command" hour and
 the quarterly review of this plan.
 
+## Moat architecture: the four pillars
+
+The 10× delta wins the market; these four keep it won. Each pillar is a
+standing constraint, not an aspiration:
+
+1. **Proprietary technology** — the section above. Rule: protect the delta
+   first; any work that doesn't widen it competes with work that does.
+2. **Network effects** — Stage 3: every audit sharpens the benchmarks the
+   next audit prices against, so the product gets more accurate as more
+   fleets run through it. *The crucial constraint is starting small*, and
+   ours is deliberate: active for-hire carriers, 20–150 power units,
+   continental US (~43k firms). Rule: **dominate this niche before widening
+   it** — no brokers, no 500-truck fleets, no adjacent verticals until the
+   20–150 market is won. Monopolize the niche, then expand concentrically.
+3. **Economies of scale** — the marginal cost of the next client is compute:
+   the same daily crew, pipeline, and portal serve client 1 and client 100.
+   Rule: growth may never add linear human labor — any process whose
+   founder-hours scale with client count gets systemized (agent, config,
+   runbook) before the next client is signed, not after.
+4. **Branding** — the brand is a monopoly on one identity: *the audit a
+   client's own CFO can reconstruct by hand*, backed by the 5× Pledge nobody
+   else dares to make. The slide's warning is our guardrail: branding
+   without proprietary tech underneath is surface polish. Rule: every brand
+   claim (site, post, email) must be a number the engine can reproduce —
+   the pledge is only creditable because the audit trail exists.
+
 ## Principles
 
 - **Traceability over trust.** Every number reconstructs by hand from

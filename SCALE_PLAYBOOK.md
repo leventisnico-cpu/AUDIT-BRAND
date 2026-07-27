@@ -214,6 +214,11 @@ update and the VA job post verbatim.
 1. **Scale by doing less of the wrong things** → the offer list is frozen at two.
 2. **Be the CEO, not the operator** → founder calendar = sales, partners, decisions above $5k. Everything else has a named owner in this document.
 3. **Scaling is letting go** → next release: booking link → meetings book, VA onboarding pack.
+4. **The 10× filter** (see "The engine: the 10× delta" in MASTER_PLAN.md) →
+   before anything new is built, it must name the axis it strengthens: bigger
+   ROI multiple, tighter integration, or deeper benchmark moat. A ~10%
+   improvement is a distraction and is declined by default — at every level
+   of the decision ladder, agents included.
 
 *Revisit cadence: this playbook is reviewed at the quarterly Master Plan
 review. Don't let these pages sit still.*

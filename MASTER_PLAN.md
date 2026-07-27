@@ -36,6 +36,32 @@ Open the engine as an API so a TMS, a factor, or a fuel program can call
 FleetVault directly — a below-breakeven check before a load is ever accepted,
 a detention flag the moment a truck clears the dock. *(API: in progress.)*
 
+## The engine: the 10× delta
+
+A product earns a monopoly only when it is **at least ten times better than
+its closest substitute in a core dimension** — anything less is a marginal
+distraction. FleetVault's substitute is the manual margin consultant (or the
+owner's own spreadsheet). Our delta, in the engine's own traceable numbers:
+
+- **Radical improvement — the ROI multiple.** The sample fleet's audit finds
+  $25,576/mo recoverable for a $1,500 flat fee: a 17× first-month payback.
+  The 240-truck reference audit: $128,670/mo against $10,000/mo Command —
+  12.9×. The pledge gate enforces a 5× *floor*; the typical delta is an order
+  of magnitude, and every figure reconstructs from `audit_trail.csv`.
+- **Integrated design — the unattended pipeline.** Census → audit →
+  monitoring → outreach → billing runs daily with no one at a desk, so the
+  marginal cost of an audit is compute. A consultant's marginal cost is weeks
+  of labor; that is why $1,500 flat cannot be followed.
+- **Inventing the new — the traceable trail + the benchmark network.** No
+  substitute lets a client CFO reconstruct every number by hand, and every
+  audit sharpens the benchmarks for the next (Stage 3). The moat compounds.
+
+**The rule (the 10× filter):** every proposed feature, offer, or initiative
+must name which axis it strengthens — bigger ROI multiple, tighter
+integration, deeper moat. If the honest answer is "it makes something ~10%
+better," it is not built. Applied at the Friday "Sharpen Command" hour and
+the quarterly review of this plan.
+
 ## Principles
 
 - **Traceability over trust.** Every number reconstructs by hand from

@@ -219,3 +219,7 @@ the 30-day goal in `marketing/PARTNERS.md`.
   breaks, or a decision above your authority is blocking. Otherwise don't.
 - When Nico asks for something new, check whether an agent should own it
   permanently — prefer adding to the crew over doing it once by hand.
+- **The 10× filter** (MASTER_PLAN.md, "The engine: the 10× delta"): before
+  building anything new, name the axis it strengthens — bigger ROI multiple,
+  tighter integration, or deeper benchmark moat. A ~10% improvement is a
+  marginal distraction; decline it or propose the 10× version instead.

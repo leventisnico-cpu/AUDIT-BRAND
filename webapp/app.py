@@ -237,6 +237,23 @@ def marketing_legal() -> FileResponse:
     return FileResponse(os.path.join(WEBSITE_DIR, "legal.html"), media_type="text/html")
 
 
+@app.get("/privacy", include_in_schema=False)
+@app.get("/privacy.html", include_in_schema=False)
+def marketing_privacy() -> FileResponse:
+    return FileResponse(os.path.join(WEBSITE_DIR, "privacy.html"), media_type="text/html")
+
+
+@app.get("/terms", include_in_schema=False)
+@app.get("/terms.html", include_in_schema=False)
+def marketing_terms() -> FileResponse:
+    return FileResponse(os.path.join(WEBSITE_DIR, "terms.html"), media_type="text/html")
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots_txt() -> FileResponse:
+    return FileResponse(os.path.join(WEBSITE_DIR, "robots.txt"), media_type="text/plain")
+
+
 @app.get("/favicon.svg", include_in_schema=False)
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon() -> FileResponse:
@@ -738,13 +755,18 @@ def _account_body(acct: dict) -> str:
 </div>"""
 
 
+PAYMENT_LINKS = {
+    "audit": "https://buy.stripe.com/5kQbJ274aar9aBI0A7eZ200",
+    "command": "https://buy.stripe.com/bJe00k9ci9n5bFMfv1eZ201",
+}
+
+
 def _pricing_body() -> str:
-    configured = billing.is_configured()
     cards = ""
     for plan, meta in billing.PLANS.items():
-        cta = (f"<form method='post' action='/checkout/{plan}' style='margin-top:18px'>"
-               f"<button class='btn btn-gold' type='submit'>"
-               f"{'Get the audit' if plan == 'audit' else 'Start Command'} →</button></form>")
+        cta = (f"<a class='btn btn-gold' style='display:inline-block;margin-top:18px' "
+               f"href='{PAYMENT_LINKS[plan]}'>"
+               f"{'Get the audit' if plan == 'audit' else 'Start Command'} →</a>")
         cards += f"""<div class="card">
           <span class="eyebrow">{esc(meta['cadence'])}</span>
           <h2 style="font-size:22px;margin-top:8px">{esc(meta['name'])}</h2>
@@ -752,9 +774,7 @@ def _pricing_body() -> str:
           <p class="muted" style="font-size:15px">{esc(meta['blurb'])}</p>
           {cta}
         </div>"""
-    note = "" if configured else (
-        "<div class='warn'>Billing isn't configured on this server yet — set your Stripe keys and price IDs "
-        "to enable live checkout. The buttons still work; they'll show setup instructions until then.</div>")
+    note = ""
     return f"""
 <div class="card">
   <span class="eyebrow">Pricing</span>

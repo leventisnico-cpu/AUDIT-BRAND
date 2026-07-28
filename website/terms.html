@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of Service — FleetVault</title>
+<meta name="description" content="Terms governing the FleetVault Margin Leak Audit, FleetVault Command subscription, and the 5× Pledge.">
+<style>
+  :root{
+    --navy-900:#0a1b2a; --navy-800:#0c2033; --navy-700:#10283f; --navy-600:#13334f;
+    --steel:#20303c; --ice:#e7eef4; --mute:#8fa3b4; --dim:#6e8595;
+    --gold:#d6a73f; --gold-lt:#f0d089;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--navy-900); color:var(--ice);
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.7; letter-spacing:.005em;
+  }
+  a{color:var(--gold-lt); text-decoration:none; border-bottom:1px solid rgba(214,167,63,.35)}
+  a:hover{border-bottom-color:var(--gold)}
+  .wrap{max-width:760px; margin:0 auto; padding:0 28px}
+
+  header.bar{
+    border-bottom:1px solid rgba(143,163,180,.18);
+    background:linear-gradient(180deg,var(--navy-800),var(--navy-900));
+  }
+  .bar-in{display:flex; align-items:center; justify-content:space-between; padding:22px 0}
+  .brand{font-weight:700; font-size:14px; letter-spacing:.28em; text-transform:uppercase; color:var(--ice); border:0}
+  .brand span{color:var(--gold)}
+  .back{font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--mute); border:0}
+  .back:hover{color:var(--gold-lt)}
+
+  .hero{padding:72px 0 44px; border-bottom:1px solid rgba(143,163,180,.14)}
+  .eyebrow{
+    font-size:10.5px; letter-spacing:.3em; text-transform:uppercase; color:var(--gold);
+    display:flex; align-items:center; gap:12px; margin-bottom:20px;
+  }
+  .eyebrow::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(214,167,63,.5),transparent)}
+  h1{font-size:clamp(30px,5.4vw,46px); line-height:1.12; font-weight:700; letter-spacing:-.02em}
+  .stamp{margin-top:22px; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); font-variant-numeric:tabular-nums}
+  .lede{margin-top:26px; font-size:18px; color:#c6d5e2; line-height:1.65}
+
+  main{padding:8px 0 40px}
+  section{padding:40px 0; border-bottom:1px solid rgba(143,163,180,.12)}
+  section:last-of-type{border-bottom:0}
+  h2{
+    font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold);
+    font-weight:600; margin-bottom:18px; display:flex; gap:14px; align-items:baseline;
+  }
+  h2 .num{color:var(--dim); font-variant-numeric:tabular-nums; letter-spacing:.1em}
+  h3{font-size:17px; font-weight:650; margin:26px 0 8px; letter-spacing:-.01em}
+  p{margin-bottom:15px; color:#cddbe6}
+  p strong{color:var(--ice); font-weight:650}
+  ul{margin:6px 0 18px; padding-left:0; list-style:none}
+  li{position:relative; padding-left:22px; margin-bottom:10px; color:#cddbe6}
+  li::before{content:""; position:absolute; left:0; top:.72em; width:9px; height:1.5px; background:var(--gold); opacity:.75}
+
+  .vault{
+    background:var(--navy-700); border:1px solid rgba(214,167,63,.28);
+    padding:26px 28px; margin:30px 0; border-radius:2px;
+  }
+  .vault h2{margin-bottom:12px}
+  .vault p:last-child{margin-bottom:0}
+
+  .pledge-num{
+    font-size:44px; font-weight:700; color:var(--gold); line-height:1;
+    letter-spacing:-.02em; margin-bottom:14px; font-variant-numeric:tabular-nums;
+  }
+
+  table{width:100%; border-collapse:collapse; margin:14px 0 20px; font-size:14.5px}
+  th{
+    text-align:left; font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--dim); font-weight:600; padding:0 14px 10px 0;
+    border-bottom:1px solid rgba(143,163,180,.25);
+  }
+  td{padding:13px 14px 13px 0; border-bottom:1px solid rgba(143,163,180,.1); color:#cddbe6; vertical-align:top}
+  td:first-child{color:var(--ice); font-weight:600; white-space:nowrap}
+
+  .caps{
+    background:var(--steel); border-left:2px solid var(--gold);
+    padding:20px 24px; margin:24px 0;
+    font-size:13.5px; line-height:1.65; color:#b9cbd8; letter-spacing:.01em;
+  }
+
+  footer{border-top:1px solid rgba(143,163,180,.18); padding:40px 0 60px; background:var(--navy-800)}
+  .f-brand{font-size:13px; letter-spacing:.28em; text-transform:uppercase; font-weight:700}
+  .f-brand span{color:var(--gold)}
+  .f-tag{margin-top:10px; font-size:13px; color:var(--mute)}
+  .f-legal{margin-top:24px; font-size:12.5px; color:var(--dim); line-height:1.6}
+  .f-links{margin-top:18px; font-size:11px; letter-spacing:.16em; text-transform:uppercase}
+  .f-links a{margin-right:22px; color:var(--mute); border:0}
+  .f-links a:hover{color:var(--gold-lt)}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="/">Fleet<span>Vault</span></a>
+    <a class="back" href="/">← Back to site</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Legal</div>
+    <h1>Terms of Service</h1>
+    <div class="stamp">Effective 27 July 2026 · Version 1.0</div>
+    <p class="lede">These terms govern the Margin Leak Audit, the FleetVault Command subscription, and the 5× Pledge. They are written to be read, not to be survived. Where an engagement letter says something different, the engagement letter wins.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <h2><span class="num">01</span> Agreement</h2>
+    <p>These terms form a contract between FleetVault ("FleetVault", "we", "us") and the business purchasing our services ("Client", "you"). You accept them by purchasing a service, signing an engagement letter, or sending us data for analysis.</p>
+    <p>You confirm you are authorised to bind your business and to share the data you send us.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">02</span> The services</h2>
+
+    <h3>Margin Leak Audit — $1,500 USD, one time</h3>
+    <p>A fixed-fee forensic review of approximately 90 days of your operating data across the six leak categories described on our site. Deliverables are a written report ranking each finding by monthly impact, supporting spreadsheets, and an audit trail permitting any figure to be reconstructed by hand.</p>
+    <p>The audit fee is credited against the first month of FleetVault Command if you subscribe within 60 days of report delivery.</p>
+
+    <h3>FleetVault Command — $10,000 USD per month</h3>
+    <p>Continuous margin monitoring: weekly per-lane and per-customer profit reporting, alerts on loads booked below breakeven or under market, automated detention, factoring and fuel audits, a rolling 13-week cash forecast, and a running Recovered Value ledger.</p>
+    <p>Command is billed monthly in advance and continues until cancelled. Either party may cancel with 30 days' written notice, effective at the end of the then-current billing month. We do not charge cancellation penalties and we do not lock you into an annual term.</p>
+  </section>
+
+  <section>
+    <div class="vault">
+      <div class="pledge-num">5×</div>
+      <h2><span class="num">03</span> The 5× Pledge</h2>
+      <p><strong>If your Margin Leak Audit does not identify recoverable margin of at least five times your annualised FleetVault Command subscription, Command is free until it does.</strong></p>
+      <p>"Identified recoverable margin" means the total annualised dollar value of findings set out in your audit report and recorded in the Recovered Value ledger, each traceable to your own data through the audit trail supplied with the report.</p>
+      <p>The Pledge is a measure of what the audit <em>identifies</em>, not a guarantee of what you will <em>realise</em>. Realisation depends on actions inside your operation — repricing lanes, renegotiating fees, invoicing detention, changing dispatch practice — which are yours to take and which we do not control.</p>
+      <p>The Pledge applies where you have supplied complete and accurate data for the period reviewed. It does not apply where material data is withheld, materially inaccurate, or covers fewer than 60 days of operations.</p>
+    </div>
+    <p>If the threshold is not met, notify us in writing within 30 days of report delivery. We will re-run the analysis on any additional data you provide at no charge. If the threshold still is not met, Command is provided at no charge until it is, or you may walk away owing nothing further.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">04</span> Your data, your obligations</h2>
+    <ul>
+      <li>You will provide data that is complete and accurate to the best of your knowledge for the period under review.</li>
+      <li>You confirm you have the right to share it with us, including any third-party rate or customer information it contains.</li>
+      <li>Send operational and financial records. Do not send driver personnel files, medical records, or government identifiers — we do not need them.</li>
+      <li>Our findings are only as good as the inputs. Incomplete or inaccurate data produces incomplete or inaccurate findings.</li>
+    </ul>
+    <p>How we handle what you send is set out in our <a href="/privacy">Privacy Policy</a>, which forms part of these terms.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">05</span> Our obligations</h2>
+    <ul>
+      <li>Deliver the audit within the timeframe stated in your engagement letter, normally 10 business days from receipt of complete data.</li>
+      <li>Make every figure traceable. If you cannot reconstruct a number from the audit trail, tell us and we will correct or withdraw it.</li>
+      <li>Keep your data confidential, and never use your rates or customer information to the advantage of another client.</li>
+      <li>Tell you plainly when we find nothing. An airtight operation is a valid result.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">06</span> Fees and payment</h2>
+    <table>
+      <thead><tr><th>Item</th><th>Terms</th></tr></thead>
+      <tbody>
+        <tr><td>Currency</td><td>All fees are stated and charged in US dollars</td></tr>
+        <tr><td>Audit</td><td>$1,500, payable in full before work begins</td></tr>
+        <tr><td>Command</td><td>$10,000 per month, billed in advance on the subscription anniversary</td></tr>
+        <tr><td>Processing</td><td>Handled by Stripe; we never hold your card details</td></tr>
+        <tr><td>Taxes</td><td>Fees are exclusive of applicable sales, use and value-added taxes, which are added at checkout</td></tr>
+        <tr><td>Late payment</td><td>Command may be suspended if an invoice is more than 15 days overdue</td></tr>
+        <tr><td>Price changes</td><td>Command pricing is fixed for 12 months from subscription start; any change requires 60 days' notice</td></tr>
+      </tbody>
+    </table>
+    <p>Audit fees are non-refundable once the report is delivered, except under the 5× Pledge. Command fees for a partial month are not pro-rated on cancellation; you retain access through the end of the paid period.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">07</span> What we are not</h2>
+    <p>FleetVault provides financial analysis. <strong>We are not accountants, auditors, lawyers, brokers, or investment advisers, and nothing we deliver is accounting, legal, tax, or investment advice.</strong> Our reports are not financial statements, are not prepared under any assurance standard, and must not be presented as an audit in the accounting sense.</p>
+    <p>Figures published on our site — including the calculator and the 240-truck case study — are estimates drawn from audited per-truck leak rates across sample fleets. They illustrate method and scale. They are not a forecast of your results. Your report is generated from your own data.</p>
+    <p>Decisions about pricing, customers, dispatch, vendors and financing remain yours.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">08</span> Confidentiality</h2>
+    <p>Each party will keep the other's confidential information in confidence and use it only for the engagement. This survives termination by three years. It does not cover information that is public through no fault of the receiving party, independently developed, or required to be disclosed by law.</p>
+    <p>We may describe the engagement in de-identified form — fleet size band, categories found, aggregate percentages — with no name, lane, customer or rate identifiable. We will not use your name or logo as a reference without your written consent.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">09</span> Intellectual property</h2>
+    <p>Your data remains yours. Our methods, models, benchmark datasets, templates and software remain ours. On payment, you receive a perpetual, non-exclusive licence to use your report and its outputs inside your business, including with your lenders, insurers, board and advisers. You may not resell it, publish it, or use it to build a competing service.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">10</span> Liability</h2>
+    <div class="caps">
+      <p>To the maximum extent permitted by law, neither party is liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, lost revenue, lost data, or business interruption, however caused.</p>
+      <p style="margin-bottom:0">Our total aggregate liability arising out of or relating to these terms is limited to the fees you paid us in the 12 months preceding the event giving rise to the claim. Nothing in these terms limits liability for fraud, wilful misconduct, or anything that cannot be limited by law.</p>
+    </div>
+    <p>Services are provided with reasonable skill and care. Beyond that, and beyond the 5× Pledge, they are provided without further warranty of any kind.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">11</span> Term and termination</h2>
+    <p>Either party may terminate for material breach if the breach is not cured within 15 days of written notice. On termination, you pay for services delivered up to that date, we stop billing, and — on your written request — we delete your raw data on the schedule set out in the <a href="/privacy">Privacy Policy</a>.</p>
+    <p>Sections 7 through 10 survive termination.</p>
+  </section>
+
+  <section>
+    <h2><span class="num">12</span> General</h2>
+    <p>These terms are governed by the laws of the Province of Quebec and the federal laws of Canada applicable there, and the courts of the district of Laval have exclusive jurisdiction — without prejudice to any mandatory consumer or local-law rights you have where you operate.</p>
+    <p>If any provision is held unenforceable, the rest stands. Neither party is liable for delay caused by events outside its reasonable control. Neither party may assign these terms without the other's consent, except to a successor of substantially all its business.</p>
+    <p>We may update these terms. Material changes take effect 30 days after we notify active clients by email; continued use after that constitutes acceptance. The version and date at the top of this page always identify the current terms.</p>
+    <p>Questions: <a href="mailto:nico@getfleetvault.com">nico@getfleetvault.com</a> · +1 (514) 632-6426 · 3528 Rue Elsie-Reford, Laval QC H7Y 0B7, Canada.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-brand">Fleet<span>Vault</span></div>
+    <div class="f-tag">Know every mile. Keep every dollar.</div>
+    <div class="f-links">
+      <a href="/">Home</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+    </div>
+    <div class="f-legal">
+      FleetVault provides financial analysis, not accounting, legal, or investment advice.<br>
+      © FleetVault. 3528 Rue Elsie-Reford, Laval QC H7Y 0B7, Canada.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /ceo
+Disallow: /account
+Disallow: /login
+
+Sitemap: https://getfleetvault.com/sitemap.xml

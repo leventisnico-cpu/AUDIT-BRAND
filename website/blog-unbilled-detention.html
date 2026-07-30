@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unbilled detention: the $30,000-a-year line item nobody invoices — The Margin Ledger</title>
+<meta name="description" content="Trucking fleets are contractually owed detention pay they never invoice. The timestamps are already in the ELD. How detention goes unbilled, what it costs a 100-truck fleet, and how to recover it without burning customer relationships.">
+<link rel="icon" href="/favicon.svg">
+  <style>
+  :root{--ink:#0A1B2A;--panel:#0F2A43;--line:rgba(255,255,255,.10);--paper:#E7EEF4;--muted:#8FA3B4;--muted2:#6E8595;--gold:#D6A73F;--gold-soft:rgba(214,167,63,.14);
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:780px;margin:0 auto;padding:0 24px}
+  header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:rgba(10,27,42,.85);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;max-width:1140px;margin:0 auto;padding:0 24px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--paper);letter-spacing:-.01em}
+  .mark{width:30px;height:30px}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{font-size:14.5px;color:var(--muted)}.nav-links a:hover{color:var(--paper);text-decoration:none}
+  .btn-gold{background:var(--gold);color:var(--ink);border-radius:10px;padding:9px 18px;font-weight:700;font-size:14.5px}
+  .btn-gold:hover{text-decoration:none;filter:brightness(1.06)}
+  .eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:12px;color:var(--gold);font-weight:600}
+  h1{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:14px 0 10px}
+  h2{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.01em;margin:44px 0 12px}
+  .meta{font-family:var(--mono);font-size:13px;color:var(--muted2);margin-bottom:34px}
+  article p{margin:0 0 18px;color:#c9d6e0}
+  article strong{color:var(--paper)}
+  .callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:18px 22px;margin:26px 0;color:var(--paper)}
+  .num{font-family:var(--mono);color:var(--gold)}
+  table{width:100%;border-collapse:collapse;margin:22px 0;font-size:15.5px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+  th{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+  .cta-box{background:var(--gold-soft);border:1px solid var(--gold);border-radius:14px;padding:26px 28px;margin:48px 0 30px}
+  .cta-box h3{font-size:22px;font-weight:800;margin-bottom:8px}
+  footer{border-top:1px solid var(--line);margin-top:60px;padding:36px 0 56px;color:var(--muted2);font-size:14px}
+  </style>
+</head>
+<body>
+<header class="nav"><div class="nav-inner"><a class="brand" href="/"><svg class="mark" viewBox="0 0 240 240" fill="none" aria-hidden="true"><path fill-rule="evenodd" fill="#E7EEF4" d="M 16 120 a 104 104 0 1 0 208 0 a 104 104 0 1 0 -208 0 Z M 29 120 a 91 91 0 1 0 182 0 a 91 91 0 1 0 -182 0 Z"/><path fill="#D6A73F" d="M 57 64 L 93 64 L 120 152 L 147 64 L 183 64 L 134.5 213 L 105.5 213 Z"/><circle cx="120" cy="176" r="7.6" fill="#0A1B2A"/><path fill="#0A1B2A" d="M 117 181.5 L 123 181.5 L 125.6 200 L 114.4 200 Z"/></svg> FleetVault</a><nav class="nav-links"><a href="/blog">The Margin Ledger</a><a href="/#leaks">The six leaks</a><a href="/#guarantee">Guarantee</a><a class="btn-gold" href="/pricing">Book an audit</a></nav></div></header>
+<main class="wrap" style="padding-top:56px">
+<span class="eyebrow">The Margin Ledger</span>
+<h1>Unbilled detention: the $30,000-a-year line item nobody invoices</h1>
+<p class="meta">FleetVault &middot; 10 min read</p>
+<article>
+<p>There is a category of money that is different from every other number on a fleet's books: money you are <strong>contractually owed, have already earned, and simply never asked for</strong>. Not disputed. Not written off. Just&hellip; never invoiced. In trucking, the biggest bucket of that money has a name: detention.</p>
+<p>The mechanics are familiar to anyone who has dispatched a truck. Your driver arrives at the dock inside the appointment window. The warehouse is behind. Two free hours come and go. The driver finally rolls out four and a half hours after arrival. Under most contracts and rate confirmations, hours two-plus are billable — typically <span class="num">$40 to $75 an hour</span>. That afternoon your fleet earned somewhere between $100 and $190 in detention.</p>
+<p>Now the money has to survive a relay race. The driver has to log or mention it. Dispatch has to notice and write it down. Someone has to pull arrival and departure timestamps that will hold up. Billing has to add it to the invoice within the customer's claim window — often 24 to 48 hours. The customer has to not dispute it. <strong>Drop the baton at any leg and the money ceases to exist.</strong> No write-off appears anywhere, because you cannot write off an invoice that was never created. The P&amp;L is silent. The leak is perfectly invisible.</p>
+
+<h2>What the industry data says</h2>
+<p>Driver detention is one of the most-studied inefficiencies in US trucking. Surveys and DOT-adjacent research over the years have found drivers experiencing detention on a meaningful share of all stops, with a large fraction of it exceeding the free window — and industry estimates put detention's cost to drivers and carriers in the <strong>billions of dollars per year</strong>. Whatever the precise national figure, the operational reality on the fleets we audit is consistent: <strong>most billable detention events are never invoiced</strong>. Not "some". Most.</p>
+<p>Run the arithmetic on a conservative fleet profile: 100 trucks, each hitting one uninvoiced billable detention event per month — one, which is low — at a $60/hour rate and 1.5 billable hours per event. That is <span class="num">$90 &times; 100 trucks &times; 12 months = $108,000 a year</span> in earned, contractual revenue left at docks. Cut every assumption in half and you are still above <span class="num">$50,000</span>. The $30,000 in this article's title is what we would call the floor for a mid-sized fleet, not the estimate.</p>
+
+<h2>Why fleets don't bill it</h2>
+<p><strong>1. The evidence feels soft.</strong> Billing clerks do not want a fight, and "the driver says he sat four hours" is a losing argument against a shipper's yard log. Except the evidence is not soft anymore — your ELD records arrival and departure to the minute, automatically, for every stop. The proof problem was solved years ago; the workflow just never caught up.</p>
+<p><strong>2. Claim windows expire.</strong> Many shippers require detention claims within 24&ndash;48 hours, and brokers frequently require notice while the truck is still on site. A detention process that runs on end-of-week paperwork is a process designed to miss the window.</p>
+<p><strong>3. Fear of the relationship.</strong> The unspoken one. Nobody wants to nickel-and-dime the shipper that hands you thirty loads a week. That instinct is reasonable — and it is also exactly how a shipper's dock stays slow. Detention billing, done consistently and unemotionally, is not an attack on the relationship; it is a price signal. Shippers fix docks that cost them money. They do not fix docks that are free.</p>
+<p><strong>4. Nobody owns the number.</strong> Detention sits between dispatch, drivers, and billing, which in practice means it belongs to no one. There is no line on the P&amp;L that goes red when it is missed, so no one is ever asked about it in a monthly review.</p>
+
+<h2>The fix is a report, not a reorganization</h2>
+<p>Recovering detention does not require new software or a new hire. It requires joining two datasets the fleet already owns — <strong>ELD dwell records</strong> (arrival/departure per stop) and <strong>rate confirmations / contracts</strong> (free time and hourly rate per customer) — and producing one weekly exception report: every stop where dwell exceeded free time, the customer, the contractual rate, and the dollar amount now billable. From there it is a billing task, not a detective story.</p>
+<div class="callout"><p style="margin:0">The uncomfortable and liberating fact about detention: <strong>the money is sitting in data you already own.</strong> Every minute is already timestamped in the ELD. The only question is whether anyone joins the two files and sends the invoice inside the window.</p></div>
+<p>Consistency matters more than aggression. A fleet that bills detention every single time it is owed — politely, with timestamps attached, inside the claim window — trains its customers within a quarter. Disputes drop because the evidence is mechanical. Dwell times improve at the worst docks because they now show up on someone's cost report. And a five-figure line item quietly returns to the revenue side of your books, where it always belonged.</p>
+
+<h2>How to know your real number</h2>
+<p>Ninety days of ELD dwell data, your rate confirmations, and an afternoon of matching produces the answer for your specific fleet: how many billable events occurred, how many were invoiced, and the dollar gap. That gap is not hypothetical margin — it is <strong>earned revenue with a contractual basis and machine-recorded proof</strong>, which makes it the fastest-recovering of the six margin leaks we audit. (For the full tour of all six, read <a href="/blog/six-margin-leaks">What a fleet P&amp;L can't show you: the six margin leaks, quantified</a>.)</p>
+<div class="cta-box"><h3>Want your detention number, in writing?</h3><p style="margin:0 0 14px;color:#c9d6e0">The Margin Leak Audit quantifies unbilled detention — plus the other five leaks — from 90 days of your own data. Flat \$1,500. If we do not identify at least 5&times; the fee in recoverable margin, you do not pay.</p><a class="btn-gold" href="/pricing">Book a margin audit &rarr;</a> &nbsp; <span style="color:var(--muted);font-size:14.5px">or call Nico direct: 514-632-6426</span></div>
+</article>
+</main>
+<footer><div class="wrap"><p>FleetVault provides financial analysis, not accounting, legal, or investment advice. &copy; FleetVault &middot; getfleetvault.com &middot; 514-632-6426</p></div></footer>
+</body></html>

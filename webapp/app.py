@@ -254,6 +254,31 @@ def robots_txt() -> FileResponse:
     return FileResponse(os.path.join(WEBSITE_DIR, "robots.txt"), media_type="text/plain")
 
 
+@app.get("/sitemap.xml", include_in_schema=False)
+def sitemap_xml() -> FileResponse:
+    return FileResponse(os.path.join(WEBSITE_DIR, "sitemap.xml"), media_type="application/xml")
+
+
+@app.get("/blog", include_in_schema=False)
+@app.get("/blog.html", include_in_schema=False)
+def blog_index() -> FileResponse:
+    return FileResponse(os.path.join(WEBSITE_DIR, "blog.html"), media_type="text/html")
+
+
+_BLOG_POSTS = {
+    "six-margin-leaks": "blog-six-margin-leaks.html",
+    "unbilled-detention": "blog-unbilled-detention.html",
+}
+
+
+@app.get("/blog/{slug}", include_in_schema=False)
+def blog_post(slug: str) -> FileResponse:
+    filename = _BLOG_POSTS.get(slug.removesuffix(".html"))
+    if not filename:
+        raise HTTPException(status_code=404, detail="Post not found")
+    return FileResponse(os.path.join(WEBSITE_DIR, filename), media_type="text/html")
+
+
 @app.get("/favicon.svg", include_in_schema=False)
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon() -> FileResponse:

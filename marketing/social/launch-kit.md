@@ -24,9 +24,9 @@ every claim backed by a traceable number. Swap `{site}` for your live URL.
 ## Launch posts (LinkedIn)
 
 **Post 1 — the flag plant**
-> A 240-truck fleet let us read 90 days of their data: settlements, fuel card, factoring, ELD.
+> We ran a 240-truck reference fleet through our audit engine — 90 days of settlements, fuel card, factoring, ELD.
 >
-> We found $128,670/month walking out the door.
+> The engine found $128,670/month walking out the door.
 >
 > Not fraud. Not waste anyone could see. Six quiet leaks:
 > • $43,056 — lanes priced under market
@@ -72,7 +72,7 @@ every claim backed by a traceable number. Swap `{site}` for your live URL.
 
 ## X posts
 
-1. > A 240-truck fleet. 90 days of data. $128,670/mo found. The biggest leak? Lanes priced under market — freight they were already hauling, billed $0.08/mi short. Your P&L will never show you that. {site}
+1. > Our 240-truck reference model: 90 days of data, $128,670/mo found by the engine. Biggest leak? Lanes priced under market — billed $0.08/mi short. Run your own data free: {site}/audit
 2. > Your ELD knows your driver sat 4 hours. Your settlement doesn't. That gap is ~$16k/mo at enterprise scale.
 3. > Deadhead isn't just a cost. Every empty mile is a truck driving past freight. Monetize the top corridors and it's worth ~$27k/mo on a 240-truck operation.
 4. > New: the FleetVault 5× Pledge. Audit doesn't find 5× the subscription? It's free until it does. Traceable math or it doesn't count. {site}

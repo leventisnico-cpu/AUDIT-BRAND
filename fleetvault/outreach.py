@@ -3,12 +3,12 @@
 Every email is a *skeleton customized to the freight firm it's sent to*: the
 firm's name, the officer's first name, its city/state, and — the part that does
 the selling — a leak estimate and ROI multiple computed from ITS OWN fleet size
-(power units from the FMCSA census), using the same $/truck/mo rate the audited
-sample fleets exhibit.
+(power units from the FMCSA census), using the same modeled $/truck/mo rate as our
+published reference engine.
 
 Three touches, spaced for a professional cadence:
     T+0   the number      — "your fleet's size implies ~$X/mo leaking"
-    T+4d  the proof       — the 240-truck audit, category by category
+    T+4d  the proof       — run your own data through the free engine at /audit
     T+9d  the close       — short breakup note, easy yes/no
 Every touch is scheduled for 9:00 AM in the FIRM's own timezone (derived from
 its state), so a Dallas fleet and a Sacramento fleet each see the email at 9 AM
@@ -161,23 +161,16 @@ Worth 15 minutes to see what {company}'s number is?
 
 {{signature}}"""
 
-    t2_subject = f"What a 240-truck audit found: {_money(128670)}/mo, line by line"
+    t2_subject = f"Run {company}'s numbers yourself — free, ten minutes"
     t2_body = f"""Hi {first},
 
-Following up with the receipts. A recent FleetVault audit of a 240-truck operation — 16,098 loads, 90 days of data — surfaced $128,670/month of recoverable margin:
+I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at {site_url}/audit — no signup, no card, no sales call.
 
-  - Under-market pricing (4 lanes billed below market)  $43,056/mo
-  - Unmonetized deadhead (backhaul pairing)             $27,698/mo
-  - Below-breakeven lanes (2 lanes)                     $24,134/mo
-  - Unbilled detention                                  $16,190/mo
-  - Factoring fee drift                                 $13,584/mo
-  - Fuel leakage & high-burn units                      $4,008/mo
+You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-That's 12.9x the cost of the monitoring that keeps it fixed. Scaled to {company}'s {trucks} trucks, the same per-truck rates put your number near {_money(est)}/mo.
+If the number comes back small, you've confirmed {company} runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the {_money(est)}/mo that fleets your size typically leak, the full audit is {_money(AUDIT_PRICE)} flat, credited to month one if you continue.
 
-The audit is {_money(AUDIT_PRICE)} flat, credited to month one if you continue. If we find less than expected, you'll know your operation is tighter than most — worth knowing too.
-
-Can I send over the two-page sample report?
+Worth ten minutes with your own data?
 
 {{signature}}"""
 

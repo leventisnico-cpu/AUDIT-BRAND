@@ -22,8 +22,9 @@ DEFAULT_SITE = "https://fleetvault.example"
 
 LINKEDIN_POSTS = [
     ("the flag plant",
-     "A 240-truck fleet let us read 90 days of their data: settlements, fuel card, "
-     "factoring, ELD.\n\nWe found $128,670/month walking out the door.\n\n"
+     "We ran a 240-truck reference fleet through our audit engine — 90 days of "
+     "settlements, fuel card, factoring, ELD. 16,098 loads.\n\nThe engine found "
+     "$128,670/month walking out the door.\n\n"
      "Not fraud. Not waste anyone could see. Six quiet leaks:\n"
      "• $43,056 — lanes priced under market\n"
      "• $27,698 — empty miles nobody monetized\n"
@@ -32,8 +33,9 @@ LINKEDIN_POSTS = [
      "• $13,584 — factoring fees drifted above market\n"
      "• $4,008 — fuel bought off-network + two hot-burning trucks\n\n"
      "None of it shows on a standard P&L. All of it is fixable.\n\n"
-     "That's why we built FleetVault: a $1,500 flat audit that finds your number, "
-     "line by line, with every figure traceable to a formula. {site}"),
+     "That's the published reference model — assumptions open, every figure "
+     "traceable to its formula. Your fleet's real number takes ten minutes to "
+     "get: the engine is free to run on your own data at {site}/audit."),
     ("the contrarian take",
      "Unpopular opinion: most fleets don't have a revenue problem. They have a "
      "leak problem.\n\nThe owner watches the loadboard. The CFO watches the P&L. "
@@ -46,7 +48,7 @@ LINKEDIN_POSTS = [
     ("the detention story",
      "Your driver sat at a dock for 4 hours last Tuesday. Your ELD knows. Your "
      "settlement doesn't.\n\nWe cross-referenced ELD dwell against settlements "
-     "for one fleet: 119 loads over the free window with zero detention billed. "
+     "in our reference model: 119 loads over the free window with zero detention billed. "
      "~$3,100/month, earned and never invoiced — because no one connects dispatch "
      "data to billing data.\n\nThat's a process fix, not a negotiation. It pays "
      "for itself the first week."),
@@ -55,8 +57,8 @@ LINKEDIN_POSTS = [
      "If your Margin Leak Audit doesn't identify at least 5× your Command "
      "subscription in recoverable margin, Command is free until it does.\n\n"
      "We can make that promise because the math is traceable — every dollar we "
-     "claim, you can reconstruct by hand from your own data. Our last enterprise "
-     "audit came back at 12.9×. {site}"),
+     "claim, you can reconstruct by hand from your own data. Our 240-truck "
+     "reference model returns 12.9×. {site}"),
     ("how it works",
      "How a Margin Leak Audit works, in 3 steps:\n"
      "1️⃣ You send 4 exports you already pull: settlements, fuel card, "
@@ -70,9 +72,9 @@ LINKEDIN_POSTS = [
 
 X_POSTS = [
     ("the 240-truck number",
-     "A 240-truck fleet. 90 days of data. $128,670/mo found. The biggest leak? "
-     "Lanes priced under market — freight they were already hauling, billed "
-     "$0.08/mi short. Your P&L will never show you that. {site}"),
+     "Our 240-truck reference model: 90 days of data, $128,670/mo found by the "
+     "engine. Biggest leak? Lanes priced under market — freight already hauled, "
+     "billed $0.08/mi short. Run your own data free: {site}/audit"),
     ("the ELD gap",
      "Your ELD knows your driver sat 4 hours. Your settlement doesn't. That gap "
      "is ~$16k/mo at enterprise scale."),

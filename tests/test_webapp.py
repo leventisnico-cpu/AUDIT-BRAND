@@ -18,8 +18,12 @@ def test_root_serves_marketing_site():
     assert r.status_code == 200
     assert "Margin Leak Audit" in r.text            # marketing hero
     assert "Know every mile" in r.text
-    # the funnel CTA points at real checkout, not a mailto
-    assert 'href="/pricing"' in r.text and "mailto:" not in r.text
+    # the funnel CTAs point at the free tool and real checkout, not a mailto
+    assert 'href="/audit"' in r.text and 'href="/pricing"' in r.text
+    assert 'class="btn btn-gold" href="mailto:' not in r.text
+    # honesty guardrail: the reference model is never presented as a real client audit
+    assert "real FleetVault audit" not in r.text
+    assert "reference model" in r.text
 
 
 def test_legal_served_on_portal():

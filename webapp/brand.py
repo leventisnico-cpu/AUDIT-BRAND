@@ -122,9 +122,10 @@ def page(title: str, body: str) -> str:
   <a class="brand" href="/">{_MARK} FleetVault</a>
   <span style="display:flex;gap:14px;align-items:center">
     <a href="/ceo" style="color:var(--muted);font-size:14px">Command Deck</a>
+    <a href="/audit" style="color:var(--muted);font-size:14px">Run an audit</a>
     <a href="/pricing" style="color:var(--muted);font-size:14px">Pricing</a>
     <a href="/account" style="color:var(--muted);font-size:14px">Account</a>
-    <a class="btn btn-ghost" href="/audit">New audit</a>
+    <a class="btn btn-gold" href="/estimate">Free 60-sec estimate</a>
   </span>
 </div></header>
 <main><div class="wrap">

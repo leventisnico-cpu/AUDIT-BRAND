@@ -295,6 +295,67 @@ def index() -> str:
     return page("FleetVault — run a Margin Leak Audit", _form_body())
 
 
+# --- top of funnel: 60-second estimate -> captured lead ----------------------
+# /audit needs four CSV exports. A cold visitor from an ad will never do that on
+# a first touch, which is why paid traffic converted at zero. /estimate asks for
+# four numbers an owner knows from memory, shows the number immediately, and
+# only then asks for an email. This is the page ads point at.
+
+def _leads():
+    from fleetvault.leadgen import LeadStore
+    return LeadStore()
+
+
+@app.get("/estimate", response_class=HTMLResponse)
+def estimate_form() -> str:
+    return page("What is your fleet leaking? — 60-second estimate", _estimate_body())
+
+
+@app.post("/estimate", response_class=HTMLResponse)
+def estimate_run(trucks: int = Form(...),
+                 detention_hrs: float = Form(1.5),
+                 pct_billed: float = Form(30.0),
+                 rate_per_mile: float = Form(2.10)) -> HTMLResponse:
+    from fleetvault.leadgen import estimate as run_estimate
+    try:
+        est = run_estimate(trucks, detention_hrs, pct_billed, rate_per_mile)
+    except (ValueError, TypeError):
+        return HTMLResponse(page("Estimate", _estimate_body(
+            error="Enter a truck count and we'll do the rest.")), status_code=400)
+    return HTMLResponse(page(
+        f"Your fleet is leaking about {money(est['total_monthly'])} a month",
+        _estimate_result_body(est)))
+
+
+@app.post("/lead", response_class=HTMLResponse)
+def capture_lead(email: str = Form(...),
+                 name: str = Form(""),
+                 company: str = Form(""),
+                 phone: str = Form(""),
+                 trucks: int = Form(0),
+                 detention_hrs: float = Form(1.5),
+                 pct_billed: float = Form(30.0),
+                 rate_per_mile: float = Form(2.10)) -> HTMLResponse:
+    from fleetvault.leadgen import estimate as run_estimate, valid_email
+    if not valid_email(email):
+        est = run_estimate(trucks or 1, detention_hrs, pct_billed, rate_per_mile)
+        return HTMLResponse(page("Estimate", _estimate_result_body(
+            est, error="That email doesn't look right — check it and try again.")),
+            status_code=400)
+    est = run_estimate(trucks or 1, detention_hrs, pct_billed, rate_per_mile)
+    try:
+        _leads().add(email, name=name, company=company, phone=phone, est=est,
+                     source="estimate")
+    except Exception:  # never lose the visitor to a storage error
+        pass
+    return HTMLResponse(page("Thanks — check your inbox", _lead_thanks_body(est, company)))
+
+
+@app.get("/leads", response_class=HTMLResponse)
+def leads_dashboard(_: bool = Depends(require_admin)) -> str:
+    return page("Leads", _leads_body(_leads()))
+
+
 @app.post("/sample", response_class=HTMLResponse)
 def run_sample() -> HTMLResponse:
     from sample_data.generator import generate_sample_data
@@ -544,6 +605,178 @@ def _form_body() -> str:
     <div class="grid2">{fields}</div>
     <button class="btn btn-gold" type="submit" style="margin-top:8px">Run the audit →</button>
   </form>
+</div>"""
+
+
+def _estimate_body(error: str = "") -> str:
+    from fleetvault.leadgen import (DEFAULT_BILLED_PCT, DEFAULT_DETENTION_HRS,
+                                    DEFAULT_RATE_PER_MILE)
+    err = f"<div class='err'>{esc(error)}</div>" if error else ""
+    return f"""
+<div class="card">
+  <span class="eyebrow">60-second estimate · no upload, no login</span>
+  <h1>What is your fleet leaking every month?</h1>
+  <p class="lead">Four numbers you already know. No TMS export, no call, no credit card.
+    You'll see the number on the next screen.</p>
+  {err}
+  <form method="post" action="/estimate" style="margin-top:22px">
+    <label class="field"><span class="lab">How many trucks do you run?</span>
+      <input type="number" name="trucks" min="1" max="10000" placeholder="140" required
+             autofocus></label>
+    <div class="grid2">
+      <label class="field"><span class="lab">Detention hours per truck per week,
+        past the free window</span>
+        <input type="number" step="0.5" min="0" max="40" name="detention_hrs"
+               value="{DEFAULT_DETENTION_HRS}"></label>
+      <label class="field"><span class="lab">% of those hours you actually invoice</span>
+        <input type="number" step="5" min="0" max="100" name="pct_billed"
+               value="{DEFAULT_BILLED_PCT:g}"></label>
+    </div>
+    <label class="field"><span class="lab">Average linehaul revenue per mile</span>
+      <input type="number" step="0.05" min="0.5" max="12" name="rate_per_mile"
+             value="{DEFAULT_RATE_PER_MILE}"></label>
+    <button class="btn btn-gold" type="submit" style="margin-top:10px">
+      Show me the number →</button>
+    <p class="hint" style="margin-top:12px">Not sure on the middle two? Leave the defaults —
+      they're the dry-van averages. You can change them on the results page.</p>
+  </form>
+</div>
+
+<div class="card">
+  <h2 style="font-size:20px">Why this isn't a guess</h2>
+  <p class="hint">Every line on the result page shows its own arithmetic — truck count,
+    hours, rate, percentage — so you can check it on paper before you believe it.
+    It's a model, not a measurement of your books. The only way to get your real number
+    is <a href="/audit">the audit</a>, which reads your actual exports.</p>
+</div>"""
+
+
+def _hidden_inputs(est: dict) -> str:
+    return (f"<input type='hidden' name='trucks' value='{est['trucks']}'>"
+            f"<input type='hidden' name='detention_hrs' "
+            f"value='{est['detention_hrs_per_truck_week']}'>"
+            f"<input type='hidden' name='pct_billed' "
+            f"value='{est['pct_detention_billed']}'>"
+            f"<input type='hidden' name='rate_per_mile' value='{est['rate_per_mile']}'>")
+
+
+def _estimate_result_body(est: dict, error: str = "") -> str:
+    cats = "".join(
+        f"""<div class="cat"><span>{esc(c['label'])}<br>
+        <span class="hint">{esc(c['how'])}</span></span>
+        <span class="amt">{money(c['monthly'])}</span></div>"""
+        for c in est["categories"])
+    err = f"<div class='err'>{esc(error)}</div>" if error else ""
+    pledge = ""
+    if est["pledge_eligible"]:
+        pledge = f"""
+  <div class="warn" style="border-color:var(--gold)">At this size the audit carries the
+    <b>5× Pledge</b> — if we don't identify at least 5× the ${est['audit_fee']:,.0f} fee in
+    recoverable margin, you don't pay.</div>"""
+    return f"""
+<div class="card">
+  <span class="eyebrow">Estimated recoverable margin · {est['trucks']:,} trucks</span>
+  <div class="readout">{money(est['total_monthly'])}</div>
+  <div class="muted">per month · <span class="mono">{money(est['total_annual'])}</span> a year ·
+    <span class="mono">{money(est['per_truck_monthly'])}</span> per truck per month</div>
+  <div class="cats">{cats}</div>
+  <div class="warn">This is a <b>model, not a measurement</b>. It's built from fleet averages and
+    the four numbers you entered — we have not seen a single row of your data. Treat it as a
+    reason to look, not as a finding.</div>
+  {pledge}
+</div>
+
+<div class="card">
+  <span class="eyebrow">Get the breakdown</span>
+  <h2 style="font-size:23px">Where do we send it?</h2>
+  <p class="lead">We'll email you this breakdown as a one-page PDF, plus the CSV template that
+    turns this estimate into your real number. No sequence, no drip. One email.</p>
+  {err}
+  <form method="post" action="/lead" style="margin-top:18px">
+    {_hidden_inputs(est)}
+    <div class="grid2">
+      <label class="field"><span class="lab">Your name</span>
+        <input type="text" name="name" placeholder="Sam Whitfield"></label>
+      <label class="field"><span class="lab">Company</span>
+        <input type="text" name="company" placeholder="Whitfield Carriers"></label>
+    </div>
+    <div class="grid2">
+      <label class="field"><span class="lab">Work email</span>
+        <input type="email" name="email" placeholder="you@yourfleet.com" required></label>
+      <label class="field"><span class="lab">Phone (optional)</span>
+        <input type="text" name="phone" placeholder="(555) 555-0123"></label>
+    </div>
+    <button class="btn btn-gold" type="submit" style="margin-top:8px">
+      Send me the breakdown →</button>
+  </form>
+</div>
+
+<div class="card" style="text-align:center">
+  <p class="lead" style="margin:0 auto">Want the real number instead of the model?
+    The audit reads your own exports.</p>
+  <a class="btn btn-ghost" href="/audit" style="margin-top:16px">Run the audit on my data</a>
+  <a class="btn btn-ghost" href="/estimate" style="margin-top:16px">Change my numbers</a>
+</div>"""
+
+
+def _lead_thanks_body(est: dict, company: str = "") -> str:
+    who = f" for {esc(company)}" if company else ""
+    return f"""
+<div class="card">
+  <span class="eyebrow">You're on the list</span>
+  <h1>Breakdown is on its way{who}.</h1>
+  <p class="lead">You'll get the one-page PDF and the CSV template shortly. If it hasn't landed
+    in ten minutes, check spam and then reply to us directly at
+    <a href="mailto:nico@getfleetvault.com">nico@getfleetvault.com</a>.</p>
+  <div class="cats">
+    <div class="cat"><span>Your estimate<br><span class="hint">model, not a measurement</span></span>
+      <span class="amt">{money(est['total_monthly'])}/mo</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="font-size:21px">If you'd rather skip ahead</h2>
+  <p class="lead">The estimate uses averages. The audit uses your data — 90 days of exports,
+    a real number, and a line-by-line trail you can reconstruct by hand.</p>
+  <a class="btn btn-gold" href="/audit" style="margin-top:8px">Run the audit →</a>
+  <a class="btn btn-ghost" href="/pricing" style="margin-top:8px">See pricing</a>
+</div>"""
+
+
+def _leads_body(store) -> str:
+    rows = store.all_leads(limit=500)
+    k = store.counts()
+    import datetime as _dt
+    trs = ""
+    for r in rows:
+        when = _dt.datetime.fromtimestamp(r["created_at"]).strftime("%Y-%m-%d %H:%M")
+        star = " ★" if r["pledge_eligible"] else ""
+        trs += (f"<tr><td class='mono'>{esc(when)}</td>"
+                f"<td>{esc(r['name'] or '—')}{star}</td>"
+                f"<td>{esc(r['company'] or '—')}</td>"
+                f"<td class='mono'>{esc(r['email'])}</td>"
+                f"<td class='mono'>{esc(r['phone'] or '—')}</td>"
+                f"<td class='mono'>{r['trucks'] or '—'}</td>"
+                f"<td class='mono'>{money(r['est_monthly'])}</td></tr>")
+    if not trs:
+        trs = ("<tr><td colspan='7' class='hint'>No leads yet. Send traffic to "
+               "<b>/estimate</b> — that's the capture page.</td></tr>")
+    return f"""
+<div class="card">
+  <span class="eyebrow">Lead capture</span>
+  <h1>{k['total']:,} leads · {k['last_24h']:,} in the last 24h</h1>
+  <p class="lead">{k['qualified']:,} are at or above the 5× Pledge floor.
+    Combined estimated leak across all leads:
+    <span class="mono">{money(k['est_pipeline_monthly'])}</span>/month.</p>
+</div>
+<div class="card">
+  <div class="tscroll"><table>
+    <thead><tr><th>When</th><th>Name</th><th>Company</th><th>Email</th><th>Phone</th>
+      <th>Trucks</th><th>Est/mo</th></tr></thead>
+    <tbody>{trs}</tbody>
+  </table></div>
+  <p class="hint" style="margin-top:14px">★ = qualifies for the 5× Pledge.
+    Call the starred rows first.</p>
 </div>"""
 
 

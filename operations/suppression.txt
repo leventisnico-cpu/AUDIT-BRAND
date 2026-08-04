@@ -1,0 +1,28 @@
+# FleetVault sender — suppression list (do-not-contact).
+#
+# Read by fleetvault.sender.load_suppression() on every run. Any address here is
+# skipped for ALL remaining touches in the sequence; the firm is never retried.
+#
+# Format: one entry per line.
+#   * a full email address  -> suppresses that mailbox
+#   * a bare domain         -> suppresses every mailbox at that domain
+#   * lines starting with # are comments, blank lines are ignored
+#   * matching is case-insensitive (entries are lowercased on load)
+#
+# ADD AN ENTRY THE MOMENT a firm replies, opts out, or hard-bounces. The sender
+# is reply-aware only through this file — it does not read the inbox. Leaving a
+# replied/bounced address here-uncovered means we keep emailing someone who
+# already answered, which is the fastest way to burn a new sending domain.
+#
+# Keep this file committed. It is the only durable record of who we must not
+# contact; regenerating outreach_sequences.csv does not preserve that state.
+
+# --- Hard bounces, confirmed 2026-08-01 (see fleetvault-brand/outreach-diagnosis-2026-08-01.md)
+# Blue & Grey Transport — permanent failure, "Address not found"
+selphw@patriot-logistics.com
+# F.T. Silfies — delayed 47h -> 21h -> permanent failure, recipient server rejected
+kellie.heffley@silfies.com
+
+# --- Internal / never-send
+# Our own deployment smoke-test mailbox; must never receive campaign mail.
+deploy-test@getfleetvault.com

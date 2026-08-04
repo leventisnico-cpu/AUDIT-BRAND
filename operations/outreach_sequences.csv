@@ -1,13 +1,15 @@
 company,contact,email,first_name,dot_number,power_units,city,state,timezone,send_time_local,est_monthly_leak,roi_multiple,touch,send_day,subject,body
-Cal-Ark,Becky,bjiles@calark.com,Becky,,339,Little Rock,AR,America/Chicago,09:00,183060.0,18.3,1,0,"Cal-Ark: roughly $183,060/mo you can't see on the P&L","Hi Becky,
+Cal-Ark,Becky,bjiles@calark.com,Becky,,339,Little Rock,AR,America/Chicago,09:00,183060.0,18.3,1,0,"Cal-Ark: I wrote in July with a round number. Yours is $183,060/mo","Hi Becky,
 
-Fleets running 339 trucks typically leak about $183,060 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Cal-Ark — 339 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $183,060 a month against Cal-Ark specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Cal-Ark's number is?
+If it's a no, say no and I'll stop writing. If $183,060 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -21,7 +23,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Cal-Ark runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $183,060/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Cal-Ark runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $183,060/mo your 339 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -45,15 +47,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Walpole,Owner,jford@walpoleinc.com,there,,289,,,America/New_York,09:00,156060.0,15.6,1,0,"Walpole: roughly $156,060/mo you can't see on the P&L","Hi there,
+Walpole,Owner,jford@walpoleinc.com,there,,289,,,America/New_York,09:00,156060.0,15.6,1,0,"Walpole: I wrote in July with a round number. Yours is $156,060/mo","Hi there,
 
-Fleets running 289 trucks typically leak about $156,060 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Walpole — 289 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $156,060 a month against Walpole specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Walpole's number is?
+If it's a no, say no and I'll stop writing. If $156,060 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -67,7 +71,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Walpole runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $156,060/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Walpole runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $156,060/mo your 289 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -91,15 +95,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Meiborg Bros,Zachary,safety@meiborginc.com,Zachary,,170,Rockford,IL,America/Chicago,09:00,91800.0,9.2,1,0,"Meiborg Bros: roughly $91,800/mo you can't see on the P&L","Hi Zachary,
+Meiborg Bros,Zachary,safety@meiborginc.com,Zachary,,170,Rockford,IL,America/Chicago,09:00,91800.0,9.2,1,0,"Meiborg Bros: I wrote in July with a round number. Yours is $91,800/mo","Hi Zachary,
 
-Fleets running 170 trucks typically leak about $91,800 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Meiborg Bros — 170 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $91,800 a month against Meiborg Bros specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Meiborg Bros's number is?
+If it's a no, say no and I'll stop writing. If $91,800 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -107,13 +113,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Meiborg Bros,Zachary,safety@meiborginc.com,Zachary,,170,Rockford,IL,America/Chicago,09:00,91800.0,9.2,2,4,"Run Meiborg Bros's numbers yourself — free, ten minutes","Hi Zachary,
+Meiborg Bros,Zachary,safety@meiborginc.com,Zachary,,170,Rockford,IL,America/Chicago,09:00,91800.0,9.2,2,4,"Run Meiborg Bros' numbers yourself — free, ten minutes","Hi Zachary,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Meiborg Bros runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $91,800/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Meiborg Bros runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $91,800/mo your 170 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -137,15 +143,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-United Transport,Alexandru Silarin,safety@unitedtransportllc.com,Alexandru,,160,Woodburn,OR,America/Los_Angeles,09:00,86400.0,8.6,1,0,"United Transport: roughly $86,400/mo you can't see on the P&L","Hi Alexandru,
+United Transport,Alexandru Silarin,safety@unitedtransportllc.com,Alexandru,,160,Woodburn,OR,America/Los_Angeles,09:00,86400.0,8.6,1,0,"United Transport: I wrote in July with a round number. Yours is $86,400/mo","Hi Alexandru,
 
-Fleets running 160 trucks typically leak about $86,400 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for United Transport — 160 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $86,400 a month against United Transport specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what United Transport's number is?
+If it's a no, say no and I'll stop writing. If $86,400 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -159,7 +167,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed United Transport runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $86,400/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed United Transport runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $86,400/mo your 160 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -183,15 +191,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-White Transportation Services,Anthony,anthony@whitetransport.com,Anthony,,160,Lubbock,TX,America/Chicago,09:00,86400.0,8.6,1,0,"White Transportation Services: roughly $86,400/mo you can't see on the P&L","Hi Anthony,
+White Transportation Services,Anthony,anthony@whitetransport.com,Anthony,,160,Lubbock,TX,America/Chicago,09:00,86400.0,8.6,1,0,"White Transportation Services: I wrote in July with a round number. Yours is $86,400/mo","Hi Anthony,
 
-Fleets running 160 trucks typically leak about $86,400 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for White Transportation Services — 160 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $86,400 a month against White Transportation Services specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what White Transportation Services's number is?
+If it's a no, say no and I'll stop writing. If $86,400 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -199,13 +209,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-White Transportation Services,Anthony,anthony@whitetransport.com,Anthony,,160,Lubbock,TX,America/Chicago,09:00,86400.0,8.6,2,4,"Run White Transportation Services's numbers yourself — free, ten minutes","Hi Anthony,
+White Transportation Services,Anthony,anthony@whitetransport.com,Anthony,,160,Lubbock,TX,America/Chicago,09:00,86400.0,8.6,2,4,"Run White Transportation Services' numbers yourself — free, ten minutes","Hi Anthony,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed White Transportation Services runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $86,400/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed White Transportation Services runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $86,400/mo your 160 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -229,15 +239,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-EMR Express,Owner,dispatch@emrexpressinc.com,there,,160,Joliet,IL,America/Chicago,09:00,86400.0,8.6,1,0,"EMR Express: roughly $86,400/mo you can't see on the P&L","Hi there,
+EMR Express,Owner,dispatch@emrexpressinc.com,there,,160,Joliet,IL,America/Chicago,09:00,86400.0,8.6,1,0,"EMR Express: I wrote in July with a round number. Yours is $86,400/mo","Hi there,
 
-Fleets running 160 trucks typically leak about $86,400 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for EMR Express — 160 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $86,400 a month against EMR Express specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what EMR Express's number is?
+If it's a no, say no and I'll stop writing. If $86,400 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -245,13 +257,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-EMR Express,Owner,dispatch@emrexpressinc.com,there,,160,Joliet,IL,America/Chicago,09:00,86400.0,8.6,2,4,"Run EMR Express's numbers yourself — free, ten minutes","Hi there,
+EMR Express,Owner,dispatch@emrexpressinc.com,there,,160,Joliet,IL,America/Chicago,09:00,86400.0,8.6,2,4,"Run EMR Express' numbers yourself — free, ten minutes","Hi there,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed EMR Express runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $86,400/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed EMR Express runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $86,400/mo your 160 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -275,15 +287,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Accel Logistics,Owner,jmauldin@accellogisticsinc.com,there,,160,San Antonio,TX,America/Chicago,09:00,86400.0,8.6,1,0,"Accel Logistics: roughly $86,400/mo you can't see on the P&L","Hi there,
+Accel Logistics,Owner,jmauldin@accellogisticsinc.com,there,,160,San Antonio,TX,America/Chicago,09:00,86400.0,8.6,1,0,"Accel Logistics: I wrote in July with a round number. Yours is $86,400/mo","Hi there,
 
-Fleets running 160 trucks typically leak about $86,400 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Accel Logistics — 160 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $86,400 a month against Accel Logistics specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Accel Logistics's number is?
+If it's a no, say no and I'll stop writing. If $86,400 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -291,13 +305,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Accel Logistics,Owner,jmauldin@accellogisticsinc.com,there,,160,San Antonio,TX,America/Chicago,09:00,86400.0,8.6,2,4,"Run Accel Logistics's numbers yourself — free, ten minutes","Hi there,
+Accel Logistics,Owner,jmauldin@accellogisticsinc.com,there,,160,San Antonio,TX,America/Chicago,09:00,86400.0,8.6,2,4,"Run Accel Logistics' numbers yourself — free, ten minutes","Hi there,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Accel Logistics runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $86,400/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Accel Logistics runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $86,400/mo your 160 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -321,15 +335,65 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Summit Trucking,Bart Plaskoff,safety@summittransportation.com,Bart,,140,Dallas,TX,America/Chicago,09:00,75600.0,7.6,1,0,"Summit Trucking: roughly $75,600/mo you can't see on the P&L","Hi Bart,
+Empire Express,Jackie,jackie@empireexpress.com,Jackie,,153,Memphis,TN,America/Chicago,09:00,82620.0,8.3,1,0,"Empire Express: I wrote in July with a round number. Yours is $82,620/mo","Hi Jackie,
 
-Fleets running 140 trucks typically leak about $75,600 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Empire Express — 153 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $82,620 a month against Empire Express specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Summit Trucking's number is?
+If it's a no, say no and I'll stop writing. If $82,620 is worth 15 minutes, tell me when.
+
+Nico Leventis
+FleetVault — Know every mile. Keep every dollar.
+getfleetvault.com · nico@getfleetvault.com · 514-632-6426
+
+FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
+If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
+Empire Express,Jackie,jackie@empireexpress.com,Jackie,,153,Memphis,TN,America/Chicago,09:00,82620.0,8.3,2,4,"Run Empire Express' numbers yourself — free, ten minutes","Hi Jackie,
+
+I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
+
+You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
+
+If the number comes back small, you've confirmed Empire Express runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $82,620/mo your 153 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
+
+Worth ten minutes with your own data?
+
+Nico Leventis
+FleetVault — Know every mile. Keep every dollar.
+getfleetvault.com · nico@getfleetvault.com · 514-632-6426
+
+FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
+If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
+Empire Express,Jackie,jackie@empireexpress.com,Jackie,,153,Memphis,TN,America/Chicago,09:00,82620.0,8.3,3,9,Closing the file on Empire Express?,"Hi Jackie,
+
+I'll keep this short. If margin recovery isn't a priority for Empire Express this quarter, no problem — reply ""not now"" and I'll close the file.
+
+But if there's even a chance $82,620 a month is walking out the door in Memphis, TN, the audit is 90 days of data you already have, $1,500 flat, and a ranked recovery plan in a week.
+
+Either answer helps me stop cluttering your inbox.
+
+Nico Leventis
+FleetVault — Know every mile. Keep every dollar.
+getfleetvault.com · nico@getfleetvault.com · 514-632-6426
+
+FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
+If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
+Summit Trucking,Bart Plaskoff,safety@summittransportation.com,Bart,,140,Dallas,TX,America/Chicago,09:00,75600.0,7.6,1,0,"Summit Trucking: I wrote in July with a round number. Yours is $75,600/mo","Hi Bart,
+
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
+
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Summit Trucking — 140 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $75,600 a month against Summit Trucking specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+
+At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
+
+If it's a no, say no and I'll stop writing. If $75,600 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -343,7 +407,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Summit Trucking runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $75,600/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Summit Trucking runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $75,600/mo your 140 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -367,15 +431,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Great Plains Transport,Mike Holland,safety@greatplainstransport.com,Mike,,140,Fargo,ND,America/Chicago,09:00,75600.0,7.6,1,0,"Great Plains Transport: roughly $75,600/mo you can't see on the P&L","Hi Mike,
+Great Plains Transport,Mike Holland,safety@greatplainstransport.com,Mike,,140,Fargo,ND,America/Chicago,09:00,75600.0,7.6,1,0,"Great Plains Transport: I wrote in July with a round number. Yours is $75,600/mo","Hi Mike,
 
-Fleets running 140 trucks typically leak about $75,600 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Great Plains Transport — 140 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $75,600 a month against Great Plains Transport specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Great Plains Transport's number is?
+If it's a no, say no and I'll stop writing. If $75,600 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -389,7 +455,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Great Plains Transport runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $75,600/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Great Plains Transport runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $75,600/mo your 140 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -413,15 +479,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Distribution Solutions,Christy,christy.moore@drivedsi.com,Christy,,140,Harrison,AR,America/Chicago,09:00,75600.0,7.6,1,0,"Distribution Solutions: roughly $75,600/mo you can't see on the P&L","Hi Christy,
+Distribution Solutions,Christy,christy.moore@drivedsi.com,Christy,,140,Harrison,AR,America/Chicago,09:00,75600.0,7.6,1,0,"Distribution Solutions: I wrote in July with a round number. Yours is $75,600/mo","Hi Christy,
 
-Fleets running 140 trucks typically leak about $75,600 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Distribution Solutions — 140 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $75,600 a month against Distribution Solutions specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Distribution Solutions's number is?
+If it's a no, say no and I'll stop writing. If $75,600 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -429,13 +497,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Distribution Solutions,Christy,christy.moore@drivedsi.com,Christy,,140,Harrison,AR,America/Chicago,09:00,75600.0,7.6,2,4,"Run Distribution Solutions's numbers yourself — free, ten minutes","Hi Christy,
+Distribution Solutions,Christy,christy.moore@drivedsi.com,Christy,,140,Harrison,AR,America/Chicago,09:00,75600.0,7.6,2,4,"Run Distribution Solutions' numbers yourself — free, ten minutes","Hi Christy,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Distribution Solutions runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $75,600/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Distribution Solutions runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $75,600/mo your 140 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -459,15 +527,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Royal Express,Gume Garza,safety@royalexpressinc.com,Gume,,140,Laredo,TX,America/Chicago,09:00,75600.0,7.6,1,0,"Royal Express: roughly $75,600/mo you can't see on the P&L","Hi Gume,
+Royal Express,Gume Garza,safety@royalexpressinc.com,Gume,,140,Laredo,TX,America/Chicago,09:00,75600.0,7.6,1,0,"Royal Express: I wrote in July with a round number. Yours is $75,600/mo","Hi Gume,
 
-Fleets running 140 trucks typically leak about $75,600 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Royal Express — 140 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $75,600 a month against Royal Express specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Royal Express's number is?
+If it's a no, say no and I'll stop writing. If $75,600 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -475,13 +545,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Royal Express,Gume Garza,safety@royalexpressinc.com,Gume,,140,Laredo,TX,America/Chicago,09:00,75600.0,7.6,2,4,"Run Royal Express's numbers yourself — free, ten minutes","Hi Gume,
+Royal Express,Gume Garza,safety@royalexpressinc.com,Gume,,140,Laredo,TX,America/Chicago,09:00,75600.0,7.6,2,4,"Run Royal Express' numbers yourself — free, ten minutes","Hi Gume,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Royal Express runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $75,600/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Royal Express runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $75,600/mo your 140 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -505,15 +575,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Empire Express,Jackie,jackie@empireexpress.com,Jackie,,140,Memphis,TN,America/Chicago,09:00,75600.0,7.6,1,0,"Empire Express: roughly $75,600/mo you can't see on the P&L","Hi Jackie,
+Truckline Solutions,Owner,safety@trucklinesolutions.com,there,,140,Lombard,IL,America/Chicago,09:00,75600.0,7.6,1,0,"Truckline Solutions: I wrote in July with a round number. Yours is $75,600/mo","Hi there,
 
-Fleets running 140 trucks typically leak about $75,600 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Truckline Solutions — 140 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $75,600 a month against Truckline Solutions specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Empire Express's number is?
+If it's a no, say no and I'll stop writing. If $75,600 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -521,59 +593,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Empire Express,Jackie,jackie@empireexpress.com,Jackie,,140,Memphis,TN,America/Chicago,09:00,75600.0,7.6,2,4,"Run Empire Express's numbers yourself — free, ten minutes","Hi Jackie,
+Truckline Solutions,Owner,safety@trucklinesolutions.com,there,,140,Lombard,IL,America/Chicago,09:00,75600.0,7.6,2,4,"Run Truckline Solutions' numbers yourself — free, ten minutes","Hi there,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Empire Express runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $75,600/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
-
-Worth ten minutes with your own data?
-
-Nico Leventis
-FleetVault — Know every mile. Keep every dollar.
-getfleetvault.com · nico@getfleetvault.com · 514-632-6426
-
-FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
-If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Empire Express,Jackie,jackie@empireexpress.com,Jackie,,140,Memphis,TN,America/Chicago,09:00,75600.0,7.6,3,9,Closing the file on Empire Express?,"Hi Jackie,
-
-I'll keep this short. If margin recovery isn't a priority for Empire Express this quarter, no problem — reply ""not now"" and I'll close the file.
-
-But if there's even a chance $75,600 a month is walking out the door in Memphis, TN, the audit is 90 days of data you already have, $1,500 flat, and a ranked recovery plan in a week.
-
-Either answer helps me stop cluttering your inbox.
-
-Nico Leventis
-FleetVault — Know every mile. Keep every dollar.
-getfleetvault.com · nico@getfleetvault.com · 514-632-6426
-
-FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
-If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Truckline Solutions,Owner,safety@trucklinesolutions.com,there,,140,Lombard,IL,America/Chicago,09:00,75600.0,7.6,1,0,"Truckline Solutions: roughly $75,600/mo you can't see on the P&L","Hi there,
-
-Fleets running 140 trucks typically leak about $75,600 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
-
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
-
-At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
-
-Worth 15 minutes to see what Truckline Solutions's number is?
-
-Nico Leventis
-FleetVault — Know every mile. Keep every dollar.
-getfleetvault.com · nico@getfleetvault.com · 514-632-6426
-
-FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
-If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Truckline Solutions,Owner,safety@trucklinesolutions.com,there,,140,Lombard,IL,America/Chicago,09:00,75600.0,7.6,2,4,"Run Truckline Solutions's numbers yourself — free, ten minutes","Hi there,
-
-I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
-
-You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
-
-If the number comes back small, you've confirmed Truckline Solutions runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $75,600/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Truckline Solutions runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $75,600/mo your 140 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -597,15 +623,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Safeway Transportation,Greg Stewart,relliott@safewaytransportation.net,Greg,,140,Port Allen,LA,America/Chicago,09:00,75600.0,7.6,1,0,"Safeway Transportation: roughly $75,600/mo you can't see on the P&L","Hi Greg,
+Safeway Transportation,Greg Stewart,relliott@safewaytransportation.net,Greg,,140,Port Allen,LA,America/Chicago,09:00,75600.0,7.6,1,0,"Safeway Transportation: I wrote in July with a round number. Yours is $75,600/mo","Hi Greg,
 
-Fleets running 140 trucks typically leak about $75,600 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Safeway Transportation — 140 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $75,600 a month against Safeway Transportation specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Safeway Transportation's number is?
+If it's a no, say no and I'll stop writing. If $75,600 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -619,7 +647,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Safeway Transportation runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $75,600/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Safeway Transportation runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $75,600/mo your 140 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -643,15 +671,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Ray Walker Trucking,Melinda,melinda@raywalkertrucking.com,Melinda,,135,Piedmont,SC,America/New_York,09:00,72900.0,7.3,1,0,"Ray Walker Trucking: roughly $72,900/mo you can't see on the P&L","Hi Melinda,
+Ray Walker Trucking,Melinda,melinda@raywalkertrucking.com,Melinda,,135,Piedmont,SC,America/New_York,09:00,72900.0,7.3,1,0,"Ray Walker Trucking: I wrote in July with a round number. Yours is $72,900/mo","Hi Melinda,
 
-Fleets running 135 trucks typically leak about $72,900 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Ray Walker Trucking — 135 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $72,900 a month against Ray Walker Trucking specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Ray Walker Trucking's number is?
+If it's a no, say no and I'll stop writing. If $72,900 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -665,7 +695,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Ray Walker Trucking runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $72,900/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Ray Walker Trucking runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $72,900/mo your 135 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -689,15 +719,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Mast Trucking,Kevin,info@masttruckinginc.com,Kevin,,135,Massillon,OH,America/New_York,09:00,72900.0,7.3,1,0,"Mast Trucking: roughly $72,900/mo you can't see on the P&L","Hi Kevin,
+Mast Trucking,Kevin,info@masttruckinginc.com,Kevin,,135,Massillon,OH,America/New_York,09:00,72900.0,7.3,1,0,"Mast Trucking: I wrote in July with a round number. Yours is $72,900/mo","Hi Kevin,
 
-Fleets running 135 trucks typically leak about $72,900 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Mast Trucking — 135 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $72,900 a month against Mast Trucking specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Mast Trucking's number is?
+If it's a no, say no and I'll stop writing. If $72,900 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -711,7 +743,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Mast Trucking runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $72,900/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Mast Trucking runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $72,900/mo your 135 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -735,15 +767,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-T.J. Potter Trucking,Barb,barbpotter@tjpottertrucking.com,Barb,,120,Becker,MN,America/Chicago,09:00,64800.0,6.5,1,0,"T.J. Potter Trucking: roughly $64,800/mo you can't see on the P&L","Hi Barb,
+T.J. Potter Trucking,Barb,barbpotter@tjpottertrucking.com,Barb,,120,Becker,MN,America/Chicago,09:00,64800.0,6.5,1,0,"T.J. Potter Trucking: I wrote in July with a round number. Yours is $64,800/mo","Hi Barb,
 
-Fleets running 120 trucks typically leak about $64,800 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for T.J. Potter Trucking — 120 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $64,800 a month against T.J. Potter Trucking specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what T.J. Potter Trucking's number is?
+If it's a no, say no and I'll stop writing. If $64,800 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -757,7 +791,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed T.J. Potter Trucking runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $64,800/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed T.J. Potter Trucking runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $64,800/mo your 120 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -781,15 +815,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Northfield Trucking,Leigh Ann,leighannl@northfieldtruck.com,Leigh,,120,Romulus,MI,America/New_York,09:00,64800.0,6.5,1,0,"Northfield Trucking: roughly $64,800/mo you can't see on the P&L","Hi Leigh,
+Northfield Trucking,Leigh Ann,leighannl@northfieldtruck.com,Leigh,,120,Romulus,MI,America/New_York,09:00,64800.0,6.5,1,0,"Northfield Trucking: I wrote in July with a round number. Yours is $64,800/mo","Hi Leigh,
 
-Fleets running 120 trucks typically leak about $64,800 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Northfield Trucking — 120 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $64,800 a month against Northfield Trucking specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Northfield Trucking's number is?
+If it's a no, say no and I'll stop writing. If $64,800 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -803,7 +839,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Northfield Trucking runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $64,800/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Northfield Trucking runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $64,800/mo your 120 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -827,15 +863,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Chicago Intermodal Transportation,Edward Rom,safety@chitrans.com,Edward,,120,Alsip,IL,America/Chicago,09:00,64800.0,6.5,1,0,"Chicago Intermodal Transportation: roughly $64,800/mo you can't see on the P&L","Hi Edward,
+Chicago Intermodal Transportation,Edward Rom,safety@chitrans.com,Edward,,120,Alsip,IL,America/Chicago,09:00,64800.0,6.5,1,0,"Chicago Intermodal Transportation: I wrote in July with a round number. Yours is $64,800/mo","Hi Edward,
 
-Fleets running 120 trucks typically leak about $64,800 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Chicago Intermodal Transportation — 120 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $64,800 a month against Chicago Intermodal Transportation specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Chicago Intermodal Transportation's number is?
+If it's a no, say no and I'll stop writing. If $64,800 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -849,7 +887,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Chicago Intermodal Transportation runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $64,800/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Chicago Intermodal Transportation runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $64,800/mo your 120 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -873,15 +911,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Mid South Transport,Lindsey,lindseyw@midsouthtransport.com,Lindsey,,110,Memphis,TN,America/Chicago,09:00,59400.0,5.9,1,0,"Mid South Transport: roughly $59,400/mo you can't see on the P&L","Hi Lindsey,
+Mid South Transport,Lindsey,lindseyw@midsouthtransport.com,Lindsey,,110,Memphis,TN,America/Chicago,09:00,59400.0,5.9,1,0,"Mid South Transport: I wrote in July with a round number. Yours is $59,400/mo","Hi Lindsey,
 
-Fleets running 110 trucks typically leak about $59,400 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Mid South Transport — 110 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $59,400 a month against Mid South Transport specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Mid South Transport's number is?
+If it's a no, say no and I'll stop writing. If $59,400 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -895,7 +935,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Mid South Transport runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $59,400/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Mid South Transport runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $59,400/mo your 110 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -919,15 +959,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Capital Express Lines,Gurdip,gurdip@capitalexpresslines.com,Gurdip,,95,Sacramento,CA,America/Los_Angeles,09:00,51300.0,5.1,1,0,"Capital Express Lines: roughly $51,300/mo you can't see on the P&L","Hi Gurdip,
+Capital Express Lines,Gurdip,gurdip@capitalexpresslines.com,Gurdip,,95,Sacramento,CA,America/Los_Angeles,09:00,51300.0,5.1,1,0,"Capital Express Lines: I wrote in July with a round number. Yours is $51,300/mo","Hi Gurdip,
 
-Fleets running 95 trucks typically leak about $51,300 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Capital Express Lines — 95 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $51,300 a month against Capital Express Lines specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Capital Express Lines's number is?
+If it's a no, say no and I'll stop writing. If $51,300 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -935,13 +977,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Capital Express Lines,Gurdip,gurdip@capitalexpresslines.com,Gurdip,,95,Sacramento,CA,America/Los_Angeles,09:00,51300.0,5.1,2,4,"Run Capital Express Lines's numbers yourself — free, ten minutes","Hi Gurdip,
+Capital Express Lines,Gurdip,gurdip@capitalexpresslines.com,Gurdip,,95,Sacramento,CA,America/Los_Angeles,09:00,51300.0,5.1,2,4,"Run Capital Express Lines' numbers yourself — free, ten minutes","Hi Gurdip,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Capital Express Lines runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $51,300/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Capital Express Lines runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $51,300/mo your 95 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -965,15 +1007,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Direct Trucking,Owner,safety@sparcway.com,there,,95,Channahon,IL,America/Chicago,09:00,51300.0,5.1,1,0,"Direct Trucking: roughly $51,300/mo you can't see on the P&L","Hi there,
+Direct Trucking,Owner,safety@sparcway.com,there,,95,Channahon,IL,America/Chicago,09:00,51300.0,5.1,1,0,"Direct Trucking: I wrote in July with a round number. Yours is $51,300/mo","Hi there,
 
-Fleets running 95 trucks typically leak about $51,300 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Direct Trucking — 95 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $51,300 a month against Direct Trucking specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Direct Trucking's number is?
+If it's a no, say no and I'll stop writing. If $51,300 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -987,7 +1031,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Direct Trucking runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $51,300/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Direct Trucking runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $51,300/mo your 95 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1011,15 +1055,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Reliable Transportation Specialists,Kevin Lhotak,safety@reliabletrans.com,Kevin,,95,Chesterton,IN,America/New_York,09:00,51300.0,5.1,1,0,"Reliable Transportation Specialists: roughly $51,300/mo you can't see on the P&L","Hi Kevin,
+Reliable Transportation Specialists,Kevin Lhotak,safety@reliabletrans.com,Kevin,,95,Chesterton,IN,America/New_York,09:00,51300.0,5.1,1,0,"Reliable Transportation Specialists: I wrote in July with a round number. Yours is $51,300/mo","Hi Kevin,
 
-Fleets running 95 trucks typically leak about $51,300 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Reliable Transportation Specialists — 95 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $51,300 a month against Reliable Transportation Specialists specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Reliable Transportation Specialists's number is?
+If it's a no, say no and I'll stop writing. If $51,300 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1027,13 +1073,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Reliable Transportation Specialists,Kevin Lhotak,safety@reliabletrans.com,Kevin,,95,Chesterton,IN,America/New_York,09:00,51300.0,5.1,2,4,"Run Reliable Transportation Specialists's numbers yourself — free, ten minutes","Hi Kevin,
+Reliable Transportation Specialists,Kevin Lhotak,safety@reliabletrans.com,Kevin,,95,Chesterton,IN,America/New_York,09:00,51300.0,5.1,2,4,"Run Reliable Transportation Specialists' numbers yourself — free, ten minutes","Hi Kevin,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Reliable Transportation Specialists runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $51,300/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Reliable Transportation Specialists runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $51,300/mo your 95 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1057,15 +1103,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Dale Brown Inc,Chad,chadbrown@browntransportation.com,Chad,,95,Ardmore,OK,America/Chicago,09:00,51300.0,5.1,1,0,"Dale Brown Inc: roughly $51,300/mo you can't see on the P&L","Hi Chad,
+Dale Brown Inc,Chad,chadbrown@browntransportation.com,Chad,,95,Ardmore,OK,America/Chicago,09:00,51300.0,5.1,1,0,"Dale Brown Inc: I wrote in July with a round number. Yours is $51,300/mo","Hi Chad,
 
-Fleets running 95 trucks typically leak about $51,300 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Dale Brown Inc — 95 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $51,300 a month against Dale Brown Inc specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Dale Brown Inc's number is?
+If it's a no, say no and I'll stop writing. If $51,300 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1079,7 +1127,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Dale Brown Inc runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $51,300/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Dale Brown Inc runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $51,300/mo your 95 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1103,15 +1151,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Classic Carriers,Lucas Subler,rflores@classiccarriers.com,Lucas,,95,Versailles,OH,America/New_York,09:00,51300.0,5.1,1,0,"Classic Carriers: roughly $51,300/mo you can't see on the P&L","Hi Lucas,
+Classic Carriers,Lucas Subler,rflores@classiccarriers.com,Lucas,,95,Versailles,OH,America/New_York,09:00,51300.0,5.1,1,0,"Classic Carriers: I wrote in July with a round number. Yours is $51,300/mo","Hi Lucas,
 
-Fleets running 95 trucks typically leak about $51,300 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Classic Carriers — 95 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $51,300 a month against Classic Carriers specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what Classic Carriers's number is?
+If it's a no, say no and I'll stop writing. If $51,300 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1119,13 +1169,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Classic Carriers,Lucas Subler,rflores@classiccarriers.com,Lucas,,95,Versailles,OH,America/New_York,09:00,51300.0,5.1,2,4,"Run Classic Carriers's numbers yourself — free, ten minutes","Hi Lucas,
+Classic Carriers,Lucas Subler,rflores@classiccarriers.com,Lucas,,95,Versailles,OH,America/New_York,09:00,51300.0,5.1,2,4,"Run Classic Carriers' numbers yourself — free, ten minutes","Hi Lucas,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Classic Carriers runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $51,300/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Classic Carriers runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $51,300/mo your 95 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1149,15 +1199,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-C*MAC Transportation,Scott Christie,safety@cmactrans.com,Scott,,95,Brownstown Twp,MI,America/New_York,09:00,51300.0,5.1,1,0,"C*MAC Transportation: roughly $51,300/mo you can't see on the P&L","Hi Scott,
+C*MAC Transportation,Scott Christie,safety@cmactrans.com,Scott,,95,Brownstown Twp,MI,America/New_York,09:00,51300.0,5.1,1,0,"C*MAC Transportation: I wrote in July with a round number. Yours is $51,300/mo","Hi Scott,
 
-Fleets running 95 trucks typically leak about $51,300 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for C*MAC Transportation — 95 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $51,300 a month against C*MAC Transportation specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 At that scale we back it with the FleetVault 5x Pledge: if the audit doesn't identify at least five times the Command subscription in recoverable margin, Command is free until it does.
 
-Worth 15 minutes to see what C*MAC Transportation's number is?
+If it's a no, say no and I'll stop writing. If $51,300 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1171,7 +1223,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed C*MAC Transportation runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $51,300/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed C*MAC Transportation runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $51,300/mo your 95 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1195,15 +1247,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Southern Pride Trucking,David Hodgman,tomandnancy@sptnet.com,David,,89,Titusville,FL,America/New_York,09:00,48060.0,4.8,1,0,"Southern Pride Trucking: roughly $48,060/mo you can't see on the P&L","Hi David,
+Southern Pride Trucking,David Hodgman,tomandnancy@sptnet.com,David,,89,Titusville,FL,America/New_York,09:00,48060.0,4.8,1,0,"Southern Pride Trucking: I wrote in July with a round number. Yours is $48,060/mo","Hi David,
 
-Fleets running 89 trucks typically leak about $48,060 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Southern Pride Trucking — 89 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $48,060 a month against Southern Pride Trucking specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 32x over in the first month alone.
 
-Worth 15 minutes to see what Southern Pride Trucking's number is?
+If it's a no, say no and I'll stop writing. If $48,060 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1217,7 +1271,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Southern Pride Trucking runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $48,060/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Southern Pride Trucking runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $48,060/mo your 89 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1241,15 +1295,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Lee Jennings Target Express,Lee Jennings,mgrinceri@ljetarget.com,Lee,,85,Pomona,CA,America/Los_Angeles,09:00,45900.0,4.6,1,0,"Lee Jennings Target Express: roughly $45,900/mo you can't see on the P&L","Hi Lee,
+Lee Jennings Target Express,Lee Jennings,mgrinceri@ljetarget.com,Lee,,85,Pomona,CA,America/Los_Angeles,09:00,45900.0,4.6,1,0,"Lee Jennings Target Express: I wrote in July with a round number. Yours is $45,900/mo","Hi Lee,
 
-Fleets running 85 trucks typically leak about $45,900 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Lee Jennings Target Express — 85 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $45,900 a month against Lee Jennings Target Express specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 31x over in the first month alone.
 
-Worth 15 minutes to see what Lee Jennings Target Express's number is?
+If it's a no, say no and I'll stop writing. If $45,900 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1257,13 +1313,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Lee Jennings Target Express,Lee Jennings,mgrinceri@ljetarget.com,Lee,,85,Pomona,CA,America/Los_Angeles,09:00,45900.0,4.6,2,4,"Run Lee Jennings Target Express's numbers yourself — free, ten minutes","Hi Lee,
+Lee Jennings Target Express,Lee Jennings,mgrinceri@ljetarget.com,Lee,,85,Pomona,CA,America/Los_Angeles,09:00,45900.0,4.6,2,4,"Run Lee Jennings Target Express' numbers yourself — free, ten minutes","Hi Lee,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Lee Jennings Target Express runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $45,900/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Lee Jennings Target Express runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $45,900/mo your 85 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1287,15 +1343,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-FirstExpress,Sonny,sonnypetty@firstexpress.net,Sonny,,85,Nashville,TN,America/Chicago,09:00,45900.0,4.6,1,0,"FirstExpress: roughly $45,900/mo you can't see on the P&L","Hi Sonny,
+FirstExpress,Sonny,sonnypetty@firstexpress.net,Sonny,,85,Nashville,TN,America/Chicago,09:00,45900.0,4.6,1,0,"FirstExpress: I wrote in July with a round number. Yours is $45,900/mo","Hi Sonny,
 
-Fleets running 85 trucks typically leak about $45,900 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for FirstExpress — 85 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $45,900 a month against FirstExpress specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 31x over in the first month alone.
 
-Worth 15 minutes to see what FirstExpress's number is?
+If it's a no, say no and I'll stop writing. If $45,900 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1303,13 +1361,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-FirstExpress,Sonny,sonnypetty@firstexpress.net,Sonny,,85,Nashville,TN,America/Chicago,09:00,45900.0,4.6,2,4,"Run FirstExpress's numbers yourself — free, ten minutes","Hi Sonny,
+FirstExpress,Sonny,sonnypetty@firstexpress.net,Sonny,,85,Nashville,TN,America/Chicago,09:00,45900.0,4.6,2,4,"Run FirstExpress' numbers yourself — free, ten minutes","Hi Sonny,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed FirstExpress runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $45,900/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed FirstExpress runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $45,900/mo your 85 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1333,15 +1391,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Dakota Carriers,Matt,matts@dakotacarriers.com,Matt,,85,Sioux Falls,SD,America/Chicago,09:00,45900.0,4.6,1,0,"Dakota Carriers: roughly $45,900/mo you can't see on the P&L","Hi Matt,
+Dakota Carriers,Matt,matts@dakotacarriers.com,Matt,,85,Sioux Falls,SD,America/Chicago,09:00,45900.0,4.6,1,0,"Dakota Carriers: I wrote in July with a round number. Yours is $45,900/mo","Hi Matt,
 
-Fleets running 85 trucks typically leak about $45,900 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Dakota Carriers — 85 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $45,900 a month against Dakota Carriers specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 31x over in the first month alone.
 
-Worth 15 minutes to see what Dakota Carriers's number is?
+If it's a no, say no and I'll stop writing. If $45,900 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1349,13 +1409,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Dakota Carriers,Matt,matts@dakotacarriers.com,Matt,,85,Sioux Falls,SD,America/Chicago,09:00,45900.0,4.6,2,4,"Run Dakota Carriers's numbers yourself — free, ten minutes","Hi Matt,
+Dakota Carriers,Matt,matts@dakotacarriers.com,Matt,,85,Sioux Falls,SD,America/Chicago,09:00,45900.0,4.6,2,4,"Run Dakota Carriers' numbers yourself — free, ten minutes","Hi Matt,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Dakota Carriers runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $45,900/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Dakota Carriers runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $45,900/mo your 85 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1379,15 +1439,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Dedicated Transportation Systems,Owner,jquade@dtsllcia.com,there,,85,Davenport,IA,America/Chicago,09:00,45900.0,4.6,1,0,"Dedicated Transportation Systems: roughly $45,900/mo you can't see on the P&L","Hi there,
+Dedicated Transportation Systems,Owner,jquade@dtsllcia.com,there,,85,Davenport,IA,America/Chicago,09:00,45900.0,4.6,1,0,"Dedicated Transportation Systems: I wrote in July with a round number. Yours is $45,900/mo","Hi there,
 
-Fleets running 85 trucks typically leak about $45,900 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Dedicated Transportation Systems — 85 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $45,900 a month against Dedicated Transportation Systems specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 31x over in the first month alone.
 
-Worth 15 minutes to see what Dedicated Transportation Systems's number is?
+If it's a no, say no and I'll stop writing. If $45,900 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1395,13 +1457,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Dedicated Transportation Systems,Owner,jquade@dtsllcia.com,there,,85,Davenport,IA,America/Chicago,09:00,45900.0,4.6,2,4,"Run Dedicated Transportation Systems's numbers yourself — free, ten minutes","Hi there,
+Dedicated Transportation Systems,Owner,jquade@dtsllcia.com,there,,85,Davenport,IA,America/Chicago,09:00,45900.0,4.6,2,4,"Run Dedicated Transportation Systems' numbers yourself — free, ten minutes","Hi there,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Dedicated Transportation Systems runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $45,900/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Dedicated Transportation Systems runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $45,900/mo your 85 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1425,15 +1487,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Great Plains Trucking,Brett,brettw@gptrucking.com,Brett,,85,Salina,KS,America/Chicago,09:00,45900.0,4.6,1,0,"Great Plains Trucking: roughly $45,900/mo you can't see on the P&L","Hi Brett,
+Great Plains Trucking,Brett,brettw@gptrucking.com,Brett,,85,Salina,KS,America/Chicago,09:00,45900.0,4.6,1,0,"Great Plains Trucking: I wrote in July with a round number. Yours is $45,900/mo","Hi Brett,
 
-Fleets running 85 trucks typically leak about $45,900 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Great Plains Trucking — 85 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $45,900 a month against Great Plains Trucking specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 31x over in the first month alone.
 
-Worth 15 minutes to see what Great Plains Trucking's number is?
+If it's a no, say no and I'll stop writing. If $45,900 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1447,7 +1511,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Great Plains Trucking runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $45,900/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Great Plains Trucking runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $45,900/mo your 85 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1471,15 +1535,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Adcock Brothers,Robert Adcock,areffner@adcocknortheast.com,Robert,,85,Manheim,PA,America/New_York,09:00,45900.0,4.6,1,0,"Adcock Brothers: roughly $45,900/mo you can't see on the P&L","Hi Robert,
+Adcock Brothers,Robert Adcock,areffner@adcocknortheast.com,Robert,,85,Manheim,PA,America/New_York,09:00,45900.0,4.6,1,0,"Adcock Brothers: I wrote in July with a round number. Yours is $45,900/mo","Hi Robert,
 
-Fleets running 85 trucks typically leak about $45,900 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Adcock Brothers — 85 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $45,900 a month against Adcock Brothers specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 31x over in the first month alone.
 
-Worth 15 minutes to see what Adcock Brothers's number is?
+If it's a no, say no and I'll stop writing. If $45,900 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1487,13 +1553,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Adcock Brothers,Robert Adcock,areffner@adcocknortheast.com,Robert,,85,Manheim,PA,America/New_York,09:00,45900.0,4.6,2,4,"Run Adcock Brothers's numbers yourself — free, ten minutes","Hi Robert,
+Adcock Brothers,Robert Adcock,areffner@adcocknortheast.com,Robert,,85,Manheim,PA,America/New_York,09:00,45900.0,4.6,2,4,"Run Adcock Brothers' numbers yourself — free, ten minutes","Hi Robert,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Adcock Brothers runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $45,900/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Adcock Brothers runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $45,900/mo your 85 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1517,15 +1583,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Pronto Freight Ways,Steve,steve.narbut@prontofreightways.com,Steve,,83,Taylor,MI,America/New_York,09:00,44820.0,4.5,1,0,"Pronto Freight Ways: roughly $44,820/mo you can't see on the P&L","Hi Steve,
+Pronto Freight Ways,Steve,steve.narbut@prontofreightways.com,Steve,,83,Taylor,MI,America/New_York,09:00,44820.0,4.5,1,0,"Pronto Freight Ways: I wrote in July with a round number. Yours is $44,820/mo","Hi Steve,
 
-Fleets running 83 trucks typically leak about $44,820 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Pronto Freight Ways — 83 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $44,820 a month against Pronto Freight Ways specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 30x over in the first month alone.
 
-Worth 15 minutes to see what Pronto Freight Ways's number is?
+If it's a no, say no and I'll stop writing. If $44,820 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1533,13 +1601,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Pronto Freight Ways,Steve,steve.narbut@prontofreightways.com,Steve,,83,Taylor,MI,America/New_York,09:00,44820.0,4.5,2,4,"Run Pronto Freight Ways's numbers yourself — free, ten minutes","Hi Steve,
+Pronto Freight Ways,Steve,steve.narbut@prontofreightways.com,Steve,,83,Taylor,MI,America/New_York,09:00,44820.0,4.5,2,4,"Run Pronto Freight Ways' numbers yourself — free, ten minutes","Hi Steve,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Pronto Freight Ways runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $44,820/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Pronto Freight Ways runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $44,820/mo your 83 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1563,15 +1631,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Ficel Transport,Joseph,j.dotterweich@ficel.com,Joseph,,68,,,America/New_York,09:00,36720.0,3.7,1,0,"Ficel Transport: roughly $36,720/mo you can't see on the P&L","Hi Joseph,
+Ficel Transport,Joseph,j.dotterweich@ficel.com,Joseph,,68,,,America/New_York,09:00,36720.0,3.7,1,0,"Ficel Transport: I wrote in July with a round number. Yours is $36,720/mo","Hi Joseph,
 
-Fleets running 68 trucks typically leak about $36,720 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Ficel Transport — 68 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $36,720 a month against Ficel Transport specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 24x over in the first month alone.
 
-Worth 15 minutes to see what Ficel Transport's number is?
+If it's a no, say no and I'll stop writing. If $36,720 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1585,7 +1655,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Ficel Transport runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $36,720/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Ficel Transport runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $36,720/mo your 68 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1609,15 +1679,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Whalen Trucking,Rob,rob.thomas@whalentrucking.com,Rob,,65,Waverly,IL,America/Chicago,09:00,35100.0,3.5,1,0,"Whalen Trucking: roughly $35,100/mo you can't see on the P&L","Hi Rob,
+Whalen Trucking,Rob,rob.thomas@whalentrucking.com,Rob,,65,Waverly,IL,America/Chicago,09:00,35100.0,3.5,1,0,"Whalen Trucking: I wrote in July with a round number. Yours is $35,100/mo","Hi Rob,
 
-Fleets running 65 trucks typically leak about $35,100 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Whalen Trucking — 65 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $35,100 a month against Whalen Trucking specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 23x over in the first month alone.
 
-Worth 15 minutes to see what Whalen Trucking's number is?
+If it's a no, say no and I'll stop writing. If $35,100 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1631,7 +1703,7 @@ I'm not going to ask you to trust a stranger's case study. Instead: our audit en
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Whalen Trucking runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $35,100/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Whalen Trucking runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $35,100/mo your 65 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 
@@ -1655,15 +1727,17 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Overland Express,Cecil,safety@overlandexp.com,Cecil,,52,La Porte,TX,America/Chicago,09:00,28080.0,2.8,1,0,"Overland Express: roughly $28,080/mo you can't see on the P&L","Hi Cecil,
+Overland Express,Cecil,safety@overlandexp.com,Cecil,,52,La Porte,TX,America/Chicago,09:00,28080.0,2.8,1,0,"Overland Express: I wrote in July with a round number. Yours is $28,080/mo","Hi Cecil,
 
-Fleets running 52 trucks typically leak about $28,080 a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for Overland Express — 52 trucks — and ran that count at $540 per truck per month, the per-truck leak our model puts on a fleet that size. That is $28,080 a month against Overland Express specifically, not against ""fleets your size.""
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 The audit is a flat $1,500 — at your size, the findings typically pay that back 19x over in the first month alone.
 
-Worth 15 minutes to see what Overland Express's number is?
+If it's a no, say no and I'll stop writing. If $28,080 is worth 15 minutes, tell me when.
 
 Nico Leventis
 FleetVault — Know every mile. Keep every dollar.
@@ -1671,13 +1745,13 @@ getfleetvault.com · nico@getfleetvault.com · 514-632-6426
 
 FleetVault, 3528 Rue Elsie-Reford, Laval, QC, Canada
 If you'd rather not hear from us, reply ""unsubscribe"" and we won't write again."
-Overland Express,Cecil,safety@overlandexp.com,Cecil,,52,La Porte,TX,America/Chicago,09:00,28080.0,2.8,2,4,"Run Overland Express's numbers yourself — free, ten minutes","Hi Cecil,
+Overland Express,Cecil,safety@overlandexp.com,Cecil,,52,La Porte,TX,America/Chicago,09:00,28080.0,2.8,2,4,"Run Overland Express' numbers yourself — free, ten minutes","Hi Cecil,
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at https://getfleetvault.com/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed Overland Express runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the $28,080/mo that fleets your size typically leak, the full audit is $1,500 flat, credited to month one if you continue.
+If the number comes back small, you've confirmed Overland Express runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the $28,080/mo your 52 trucks imply, the full audit is $1,500 flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 

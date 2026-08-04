@@ -56,6 +56,19 @@ NO_LOCATION = {"walpole", "ficel transport"}
 ROLE_PREFIXES = ("info@", "safety@", "dispatch@", "operations@", "sales@",
                  "admin@", "drive@", "garner@")
 
+# Power-unit corrections against the authoritative FMCSA carrier record.
+# `roster.py` is a *delivery log* of the July waves — it is deliberately not
+# rewritten, because it records what we actually sent. Where the roster's truck
+# count disagrees with the carrier's FMCSA filing, FMCSA wins here and the DOT
+# number is cited so the figure stays reconstructable (guardrail #5): the email
+# says "{trucks} trucks off your FMCSA record", so it had better be that record.
+# Keys are _norm()'d roster names.
+FMCSA_POWER_UNITS = {
+    # Empire Express, USDOT 253615 — FMCSA shows ~153 power units, not the 140
+    # carried in the July roster. At $540/truck/mo that is $82,620, not $75,600.
+    "empire express": (153, "USDOT 253615"),
+}
+
 
 def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
@@ -111,6 +124,12 @@ def main():
         # 2026-08-01 diagnosis found half the original sends opened "Hi there",
         # which is the weakest possible cold open.
         officer = recipient_name or (_decision_maker(call["who_to_ask_for"]) if call else "")
+
+        # FMCSA overrides the roster's truck count where the two disagree.
+        corrected, dot = FMCSA_POWER_UNITS.get(_norm(fleet), (None, ""))
+        if corrected is not None and corrected != trucks:
+            print(f"  FMCSA correction   : {fleet} {trucks} -> {corrected} power units ({dot})")
+            trucks = corrected
 
         rows.append({
             "legal_name": fleet,

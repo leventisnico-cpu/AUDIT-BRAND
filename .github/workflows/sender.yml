@@ -1,0 +1,152 @@
+name: Outreach Sender
+
+# Why this workflow exists
+# ------------------------
+# fleetvault/sender.py was a complete, tested sender that nothing ever invoked,
+# which is why zero outreach went out automatically. This is the thing that
+# invokes it.
+#
+# The sender does its own safety gating internally (ramp, per-firm timezone
+# window, cadence, suppression, SAMPLE guard). This workflow's job is only to
+# run it often enough that those gates get a chance to fire, and to persist the
+# state file so the gates keep working across runs.
+
+on:
+  schedule:
+    # Hourly on weekdays, 13:00-22:00 UTC. The sender only sends inside
+    # 09:00-11:00 in each FIRM's own timezone, so a single daily run would
+    # serve one timezone at best. This range covers 09:00-11:00 local for
+    # Eastern (13-16 UTC) through Pacific (16-19 UTC) year-round, including
+    # the DST shift. Minute 17 rather than :00 to avoid the top-of-hour
+    # scheduling stampede on GitHub's shared runners, which delays jobs.
+    - cron: "17 13-22 * * 1-5"
+  # Manual trigger, so Nico can fire a run (or verify the no-op guard) without
+  # waiting for the cron.
+  workflow_dispatch:
+
+# Required so the final step can push the updated sender_state.json back.
+# Without contents:write the push 403s and every run restarts the ramp.
+permissions:
+  contents: write
+
+# Never let two runs overlap. Two concurrent senders would both read the same
+# sender_state.json, both think the daily budget was untouched, and double-send.
+concurrency:
+  group: outreach-sender
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[web]"
+
+      # GUARD 1 — missing secrets must be a clean no-op, not a red X.
+      # Until Nico adds the SMTP secrets this workflow would otherwise fail on
+      # every scheduled run and train everyone to ignore the notifications.
+      # Secrets are not readable in a job-level `if:`, so the check happens here
+      # and every later step keys off this output.
+      - name: Check SMTP secrets are configured
+        id: guard
+        env:
+          SMTP_USER: ${{ secrets.FLEETVAULT_SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.FLEETVAULT_SMTP_PASSWORD }}
+        run: |
+          if [ -z "$SMTP_USER" ] || [ -z "$SMTP_PASSWORD" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Sender skipped::SMTP secrets are not set, so there is nothing to send with. Add repository secrets FLEETVAULT_SMTP_USER, FLEETVAULT_SMTP_PASSWORD, FLEETVAULT_FROM, FLEETVAULT_REPLY_TO and FLEETVAULT_SEND_LIVE=1 to enable live sending. Exiting 0 on purpose."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "SMTP secrets present — sender will run."
+          fi
+
+      # GUARD 2 — no send list, nothing to do. The send list is generated
+      # separately (operations/build_real_prospects.py -> outreach.write_outreach)
+      # and committed; if it is missing or header-only the sender would just
+      # raise or no-op, so say so plainly instead.
+      - name: Check the send list exists
+        id: list
+        if: steps.guard.outputs.configured == 'true'
+        run: |
+          CSV=operations/outreach_sequences.csv
+          if [ ! -s "$CSV" ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=No send list::$CSV is missing. Nothing to send."
+            exit 0
+          fi
+          ROWS=$(($(wc -l < "$CSV") - 1))
+          echo "present=true" >> "$GITHUB_OUTPUT"
+          echo "Send list has $ROWS touch rows."
+          if [ "$ROWS" -le 0 ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Empty send list::$CSV has a header but zero rows."
+          fi
+
+      # The actual send. `--live` alone is not enough: sender.run() also
+      # requires FLEETVAULT_SEND_LIVE=1 in the environment, so live sending
+      # takes two independent opt-ins and a dry run is the default everywhere.
+      # The sender never raises on a bad recipient — it collects per-address
+      # errors into the summary — so a single dead mailbox cannot abort the run.
+      - name: Run sender (live)
+        if: steps.guard.outputs.configured == 'true' && steps.list.outputs.present == 'true'
+        env:
+          FLEETVAULT_SEND_LIVE: ${{ secrets.FLEETVAULT_SEND_LIVE }}
+          FLEETVAULT_SMTP_USER: ${{ secrets.FLEETVAULT_SMTP_USER }}
+          FLEETVAULT_SMTP_PASSWORD: ${{ secrets.FLEETVAULT_SMTP_PASSWORD }}
+          FLEETVAULT_FROM: ${{ secrets.FLEETVAULT_FROM }}
+          FLEETVAULT_REPLY_TO: ${{ secrets.FLEETVAULT_REPLY_TO }}
+        run: |
+          python -m fleetvault.sender operations/outreach_sequences.csv \
+            --out operations --live | tee sender_summary.json
+          echo "### Sender summary" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat sender_summary.json >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      # GUARD 3 — persist state. sender_state.json holds the campaign start
+      # date, the per-day sent counts and the set of firm+touch pairs already
+      # delivered. On a fresh runner every run starts from an empty checkout, so
+      # if this is not pushed back the ramp resets to day 1 and — far worse —
+      # the dedupe set is empty, meaning every firm gets touch 1 again on every
+      # single run. Committing this file is what makes the sender idempotent.
+      - name: Commit sender state
+        if: steps.guard.outputs.configured == 'true' && steps.list.outputs.present == 'true'
+        run: |
+          # sender.py only writes sender_state.json when it actually delivered
+          # something. A run where every row was outside its send window leaves
+          # no file at all, and `git add` on a missing path exits 1 — which
+          # would fail the workflow on the most common outcome of the day.
+          if [ ! -f operations/sender_state.json ]; then
+            echo "No state file — nothing was sent this run. Nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add operations/sender_state.json
+          # No state change (e.g. nothing was in a send window) is the normal
+          # case, not an error — `git commit` would exit 1 on an empty commit.
+          git diff --staged --quiet || git commit -m "chore(sender): persist ramp + dedupe state [skip ci]"
+          # Rebase before pushing: a run can overlap a human push to main.
+          git pull --rebase --autostash origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
+
+      # The full decision log: what would have sent, what actually sent, and the
+      # reason every skipped row was skipped. This is the artifact to open when
+      # asking "why did nothing go out today?".
+      - name: Upload sender log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sender-log
+          path: operations/sender_log.json
+          if-no-files-found: ignore

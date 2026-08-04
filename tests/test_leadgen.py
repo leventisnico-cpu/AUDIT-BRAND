@@ -41,7 +41,7 @@ def test_categories_sum_to_the_total():
 
 def test_pledge_gate_matches_the_floor():
     assert estimate(83)["pledge_eligible"] is False      # Pronto Freight Ways
-    assert estimate(140)["pledge_eligible"] is True      # Empire Express
+    assert estimate(153)["pledge_eligible"] is True      # Empire Express (USDOT 253615)
     assert estimate(93)["total_monthly"] >= PLEDGE_FLOOR_MONTHLY
 
 
@@ -102,7 +102,7 @@ def test_post_lead_persists_and_thanks(tmp_path, monkeypatch):
     monkeypatch.setenv("FLEETVAULT_LEADS_DB", str(tmp_path / "leads.db"))
     c = TestClient(app)
     r = c.post("/lead", data={"email": "j@empireexpress.com", "name": "John",
-                              "company": "Empire Express", "trucks": 140})
+                              "company": "Empire Express", "trucks": 153})
     assert r.status_code == 200 and "on its way" in r.text
     assert LeadStore(str(tmp_path / "leads.db")).counts()["total"] == 1
 

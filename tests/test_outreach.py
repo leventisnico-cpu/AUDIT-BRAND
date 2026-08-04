@@ -27,6 +27,24 @@ def test_sequence_is_personalized_to_the_firm():
     assert f"${142*540:,.0f}" in t1["body"]
 
 
+def test_touch_one_reads_as_a_follow_up_not_a_cold_open():
+    """Every firm on the real list already had 2-3 emails from us in July.
+
+    Touch 1 must acknowledge that (prior contact + no reply) and earn the read
+    with the firm's OWN FMCSA-derived number, not a "fleets your size" average.
+    A cold first-touch to a three-times-contacted firm reads as a broken CRM.
+    """
+    t1 = build_sequence(_row())["touches"][0]
+    assert "July" in t1["subject"]                     # subject signals a re-open
+    assert f"${142*540:,.0f}" in t1["subject"]         # ...and still carries the hook
+    body = t1["body"]
+    assert "written to you before" in body             # prior contact acknowledged
+    assert "No reply" in body                          # their silence acknowledged
+    assert "FMCSA record" in body and "142 trucks" in body   # the reason to read
+    assert "$540 per truck per month" in body          # rate is stated, not hidden
+    assert "circling back" not in body.lower()
+
+
 def test_three_touch_cadence():
     s = build_sequence(_row())
     assert [t["day"] for t in s["touches"]] == [0, 4, 9]

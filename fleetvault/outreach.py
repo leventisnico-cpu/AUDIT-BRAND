@@ -7,7 +7,9 @@ the selling — a leak estimate and ROI multiple computed from ITS OWN fleet siz
 published reference engine.
 
 Three touches, spaced for a professional cadence:
-    T+0   the number      — "your fleet's size implies ~$X/mo leaking"
+    T+0   the number      — an honest re-open: we wrote in July with a round
+                            number and got no reply; here is ~$X/mo computed
+                            from THIS firm's FMCSA power-unit count instead
     T+4d  the proof       — run your own data through the free engine at /audit
     T+9d  the close       — short breakup note, easy yes/no
 Every touch is scheduled for 9:00 AM in the FIRM's own timezone (derived from
@@ -135,6 +137,15 @@ def _money(x: float) -> str:
     return f"${x:,.0f}"
 
 
+def _possessive(name: str) -> str:
+    """Company possessive that doesn't read like a typo.
+
+    A blind f"{company}'s" produces "Pronto Freight Ways's" and "Meiborg Bros's"
+    on the real list — a name ending in s takes the bare apostrophe.
+    """
+    return name + ("'" if name.endswith(("s", "S")) else "'s")
+
+
 def build_sequence(row: dict, site_url: str = "https://fleetvault.example") -> Optional[dict]:
     """The three-touch sequence for one prospect row (fmcsa prospects.csv schema)."""
     try:
@@ -160,27 +171,29 @@ def build_sequence(row: dict, site_url: str = "https://fleetvault.example") -> O
         value_line = (f"The audit is a flat {_money(AUDIT_PRICE)} — at your size, the findings "
                       f"typically pay that back {audit_payback:,.0f}x over in the first month alone.")
 
-    t1_subject = f"{company}: roughly {_money(est)}/mo you can't see on the P&L"
+    t1_subject = f"{company}: I wrote in July with a round number. Yours is {_money(est)}/mo"
     t1_body = f"""Hi {first},
 
-Fleets running {trucks} trucks typically leak about {_money(est)} a month — money that never shows on a standard P&L. It hides in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network.
+I've written to you before — July, and again since. No reply, which is a fair answer to a stranger sending round numbers.
 
-We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
+One thing changed, so I'm writing once more. I went and pulled the FMCSA record for {company} — {trucks} trucks — and ran that count at {_money(PER_TRUCK_MONTHLY)} per truck per month, the per-truck leak our model puts on a fleet that size. That is {_money(est)} a month against {company} specifically, not against "fleets your size."
+
+It leaks in six places: lanes priced under market, empty miles nobody monetizes, lanes below true breakeven after deadhead, detention earned at the dock but never invoiced, factoring fees that drifted above market, and fuel bought off-network. We find it line by line from 90 days of the exports you already pull — settlements, fuel card, factoring, ELD. Every figure traces back to a formula, so your CFO can reconstruct any number by hand.
 
 {value_line}
 
-Worth 15 minutes to see what {company}'s number is?
+If it's a no, say no and I'll stop writing. If {_money(est)} is worth 15 minutes, tell me when.
 
 {{signature}}"""
 
-    t2_subject = f"Run {company}'s numbers yourself — free, ten minutes"
+    t2_subject = f"Run {_possessive(company)} numbers yourself — free, ten minutes"
     t2_body = f"""Hi {first},
 
 I'm not going to ask you to trust a stranger's case study. Instead: our audit engine is open at {site_url}/audit — no signup, no card, no sales call.
 
 You upload the four exports you already pull (settlements, fuel card, factoring, ELD), and it hands back your recoverable-margin number in about ten minutes, split across the six leak categories. Every figure traces to a formula your CFO can reconstruct by hand — the math is the product.
 
-If the number comes back small, you've confirmed {company} runs tighter than most fleets, and that's worth knowing too. If it comes back anywhere near the {_money(est)}/mo that fleets your size typically leak, the full audit is {_money(AUDIT_PRICE)} flat, credited to month one if you continue.
+If the number comes back small, you've confirmed {company} runs tighter than the model assumes, and that's worth knowing too. If it comes back anywhere near the {_money(est)}/mo your {trucks} trucks imply, the full audit is {_money(AUDIT_PRICE)} flat, credited to month one if you continue.
 
 Worth ten minutes with your own data?
 

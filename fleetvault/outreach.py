@@ -108,7 +108,19 @@ def _defuse_csv(value):
 
 
 def _title(s: str) -> str:
-    return " ".join(w.capitalize() for w in (s or "").split())
+    """Title-case ALL-CAPS source data, but leave already-cased names alone.
+
+    The FMCSA census ships every field in caps ("SAMPLE LONE STAR FREIGHT LLC",
+    "DALLAS"), which reads as shouting in an email, so it gets title-cased.
+    Hand-curated rosters are already correctly cased, and blindly capitalizing
+    those mangles the name in the subject line — "Cal-Ark" -> "Cal-ark",
+    "EMR Express" -> "Emr Express", "T.J. Potter" -> "T.j. Potter". Any
+    lowercase letter present means a human already cased it: leave it verbatim.
+    """
+    s = s or ""
+    if any(c.islower() for c in s):
+        return " ".join(s.split())
+    return " ".join(w.capitalize() for w in s.split())
 
 
 def _first_name(officer: str) -> str:

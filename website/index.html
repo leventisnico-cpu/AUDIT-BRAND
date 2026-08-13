@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FleetVault — 5× ROI Margin Recovery for Freight Fleets</title>
+<title>FleetVault — Margin Recovery for Freight Carriers</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="description" content="FleetVault finds $500+ per truck per month leaking out of freight fleets — under-market pricing, unmonetized deadhead, unbilled detention, factoring drift — and guarantees at least 5× ROI on Command.">
+<meta name="description" content="Most carriers invoice about a third of the detention they actually earn. FleetVault reconciles your settlements, fuel surcharge, factoring and detention against what your contracts entitled you to bill. Free if we don't find $15,000.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FleetVault — Your fleet is leaking $500+ per truck, every month.">
-<meta property="og:description" content="Six leaks, invisible on a standard P&L. Run your fleet's numbers through our audit engine free — every figure traceable to its formula. Backed by the FleetVault 5× Pledge.">
+<meta property="og:title" content="FleetVault — Most carriers invoice about a third of the detention they earn.">
+<meta property="og:description" content="Six places margin leaks, all invisible on a P&L, because a line you never invoiced never becomes a receivable. Send one month of settlements and we send back the reconciliation. Free if we don't find $15,000.">
 <meta property="og:image" content="/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FleetVault — 5× ROI margin recovery for freight fleets">
-<meta name="twitter:description" content="Six margin leaks, invisible on a standard P&L. Check yours free — 5× ROI on the full audit, guaranteed.">
+<meta name="twitter:title" content="FleetVault — Margin recovery for freight carriers">
+<meta name="twitter:description" content="Detention earned at the dock and never invoiced is invisible on a P&L, because a line you never wrote never becomes a receivable. Free if we don't find $15,000.">
 <meta name="twitter:image" content="/og.png">
 <style>
   /* FleetVault — dark "night-haul cockpit" identity. Money reads as a mono
@@ -216,7 +216,7 @@
       <a href="#proof">The model</a>
       <a href="#guarantee">Guarantee</a>
       <a href="/blog">The Margin Ledger</a>
-      <a class="btn btn-gold nav-cta" href="/estimate">Free 60-sec estimate</a>
+      <a class="btn btn-gold nav-cta" href="#selfcheck">Check your operation</a>
     </nav>
   </div>
 </header>
@@ -225,40 +225,41 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Margin recovery · built for serious fleets</span>
-      <h1>Your fleet is leaking <span class="hl">$500+ per truck</span>, every month.</h1>
-      <p class="lede">Under-market rates. Empty miles nobody monetizes. Detention earned and never
-        invoiced. Fees drifted above market. Six leaks, invisible on a standard P&amp;L —
-        we find every one and hand you a ranked recovery plan.</p>
-      <div class="badge">★ 5× ROI — guaranteed</div>
+      <span class="eyebrow">Margin recovery · built for asset carriers</span>
+      <h1>Most carriers invoice about <span class="hl">a third</span> of the detention they actually earn.</h1>
+      <p class="lede">Not because anyone stole it. The sit time lives in a driver log or a dispatcher's
+        text thread, and the invoice gets built from the rate confirmation. Nobody reconciles the two,
+        so it never becomes a receivable — which is exactly why it never shows up as a loss.
+        Detention is one of six places this happens.</p>
+      <div class="badge">★ We'll tell you yours before you pay us anything</div>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="/estimate">See what you're leaking →</a>
-        <a class="btn btn-ghost" href="/audit">Upload data for the exact number</a>
+        <a class="btn btn-gold" href="#selfcheck">Check your own operation →</a>
+        <a class="btn btn-ghost" href="/audit">Send one month of settlements</a>
       </div>
-      <p class="hero-note">Four numbers you already know — no upload, no login, no card. You get your leak
-        number in 60 seconds. Want it computed line by line? Upload 90 days and run the full engine free.</p>
+      <p class="hero-note">No call. Nothing to install. No card. Send one month of settlement data and we
+        send back a line-by-line reconciliation of what was billable against what was actually invoiced —
+        and the list of claims you may still be able to file. The findings are yours either way.</p>
     </div>
 
-    <div class="calc" aria-label="Estimate your fleet's leak">
+    <div class="calc" id="selfcheck" aria-label="Check your own operation">
       <div class="cap">
-        <span class="eyebrow">What's your fleet leaking?</span>
-        <span class="mono muted" style="font-size:12px">ESTIMATE</span>
+        <span class="eyebrow">Six questions about your own operation</span>
+        <span class="mono muted" style="font-size:12px">SELF-CHECK</span>
       </div>
-      <div class="readout" id="leakOut">$129,600</div>
-      <div class="per">per month · <span class="mono" id="leakYr">$1,555,200</span> a year</div>
-      <div class="roi">
-        <span class="x" id="roiOut">13.0×</span>
-        <span class="lab">return on a FleetVault Command subscription</span>
-      </div>
-      <div class="fleet-row">
-        <span class="lab">Fleet size</span>
-        <span class="n"><span id="fleetOut">240</span> trucks</span>
-      </div>
-      <input type="range" id="fleet" min="20" max="500" step="5" value="240"
-             aria-label="Fleet size in trucks">
-      <div class="sub">Estimate at $540/truck/mo — the modeled leak rate from our reference engine.
-        Your real number is computed from your own 90 days of data, line by line —
-        <a href="/estimate" style="color:var(--gold)">get your own number in 60 seconds</a>.</div>
+      <div class="sub" style="margin:0 0 14px">We're not going to guess at your numbers. Answer these
+        honestly instead — every <b style="color:var(--paper)">no</b> is a place margin leaves without
+        appearing anywhere on your P&amp;L.</div>
+      <ol style="margin:0; padding-left:20px; line-height:1.65; font-size:14.5px; color:var(--paper)">
+        <li>Do you reconcile detention <i>hours recorded</i> against detention <i>dollars invoiced</i>, every month?</li>
+        <li>Do you re-check the fuel surcharge against the index for the week each load actually ran?</li>
+        <li>When did you last audit your factoring schedule against the rate you signed?</li>
+        <li>Do you know which lanes run below true breakeven <i>after</i> deadhead?</li>
+        <li>Are lumper, tarping, layover and TONU billed every time they're earned?</li>
+        <li>Could you produce, today, a list of accessorial claims you're still entitled to file?</li>
+      </ol>
+      <div class="sub" style="margin-top:16px">If any of those made you pause, that's the audit. It's a
+        reconciliation, not software — and you can run it yourself. If you'd rather we did it,
+        <a href="/audit" style="color:var(--gold)">send one month of settlements</a>.</div>
     </div>
   </div>
 
@@ -388,18 +389,20 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">The guarantee</span>
-      <h2>You make 5× on us, or you don't pay us.</h2>
+      <h2>The audit pays for itself, or it's free.</h2>
     </div>
     <div class="pledge reveal">
-      <div class="big">5×</div>
+      <div class="big">10×</div>
       <div>
-        <h3>The FleetVault 5× Pledge</h3>
-        <p>If your audit doesn't identify recoverable margin of at least <b>five times your FleetVault
-          Command subscription</b>, Command is free until it does. We can make that promise because the
-          leaks are real, the math is traceable, and at fleet scale they compound: our 240-truck
-          reference model returns 12.9× — every month.</p>
-        <p class="fine">Identified recoverable margin as computed by the audit and recorded in the
-          Recovered Value ledger; full terms provided with your engagement letter.</p>
+        <h3>The FleetVault Audit Guarantee</h3>
+        <p>If the audit doesn't identify at least <b>$15,000 in recoverable margin</b> — ten times what
+          you paid for it — <b>you don't pay for the audit</b>. You keep the findings regardless, including
+          the reconciliation workbook and the list of claims still open to you.</p>
+        <p>The guarantee covers the thing you actually bought. There is no subscription attached to it and
+          nothing to cancel.</p>
+        <p class="fine">Recoverable margin means amounts we can trace to a specific load, contract term and
+          billing gap, evidenced in your own documents. Full terms in the engagement letter, which you see
+          before you pay anything.</p>
       </div>
     </div>
   </div>
@@ -409,29 +412,31 @@
   <div class="wrap">
     <div class="offer">
       <div class="card audit reveal">
-        <span class="eyebrow">Step one — the audit</span>
+        <span class="eyebrow">The Margin Leak Audit</span>
         <div class="price">$1,500<small> flat · one time</small></div>
-        <p class="muted" style="font-size:15px">Your full Margin Leak Audit across all six categories,
-          built from 90 days of your data — credited to month one of Command.</p>
+        <p class="muted" style="font-size:15px">One engagement. One price. Nothing recurring, and nothing
+          to cancel afterwards.</p>
         <ul class="check">
           <li>Every leak quantified and ranked by monthly impact</li>
-          <li>Market-rate pack for your repricing conversations</li>
-          <li>Board-ready PDF + working spreadsheets</li>
-          <li>Full audit trail — reconstruct any number by hand</li>
+          <li>Line-by-line reconciliation: billable vs actually invoiced</li>
+          <li>The list of claims you may still be entitled to file</li>
+          <li>Working spreadsheets — reconstruct any number by hand</li>
+          <li>Free if we don't find $15,000</li>
         </ul>
-        <a class="btn btn-gold" href="/estimate" style="margin-top:26px">See your leak number →</a>
+        <a class="btn btn-gold" href="/audit" style="margin-top:26px">Send one month of settlements →</a>
       </div>
       <div class="card reveal">
-        <span class="eyebrow">Step two — FleetVault Command</span>
-        <h3 style="font-size:22px; margin:8px 0 4px">Continuous recovery · <span class="mono">$10,000/mo</span></h3>
-        <p class="muted" style="font-size:15px">We watch every load, lane, fee and payer — so the money
-          stays recovered. Backed by the 5× Pledge.</p>
+        <span class="eyebrow">What happens to your data</span>
+        <h3 style="font-size:22px; margin:8px 0 4px">We know what we're asking for.</h3>
+        <p class="muted" style="font-size:15px">Settlement data shows what your customers pay you. That is
+          the most sensitive file in your business, and you'd be sending it to someone you've never met.
+          So, plainly:</p>
         <ul class="check">
-          <li>Monday Margin Report — per-lane &amp; per-customer profit, weekly</li>
-          <li>Real-time alert when a load books below breakeven or under market</li>
-          <li>Automated detention, factoring &amp; fuel audits, every settlement</li>
-          <li>13-week rolling cash forecast + vendor renegotiation</li>
-          <li>Running Recovered Value ledger — every dollar tracked</li>
+          <li>Only Nico sees it. There is no team, no contractors, no offshore processing.</li>
+          <li>It is never shared, sold, or used to train anything.</li>
+          <li>It is deleted within 30 days of delivering your findings, or sooner if you ask.</li>
+          <li>Nothing is published without your written approval, and never with your name or your customers' names.</li>
+          <li>Send a redacted export if you prefer — customer names aren't needed to find the gaps.</li>
         </ul>
       </div>
     </div>
@@ -446,8 +451,36 @@
       <p>Sixty seconds and four numbers gets you the estimate. If the full audit doesn't find 5× our
         fee, you'll know your operation is airtight — and that's worth knowing too.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="/estimate">See your leak number →</a>
+        <a class="btn btn-gold" href="/audit">Send one month of settlements →</a>
         <a class="btn btn-ghost" href="/pricing">Book the $1,500 audit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Who you're dealing with</span>
+      <h2>One person, in Montreal.</h2>
+    </div>
+    <div class="pledge reveal">
+      <div>
+        <h3>Nico Leventis, founder</h3>
+        <p>I built FleetVault because of a pattern I couldn't stop seeing: carriers invoice from the rate
+          confirmation, but the money is earned on the dock. The hours sit in a driver's log or a
+          dispatcher's text thread and never make it onto a bill. It isn't a software problem and it isn't
+          fraud — it's that nobody sits down on Friday and reconciles the two.</p>
+        <p>FleetVault is not a big company. It's me, in Laval, doing the reconciliation by hand and showing
+          my work. That means you get the founder on the phone and every number traceable back to your own
+          documents. It also means I'm not going to pretend to be a hundred-person firm, or show you logos
+          of clients I don't have.</p>
+        <p><b style="color:var(--paper)">Where we are today:</b> FleetVault is new. I'm giving the first
+          audits away free to build a public case study, and I'd rather say that plainly than dress it up.
+          If you want to be one of them, the findings are yours either way and nothing gets published
+          without your approval.</p>
+        <p class="fine">Reach me directly: <a href="tel:+15146326426" style="color:var(--gold)">514-632-6426</a>
+          · <a href="mailto:nico@getfleetvault.com" style="color:var(--gold)">nico@getfleetvault.com</a></p>
       </div>
     </div>
   </div>
@@ -464,19 +497,22 @@
         <a href="#leaks">The six leaks</a>
         <a href="#proof">Proof</a>
         <a href="#guarantee">Guarantee</a>
+        <a href="#about">About</a>
         <a href="/blog">The Margin Ledger</a>
         <a href="legal.html">Legal</a>
-        <a href="/estimate">Free estimate</a>
-        <a href="/pricing">Book an audit</a>
+        <a href="privacy.html">Your data</a>
+        <a href="/audit">Send settlements</a>
       </nav>
     </div>
     <p class="disclaimer" style="margin-bottom:10px"><b style="color:var(--paper)">Talk to the founder directly:</b>
       <a href="tel:+15146326426" style="color:var(--gold)">514-632-6426</a> ·
       <a href="mailto:nico@getfleetvault.com" style="color:var(--gold)">nico@getfleetvault.com</a></p>
+    <p class="disclaimer" style="margin-bottom:10px"><b style="color:var(--paper)">FleetVault</b> ·
+      Laval, Québec, Canada · <a href="mailto:nico@getfleetvault.com" style="color:var(--gold)">nico@getfleetvault.com</a></p>
     <p class="disclaimer">FleetVault provides financial analysis, not accounting, legal, or investment advice.
-      Calculator figures are estimates from modeled per-truck leak rates in FleetVault's published reference engine; each
-      client report is generated from that client's actual operating data and every figure is traceable in
-      its audit trail. © FleetVault.</p>
+      The 240-truck figures shown on this page are a <b style="color:var(--paper)">reference model</b>, not a
+      measurement of any real fleet — they exist to show the shape of the arithmetic. Your report is generated
+      from your own operating data and every figure is traceable in its audit trail. © FleetVault.</p>
   </div>
 </footer>
 
@@ -492,6 +528,11 @@
     var roiOut = document.getElementById("roiOut");
     var fleetOut = document.getElementById("fleetOut");
     var fmt = function (n) { return "$" + Math.round(n).toLocaleString("en-US"); };
+
+    // The hero slider was replaced by a static self-check panel. Everything below
+    // that touches it is skipped when the elements aren't on the page, so the
+    // scroll reveals at the bottom of this function still run.
+    var hasCalc = !!(slider && leakOut && leakYr && roiOut && fleetOut);
 
     var current = 0;
     function render(trucks, animate) {
@@ -509,8 +550,10 @@
       }
       requestAnimationFrame(step);
     }
-    slider.addEventListener("input", function () { render(parseInt(slider.value, 10), false); current = parseInt(slider.value,10) * RATE; });
-    render(240, true);
+    if (hasCalc) {
+      slider.addEventListener("input", function () { render(parseInt(slider.value, 10), false); current = parseInt(slider.value,10) * RATE; });
+      render(240, true);
+    }
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in"); });
